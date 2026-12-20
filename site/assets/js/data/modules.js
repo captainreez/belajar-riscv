@@ -311,7 +311,7 @@ export const MODULES = [
     chapter: 4,
     minutes: 25,
     prereq: ['m15', 'm16', 'm17'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menghitung CPU time = IC × CPI × T dan CPI rata-rata.',
       'Menerapkan hukum Amdahl.',

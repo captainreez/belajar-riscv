@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M18 · Mengukur Performa — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari persamaan besi performa CPU (IC × CPI × T), CPI rata-rata campuran instruksi, Hukum Amdahl, dan duel desain single-cycle vs pipeline.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M18 · Mengukur Performa — RISC-V Visual Lab">
+  <meta property="og:description" content="Kalkulator CPU time, CPI tertimbang, kurva Hukum Amdahl, dan perbandingan kuantitatif single-cycle vs pipeline.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m18.css">
+  <script type="module" src="../assets/js/pages/m18.js"></script>
+</head>
+<body data-page="module" data-module-id="m18">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 4 · Modul 18 · ± 25 menit</p>
+      <h1>Mengukur Performa</h1>
+      <p class="module-hero__lead">Bagaimana menghitung waktu eksekusi CPU dari <code>IC × CPI × T</code>, memprediksi batas percepatan lewat <span class="term" data-term="amdahl">Hukum Amdahl</span>, dan membandingkan desain prosesor.</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="15-pipeline.html">M15</a> · <a href="16-hazard.html">M16</a> · <a href="17-cache.html">M17</a></p>
+      <ul data-objectives>
+        <li>Menghitung waktu CPU = <code>IC × <span class="term" data-term="cpi">CPI</span> × T</code>.</li>
+        <li>Menghitung CPI rata-rata dari campuran kelas instruksi.</li>
+        <li>Menerapkan Hukum Amdahl dan menghitung <span class="term" data-term="speedup">speedup</span>.</li>
+        <li>Membandingkan desain <em>single-cycle</em> vs <em>pipeline</em> secara kuantitatif.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">Persamaan besi performa</h2>
+      <div class="scene-text">
+        <p>Waktu eksekusi program bergantung pada jumlah instruksi (<code>IC</code>), rata-rata siklus per instruksi (<code>CPI</code>), dan periode clock (<code>T = 1/f</code>).</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m18-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">Siapa memengaruhi apa?</h2>
+      <div class="scene-text">
+        <p>Tandai faktor mana (algoritma, compiler, ISA, mikroarsitektur, teknologi) yang memengaruhi <code>IC</code>, <code>CPI</code>, dan <code>T</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m18-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">CPI rata-rata dari campuran instruksi</h2>
+      <div class="scene-text">
+        <p>Jika sebuah program terdiri dari berbagai kelas instruksi dengan CPI berbeda, CPI rata-rata adalah jumlah bobot persentase × CPI tiap kelas.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m18-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Hukum Amdahl</h2>
+      <div class="scene-text">
+        <p>Mempercepat sebagian program (fraksi <code>f</code> sebesar <code>s×</code>) tetap dibatasi oleh bagian sisanya (<code>1 − f</code>) yang tidak dipercepat.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m18-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m18-s4-check" aria-label="Cek pemahaman Hukum Amdahl"></section>
+
+    <section class="scene scene--wide" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Duel desain: Single-Cycle vs Pipeline</h2>
+      <div class="scene-text">
+        <p>Bandingkan total waktu eksekusi program PL1–PL7 antara Single-Cycle (<code>T = 750 ps</code>) dan Pipeline (<code>T = 220 ps</code>) dengan atau tanpa <em>forwarding</em>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m18-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m18-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m18-summary-grid">
+        <div class="card">
+          <h3>IC × CPI × T</h3>
+          <p>Ketiga faktor harus diperhitungkan; GHz tinggi saja tidak menjamin lebih cepat.</p>
+        </div>
+        <div class="card">
+          <h3>CPI Tertimbang</h3>
+          <p>Σ (persentase kelas × CPI kelas) menentukan CPI efektif program.</p>
+        </div>
+        <div class="card">
+          <h3>Hukum Amdahl</h3>
+          <p>Speedup maks = 1 / (1 − f); optimalkan jalur yang paling sering dipakai.</p>
+        </div>
+        <div class="card">
+          <h3>Duel Desain</h3>
+          <p>Pipeline + forwarding menang 1,89× pada PL2; tanpa forwarding nyaris imbang!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m18-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

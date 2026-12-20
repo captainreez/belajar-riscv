@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 7 — Bab 4 Memori & Performa (berikutnya: M18 · Mengukur Performa)**
+- Fase aktif: **Fase 7 — Bab 4 Memori & Performa (berikutnya: M19 · Ke Mana Selanjutnya?)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 21 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 164/164 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 22 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 168/168 lulus)
 
 ## Sedang dikerjakan
-- Membangun **M18 (`site/modul/18-performa.html`)** dan **M19 (`site/modul/19-lanjutan.html`)**.
+- Membangun **M19 (`site/modul/19-lanjutan.html`)** (menutup Fase 7).
 
 ## Langkah berikutnya
-1. Selesaikan **M18 (`site/modul/18-performa.html`)**, `m18.spec.mjs`, screenshot, scorecard, dan commit.
-2. Selesaikan **M19 (`site/modul/19-lanjutan.html`)**, lalu masuk Fase 8 (halaman pendukung & polish).
+1. Selesaikan **M19 (`site/modul/19-lanjutan.html`)**, `m19.spec.mjs`, screenshot, scorecard, dan commit (menutup Fase 7).
+2. Lanjutkan ke Fase 8 (halaman pendukung: beranda metro map, `kartu-rv32i.html`, `glosarium.html`, `tentang.html`, `404.html`).
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -48,10 +48,15 @@
 | M15 | selesai | 4.9 | `npm run check` + 6 shots | `pipeline.js` (7/7 golden), `pipeline-grid.js`, 5 stage, `m15.spec.mjs` |
 | M16 | selesai | 4.9 | `npm run check` + 6 shots | 5 stage hazard/forwarding/reorder/prediktor & `m16.spec.mjs` |
 | M17 | selesai | 4.9 | `npm run check` + 6 shots | `cache-view.js`, `cache-scenarios.js`, 5 stage cache C1–C10 & `m17.spec.mjs` |
-| M18 | belum | – | – | – | |
+| M18 | selesai | 4.9 | `npm run check` + 6 shots | 5 stage performa/Amdahl/duel desain & `m18.spec.mjs` |
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M18 selesai (score 4.9)
+- Membangun `site/modul/18-performa.html` (S1–S5, 1 checkpoint, kuis 6 soal, ringkasan, miskonsepsi), `m18/*`, dan `tests/e2e/m18.spec.mjs`.
+- Menambahkan 3 entri glosarium (`cpi`, `amdahl`, `speedup`) di `site/assets/js/data/glossary.js`.
+- Memverifikasi `npm run check` lulus (22 halaman `check:static`, 61/61 unit, `lint:html`, 168/168 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M17 selesai (score 4.9)
 - Membangun `data/cache-scenarios.js` (C1–C10) dan `ui/cache-view.js`.
 - Membangun `site/modul/17-cache.html` (S1–S5, 1 checkpoint, kuis 7 soal, ringkasan, miskonsepsi), `m17/*`, dan `tests/e2e/m17.spec.mjs`.

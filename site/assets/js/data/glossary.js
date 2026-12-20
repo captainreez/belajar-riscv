@@ -778,6 +778,30 @@ export const GLOSSARY = [
     modules: ['m17'],
     see: ['cache'],
   },
+  {
+    id: 'cpi',
+    term: 'CPI (Cycles Per Instruction)',
+    en: 'Cycles Per Instruction',
+    def: 'Rata-rata jumlah siklus clock yang dibutuhkan untuk menyelesaikan satu instruksi; dipengaruhi mikroarsitektur, hazard, dan cache miss.',
+    modules: ['m15', 'm16', 'm18'],
+    see: ['amdahl', 'throughput'],
+  },
+  {
+    id: 'amdahl',
+    term: 'Hukum Amdahl',
+    en: 'Amdahl’s Law',
+    def: 'Rumus batas percepatan sistem: Speedup = 1 / ((1 − f) + f / s), di mana bagian yang tidak dipercepat (1 − f) membatasi speedup maksimum.',
+    modules: ['m18'],
+    see: ['cpi', 'speedup'],
+  },
+  {
+    id: 'speedup',
+    term: 'Speedup',
+    en: 'Speedup',
+    def: 'Rasio waktu eksekusi desain lama dibagi waktu eksekusi desain baru yang lebih cepat.',
+    modules: ['m15', 'm18'],
+    see: ['amdahl', 'cpi'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));
