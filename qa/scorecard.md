@@ -210,3 +210,19 @@ Catatan verifikasi: `npm run check` lulus (106/106 E2E termasuk `m10.spec.mjs`, 
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (114/114 E2E termasuk `m11.spec.mjs`, 53/53 unit test, `lint:html`, `check:static` 14 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M12 — Assembler: Dari Teks ke Biner
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Pipa toolchain, stepper dua pass + tabel simbol, dan peta byte `.data` langsung jelas |
+| 2. Visual-first (≤120 kata/section) | 5 | 5 stage interaktif ringkas dengan narator `aria-live` |
+| 3. Interaktivitas bermakna | 5 | Stepper dua pass P02-sum, kartu pseudo + `li` 1 vs 2 instr, geser direktif `.data` ▲/▼, `code-editor` + listing + error E01–E04 |
+| 4. Akurasi teknis (golden) | 5 | P01 `auipc` (`0x0FC10517`), P02 tabel simbol (`loop = 0x0040000C`), dan E01 (`imm-range` baris 3) cocok golden |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px & 1280px, tema terang & gelap, tanpa overflow |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah glosarium (`two-pass`, `linker`, `loader`) tertaut |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (122/122 E2E termasuk `m12.spec.mjs`, 53/53 unit test, `lint:html`, `check:static` 15 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M12 · Assembler: Dari Teks ke Biner — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari rantai compiler-assembler-linker-loader, assembler dua pass, ekspansi pseudo-instruksi, direktif .data, dan membaca listing serta error.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M12 · Assembler: Dari Teks ke Biner — RISC-V Visual Lab">
+  <meta property="og:description" content="Bagaimana teks assembly berubah menjadi machine code biner lewat dua pass dan tabel simbol.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m12.css">
+  <script type="module" src="../assets/js/pages/m12.js"></script>
+</head>
+<body data-page="module" data-module-id="m12">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 2 · Modul 12 · ± 30 menit</p>
+      <h1>Assembler: Dari Teks ke Biner</h1>
+      <p class="module-hero__lead">Bagaimana kode sumber assembly diterjemahkan menjadi <em>machine code</em> 32-bit dan tata letak byte <code>.data</code> lewat <span class="term" data-term="two-pass">assembler dua pass</span>.</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="07-format.html">M07 (Format Instruksi)</a> · <a href="10-kontrol.html">M10 (Kontrol)</a></p>
+      <ul data-objectives>
+        <li>Menjelaskan rantai <em>compiler</em> → <em>assembler</em> → <span class="term" data-term="linker">linker</span> → <span class="term" data-term="loader">loader</span>.</li>
+        <li>Menjelaskan cara kerja assembler dua pass dan tabel simbol.</li>
+        <li>Mengekspansi <em>pseudo-instruksi</em> menjadi instruksi asli.</li>
+        <li>Memakai direktif <code>.data</code> dan memahami <em>padding</em> otomatis.</li>
+        <li>Membaca <em>listing</em> dan pesan error assembler.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene scene--wide" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">Rantai alat (toolchain)</h2>
+      <div class="scene-text">
+        <p>Kode C melewati <em>compiler</em> menjadi assembly, lalu dirakit <em>assembler</em> menjadi objek, digabung <em>linker</em>, dan dimuat <em>loader</em> ke memori.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m12-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">Assembler dua pass</h2>
+      <div class="scene-text">
+        <p>Pass 1 mencatat alamat setiap label ke tabel simbol. Pass 2 meng-encode instruksi dan menghitung offset lompatan memakai tabel simbol tersebut.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m12-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Ekspansi pseudo-instruksi</h2>
+      <div class="scene-text">
+        <p>Assembler menerjemahkan singkatan seperti <code>mv</code>, <code>ret</code>, <code>li</code>, dan <code>la</code> menjadi satu atau dua instruksi dasar RV32I.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m12-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m12-s3-check" aria-label="Cek pemahaman pseudo-instruksi"></section>
+
+    <section class="scene scene--wide" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Direktif &amp; tata letak .data</h2>
+      <div class="scene-text">
+        <p>Direktif <code>.byte</code>, <code>.half</code>, <code>.word</code>, dan <code>.asciz</code> menyusun byte di segmen <code>.data</code> mulai <code>0x10010000</code> dengan perataan otomatis.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m12-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Listing &amp; pesan error</h2>
+      <div class="scene-text">
+        <p>Rakit kode untuk melihat tabel <em>listing</em> (alamat, heks, sumber) atau coba contoh program rusak untuk memahami pesan error assembler.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m12-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m12-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m12-summary-grid">
+        <div class="card">
+          <h3>Rantai Alat</h3>
+          <p>Compiler → Assembler → Linker → Loader ke memori.</p>
+        </div>
+        <div class="card">
+          <h3>Dua Pass</h3>
+          <p>Pass 1 membangun tabel simbol; Pass 2 menghasilkan machine code.</p>
+        </div>
+        <div class="card">
+          <h3>Pseudo &amp; .data</h3>
+          <p>Pseudo diekspansi ke RV32I; .word/.half diratakan otomatis dengan padding.</p>
+        </div>
+        <div class="card">
+          <h3>Listing &amp; Error</h3>
+          <p>Listing memetakan alamat ke word 32-bit; error menunjuk baris &amp; penyebab.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m12-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

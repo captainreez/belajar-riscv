@@ -215,7 +215,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 30,
     prereq: ['m07', 'm10'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menjelaskan rantai compiler, assembler, linker, dan loader.',
       'Menjelaskan assembler dua pass dan tabel simbol.',

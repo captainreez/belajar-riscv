@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M12 · Assembler: Dari Teks ke Biner)**
+- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M13 · Simulator: Misi Praktik + Lab Simulator)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 14 halaman + checksum golden valid; `test:unit` 53/53 lulus; `lint:html` lulus; `test:e2e` 114/114 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 15 halaman + checksum golden valid; `test:unit` 53/53 lulus; `lint:html` lulus; `test:e2e` 122/122 lulus)
 
 ## Sedang dikerjakan
-- Membangun modul **M12 (`site/modul/12-assembler.html`)** dan melanjutkan Bab 2 hingga **M13 + Lab Simulator**.
+- Membangun `ui/simulator.js`, **M13 (`site/modul/13-simulator.html`)**, dan **`site/lab/simulator.html`**.
 
 ## Langkah berikutnya
-1. Selesaikan **M12 (`site/modul/12-assembler.html`)**, tes `m12.spec.mjs`, screenshot, scorecard, dan commit.
-2. Lanjutkan M13 dan `lab/simulator.html`.
+1. Selesaikan `ui/simulator.js`, **M13**, dan **`site/lab/simulator.html`**, tes `m13.spec.mjs`, screenshot, scorecard, dan commit (menutup Fase 5).
+2. Lanjutkan ke Fase 6 (Bab 3: M14–M16).
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -42,7 +42,7 @@
 | M09 | selesai | 4.9 | `npm run check` + 6 shots | `memory-view.js` + 7 stage interaktif & `m09.spec.mjs` |
 | M10 | selesai | 4.9 | `npm run check` + 6 shots | 6 stage kontrol aliran, P02-sum golden, `m10.spec.mjs` |
 | M11 | selesai | 4.9 | `npm run check` + 6 shots | 6 stage fungsi/stack/rekursi P04, 3 bug nyata S5, `m11.spec.mjs` |
-| M12 | belum | – | – | – | |
+| M12 | selesai | 4.9 | `npm run check` + 6 shots | `code-editor.js` + 5 stage assembler dua pass & `m12.spec.mjs` |
 | M13 | belum | – | – | – | |
 | M14 | belum | – | – | – | |
 | M15 | belum | – | – | – | |
@@ -52,6 +52,11 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M12 selesai (score 4.9)
+- Membangun `site/modul/12-assembler.html` (S1–S5, 1 checkpoint `match`, kuis 7 soal, ringkasan, miskonsepsi), `m12.css`, `m12.js`, `m12/*`, dan `tests/e2e/m12.spec.mjs`.
+- Menambahkan 3 entri glosarium (`two-pass`, `linker`, `loader`) di `site/assets/js/data/glossary.js`.
+- Memverifikasi `npm run check` lulus (15 halaman `check:static`, 53/53 unit, `lint:html`, 122/122 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M11 selesai (score 4.9)
 - Membangun `site/modul/11-fungsi.html` (S1–S6, 2 checkpoint, kuis 7 soal, ringkasan, miskonsepsi), `m11.css`, `m11.js`, `m11/*`, dan `tests/e2e/m11.spec.mjs`.
 - Menambahkan 3 entri glosarium (`stack-frame`, `calling-convention`, `recursion`) di `site/assets/js/data/glossary.js`.

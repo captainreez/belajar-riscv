@@ -666,6 +666,30 @@ export const GLOSSARY = [
     modules: ['m11'],
     see: ['stack-frame'],
   },
+  {
+    id: 'two-pass',
+    term: 'Assembler dua pass',
+    en: 'Two-pass assembler',
+    def: 'Teknik merakit kode dalam dua lintasan: pass 1 mencatat alamat semua label ke tabel simbol, pass 2 meng-encode instruksi dan menghitung offset.',
+    modules: ['m12'],
+    see: ['linker', 'loader'],
+  },
+  {
+    id: 'linker',
+    term: 'Linker',
+    en: 'Linker',
+    def: 'Program yang menggabungkan beberapa file objek (.o) dan pustaka menjadi satu program executable siap jalan.',
+    modules: ['m12'],
+    see: ['two-pass', 'loader'],
+  },
+  {
+    id: 'loader',
+    term: 'Loader',
+    en: 'Loader',
+    def: 'Komponen sistem operasi atau simulator yang memuat segmen .text dan .data dari executable ke memori lalu mengarahkan PC ke awal program.',
+    modules: ['m12'],
+    see: ['two-pass', 'linker'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));
