@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M08 · Instruksi Aritmetika, Logika &amp; Shift — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari instruksi R-type dan I-type, ekspansi konstanta 32-bit lui + addi dengan koreksi bit 11, masking bit, shift, auipc, dan ekstensi M RV32IM.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M08 · Instruksi Aritmetika, Logika &amp; Shift — RISC-V Visual Lab">
+  <meta property="og:description" content="Pelajari R/I-type, lui + addi, masking bitwise, shift pangkat dua, auipc, dan ekstensi M secara interaktif.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m08.css">
+  <script type="module" src="../assets/js/pages/m08.js"></script>
+</head>
+<body data-page="module" data-module-id="m08">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 2 · Modul 08 · ± 35 menit</p>
+      <h1>Instruksi Aritmetika, Logika &amp; Shift</h1>
+      <p class="module-hero__lead">Bagaimana instruksi R-type, I-type, <code>lui</code> + <code>addi</code>, <em>masking</em> bit, dan ekstensi M bekerja nyata di atas register RISC-V?</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="04-alu.html">M04</a> · <a href="07-format.html">M07</a></p>
+      <ul data-objectives>
+        <li>Menjalankan instruksi R-type dan I-type aritmetika/logika/shift serta memprediksi hasilnya.</li>
+        <li>Membentuk konstanta 32-bit dengan <span class="term" data-term="lui">lui</span> + <code>addi</code>, termasuk koreksi pembulatan.</li>
+        <li>Memakai <span class="term" data-term="masking">masking</span> (<code>and</code>/<code>or</code>/<code>xor</code>) untuk mengambil, menyalakan, dan membalik bit.</li>
+        <li>Menjelaskan <span class="term" data-term="auipc">auipc</span> dan <span class="term" data-term="ekstensi-m">ekstensi M</span> termasuk pembagian nol.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene scene--wide" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">R-type: dua register → satu register</h2>
+      <div class="scene-text">
+        <p>Instruksi R-type membaca dua register sumber (<code>rs1</code> dan <code>rs2</code>), menghitung di ALU, lalu menulis hasilnya ke register tujuan <code>rd</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m08-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">I-type: register + konstanta</h2>
+      <div class="scene-text">
+        <p>Konstanta 12-bit pada instruksi I-type mengalami <span class="term" data-term="sign-extension">sign-extension</span> ke 32 bit, sehingga rentangnya terbatas pada <code>−2048…2047</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m08-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Konstanta 32-bit: lui + addi</h2>
+      <div class="scene-text">
+        <p><span class="term" data-term="lui">lui</span> mengisi 20 bit atas, sedangkan <code>addi</code> menambah 12 bit bawah yang bertanda. Jika bit ke-11 konstanta bernilai 1, bagian atas <code>lui</code> harus ditambah +1.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m08-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m08-s3-check" aria-label="Cek pemahaman lui dan addi"></section>
+
+    <section class="scene scene--wide" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Logika bitwise &amp; masking</h2>
+      <div class="scene-text">
+        <p><span class="term" data-term="masking">Masking</span> memakai <code>andi</code> untuk menyaring bit tertentu, <code>ori</code> untuk menyalakan bit, dan <code>xori</code> untuk membalik bit.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m08-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Shift = kali/bagi pangkat dua</h2>
+      <div class="scene-text">
+        <p>Geser kiri (<code>slli</code>) setara mengalikan <code>2<sup>n</sup></code>, sedangkan <code>srai</code> membagi <code>2<sup>n</sup></code> untuk bilangan bertanda dan <code>srli</code> untuk tak bertanda.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m08-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s6" data-section="s6" aria-labelledby="s6-title">
+      <h2 id="s6-title">slt/sltu &amp; auipc</h2>
+      <div class="scene-text">
+        <p><code>slt</code>/<code>sltiu</code> menghasilkan nilai boolean <code>0</code> atau <code>1</code>, sementara <span class="term" data-term="auipc">auipc</span> menjumlahkan <code>PC</code> dengan immediate atas untuk pengalamatan relatif posisi.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s6" data-testid="m08-s6-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s7" data-section="s7" aria-labelledby="s7-title">
+      <h2 id="s7-title">Ekstensi M: kali &amp; bagi</h2>
+      <div class="scene-text">
+        <p><span class="term" data-term="ekstensi-m">Ekstensi M</span> menyediakan <code>mul</code>/<code>mulh*</code> untuk hasil 64-bit serta <code>div</code>/<code>rem</code> yang tetap terdefinisi tanpa <em>trap</em> saat membagi dengan nol.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s7" data-testid="m08-s7-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s8" data-section="s8" aria-labelledby="s8-title">
+      <h2 id="s8-title">Latihan rakit: (a + b) × 4 − c</h2>
+      <div class="scene-text">
+        <p>Lengkapi dua baris kosong dengan ubin instruksi yang tepat untuk menghitung <code>(5 + 7) × 4 − 6 = 42</code> di register <code>a0</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s8" data-testid="m08-s8-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m08-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m08-summary-grid">
+        <div class="card">
+          <h3>R-type vs I-type</h3>
+          <p>R membaca dua register; I membaca satu register + konstanta 12-bit (−2048…2047).</p>
+        </div>
+        <div class="card">
+          <h3>lui + addi (+1)</h3>
+          <p>Konstanta 32-bit dirakit dengan lui + addi; bit 11 = 1 menaikkan bagian atas +1.</p>
+        </div>
+        <div class="card">
+          <h3>Mask &amp; Shift</h3>
+          <p>andi/ori/xori memanipulasi bit; slli/srai mengali/membagi pangkat dua.</p>
+        </div>
+        <div class="card">
+          <h3>Ekstensi M Aman</h3>
+          <p>mul/mulh* hasil 64-bit; div/rem terhadap 0 tidak memicu trap.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m08-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

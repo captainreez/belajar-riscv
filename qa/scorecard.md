@@ -145,3 +145,20 @@ Catatan verifikasi: `npm run check` lulus (70/70 E2E, 49/49 unit test, `lint:htm
 
 **Rata-rata:** 5.0 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (80/80 E2E, 50/50 unit test termasuk `m07-quiz-verify.test.mjs`, `lint:html`, `check:static` 10 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+## M08 — Instruksi Aritmetika, Logika & Shift · putaran 1 · 2026-12-21
+
+| Kriteria | Nilai | Bukti / catatan |
+|---|---|---|
+| 1. Akurasi teknis | 5 | Seluruh ekspansi `li` (`0x12345FFF` → `lui 0x12346` + `addi -1`), eksekusi `R-type`, `auipc`, serta kasus khusus ekstensi M (`div/rem/divu` bagi-0 & overflow `-2³¹ / -1`) dihitung nyata oleh `assembler.js` + `cpu.js` dan diuji di `m08-mext.test.mjs`. |
+| 2. Visualisasi & interaktivitas | 5 | 8 stage interaktif: mini-CPU R-type, slider I-type 12→32 bit + batas overflow, pembentuk konstanta `lui+addi` dengan koreksi bit-11, 3 bitrow masking, shift `slli/srai/srli`, `slt/auipc`, kalkulator M 64-bit, dan latihan rakit ubin. |
+| 3. Kejelasan bahasa & pedagogi | 5 | Teks singkat (≤ 30 kata/section), 1 cek pemahaman + 7 kuis akhir + 3 kartu miskonsepsi. |
+| 4. Konsistensi desain & tata letak | 5 | `m08.css` 0 hex literal; chip register, bitrow, dan kode view konsisten di light & dark mode. |
+| 5. Keterbacaan & tipografi | 5 | Heks uppercase `0x...`, biner dikelompokkan per 4 bit, angka desimal & `BigInt` 64-bit rapi. |
+| 6. Responsivitas (mobile & tablet) | 4 | Seluruh 8 stage tersusun rapi di 360/768/1280px tanpa overflow atau tabrakan teks. |
+| 7. Aksesibilitas & animasi | 5 | Latihan rakit memakai ubin tombol keyboard-accessible, lulus axe-core desktop/mobile & `reduced-motion`. |
+| 8. Kualitas teknis kode | 5 | Tidak ada logika simulasi duplikat; seluruh eksekusi melalui `core/assembler.js`, `core/cpu.js`, `core/alu.js`, `core/encoder.js`; `destroy()` lengkap. |
+| 9. Kegunaan & pengalaman belajar | 4 | Latihan rakit `(a + b) × 4 − c` langsung membiasakan pemecahan masalah assembly tanpa mengetik bebas. |
+
+**Rata-rata:** 4.8 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (90/90 E2E, 52/52 unit test termasuk `m08-mext.test.mjs`, `lint:html`, `check:static` 11 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.

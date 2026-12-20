@@ -554,6 +554,38 @@ export const GLOSSARY = [
     modules: ['m07'],
     see: ['funct3', 'opcode'],
   },
+  {
+    id: 'lui',
+    term: 'lui',
+    en: 'Load Upper Immediate',
+    def: 'Instruksi format U yang memuat 20 bit konstanta ke bit [31:12] register rd dan mengisi 12 bit bawah dengan 0.',
+    modules: ['m08'],
+    see: ['auipc', 'immediate'],
+  },
+  {
+    id: 'auipc',
+    term: 'auipc',
+    en: 'Add Upper Immediate to PC',
+    def: 'Instruksi format U yang menjumlahkan PC saat ini dengan konstanta 20-bit tergeser kiri 12 bit.',
+    modules: ['m06', 'm08', 'm12'],
+    see: ['lui', 'pc'],
+  },
+  {
+    id: 'masking',
+    term: 'Masking (bitmask)',
+    en: 'Bitwise masking',
+    def: 'Teknik menyaring, menyalakan, atau membalik bit tertentu dalam register menggunakan and/or/xor.',
+    modules: ['m08'],
+    see: ['bit'],
+  },
+  {
+    id: 'ekstensi-m',
+    term: 'Ekstensi M',
+    en: 'M extension (Integer Multiply/Divide)',
+    def: 'Ekstensi standar berisi 8 instruksi perkalian (mul*) dan pembagian/sisa (div*, rem*) tanpa trap bagi-nol.',
+    modules: ['m05', 'm08'],
+    see: ['ekstensi-isa'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

@@ -151,7 +151,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 35,
     prereq: ['m04', 'm07'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menjalankan instruksi R-type dan I-type aritmetika/logika/shift.',
       'Membentuk konstanta 32-bit dengan lui + addi.',
