@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M05 · ISA &amp; Dunia RISC-V — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari apa itu Instruction Set Architecture (ISA), perbedaan RISC vs CISC, sifat modular RISC-V, pembangun varian, dan peta 48 instruksi RV32IM.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M05 · ISA &amp; Dunia RISC-V — RISC-V Visual Lab">
+  <meta property="og:description" content="Pelajari kontrak ISA, perbandingan RISC vs CISC, varian RV32IM–RV64GC, dan peta 48 instruksi RISC-V.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m05.css">
+  <script type="module" src="../assets/js/pages/m05.js"></script>
+</head>
+<body data-page="module" data-module-id="m05">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 2 · Modul 05 · ± 20 menit</p>
+      <h1>ISA &amp; Dunia RISC-V</h1>
+      <p class="module-hero__lead">Apa kontrak yang menghubungkan kode program dengan chip silikon, dan mengapa <span class="term" data-term="risc-v">RISC-V</span> dirancang modular dari nol?</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="00-pengantar.html">M00 · Dari Kode ke Transistor</a></p>
+      <ul data-objectives>
+        <li>Menjelaskan apa yang didefinisikan sebuah <span class="term" data-term="isa">ISA</span>.</li>
+        <li>Membandingkan pendekatan RISC dan <span class="term" data-term="cisc">CISC</span> secara seimbang.</li>
+        <li>Menjelaskan sifat terbuka dan modular RISC-V.</li>
+        <li>Membaca nama varian seperti RV32IM dan RV64GC.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene scene--wide" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">ISA itu apa?</h2>
+      <div class="scene-text">
+        <p><span class="term" data-term="isa">ISA</span> (<em>Instruction Set Architecture</em>) menetapkan daftar instruksi, register, model memori, dan aturan <em>encoding</em> yang dijanjikan kepada programmer.</p>
+        <p>Klik pasal kontrak di bawah untuk melihat implementasi berbeda tetap menjalankan kontrak yang sama.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m05-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">RISC vs CISC</h2>
+      <div class="scene-text">
+        <p>RISC memakai instruksi seragam berpanjang tetap dengan arsitektur <span class="term" data-term="load-store">load-store</span>. Sebaliknya, <span class="term" data-term="cisc">CISC</span> menawarkan instruksi kompleks berpanjang variabel.</p>
+        <p>Keduanya bisa berkecepatan tinggi karena prosesor modern saling meminjam ide.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m05-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Mengapa RISC-V?</h2>
+      <div class="scene-text">
+        <p><span class="term" data-term="risc-v">RISC-V</span> dimulai pada 2010 di UC Berkeley dan kini dikelola oleh RISC-V International sebagai standar terbuka bebas royalti.</p>
+        <p>Jelajahi empat pilarnya di bawah ini.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m05-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Pembangun varian RISC-V</h2>
+      <div class="scene-text">
+        <p>Nama varian RISC-V disusun dari lebar register (<span class="term" data-term="xlen">XLEN</span>), basis (I atau E), dan daftar <span class="term" data-term="ekstensi-isa">ekstensi</span>. Kombinasi <code>IMAFD + Zicsr + Zifencei</code> disingkat <code>G</code>.</p>
+        <p>Rakit varianmu sendiri di bawah ini.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m05-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m05-s4-check" aria-label="Cek pemahaman varian RISC-V"></section>
+
+    <section class="scene scene--wide" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Peta instruksi RV32IM</h2>
+      <div class="scene-text">
+        <p>Simulator situs ini memakai RV32IM yang berisi tepat 40 instruksi dasar RV32I ditambah 8 instruksi ekstensi M. Setiap ubin menampilkan <span class="term" data-term="format-instruksi">format</span> dan kategorinya.</p>
+        <p>Saring kategori atau klik ubin untuk melihat detailnya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m05-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m05-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m05-summary-grid">
+        <div class="card">
+          <h3>Kontrak ISA</h3>
+          <p>Menjanjikan instruksi, register, memori, encoding, dan pengecualian yang sama pada beragam chip.</p>
+        </div>
+        <div class="card">
+          <h3>RISC vs CISC</h3>
+          <p>RISC-V memakai panjang tetap 4 byte dan gaya load-store; CISC memakai panjang variabel 1–15 byte.</p>
+        </div>
+        <div class="card">
+          <h3>Basis + Ekstensi</h3>
+          <p>RV32I (40) + M (8) = RV32IM (48); RV64GC = 64-bit IMAFDZicsrZifencei + C.</p>
+        </div>
+        <div class="card">
+          <h3>Terbuka &amp; Modular</h3>
+          <p>Spesifikasi bebas royalti sejak 2010 dari UC Berkeley, didukung GCC, LLVM, Linux, dan RARS.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m05-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

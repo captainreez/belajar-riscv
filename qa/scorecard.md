@@ -94,3 +94,20 @@ Review independen: Putaran 1 oleh subagent reviewer (`5faa1101`) menemukan 1 P0 
 
 **Rata-rata:** 4.7 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Review independen: Putaran 1 oleh subagent reviewer (`294e6fab`) menemukan 3 P0 (warna salinan tanda SRA abu-abu bukan ungu, label `A`/`B` bertumpuk di garis bilangan S4, ketiadaan diagram SVG internal ALU di S2) & 6 P1 (label panel A/B, tabel 360px terjepit, animasi/label dinamis S3, `aria-pressed` S2/S6, pengelompokan nibble S5) serta beberapa P2 + audit lengkap Bab 0–1; seluruhnya diperbaiki dan diverifikasi ulang via `npm run check` (54/54 E2E) & screenshot putaran 2.
+
+## M05 — ISA & Dunia RISC-V · putaran 2 · 2026-12-21
+
+| Kriteria | Nilai | Bukti / catatan |
+|---|---|---|
+| 1. Akurasi teknis | 5 | Kontrak ISA, penggaris 4 byte vs 1–15 byte, 40 RV32I + 8 M = 48 instruksi dari `core/isa.js`, pembangun varian `buildRiscvVariant` (`RV64GC`, `D`→`F`, `RV32E`, `RV32IM`) teruji di `isa-variant.test.mjs`. |
+| 2. Visualisasi & interaktivitas | 5 | 5 stage interaktif: kontrak ISA 5 pasal + 3 implementasi, penggaris instruksi + toggle siklus dekoder, 4 pilar RISC-V, pembangun varian kanonik, & peta 48 ubin instruksi berfilter kategori. |
+| 3. Kejelasan bahasa & pedagogi | 5 | Prosa 26–36 kata/section, seimbang terhadap CISC vs RISC, cek pemahaman + 6 kuis akhir + 3 kartu miskonsepsi. |
+| 4. Konsistensi desain & tata letak | 5 | `m05.css` 0 hex literal, warna tombol `.m05-tile` & `.m05-card` memakai `var(--text)` sehingga kontras mode gelap jelas. |
+| 5. Keterbacaan & tipografi | 5 | Banner varian monospace dengan `overflow-wrap: anywhere`, kode `<pre>` membungkus rapi di 360px. |
+| 6. Responsivitas (mobile & tablet) | 5 | Seluruh stage rapi di 360/768/1280px light & dark tanpa overflow atau `scrollable-region-focusable`. |
+| 7. Aksesibilitas & animasi | 5 | Seluruh kontrol memakai `aria-pressed`, lulus axe-core desktop/mobile & `reduced-motion`. |
+| 8. Kualitas teknis kode | 5 | Logika varian murni di `core/isa.js` + JSDoc lengkap; cleanup `destroy()` di S1–S5; tanpa tautan mati. |
+| 9. Kegunaan & pengalaman belajar | 4 | Pembangun varian dan peta 48 ubin memberi gambaran utuh sebelum masuk ke detail register dan encoding di M06–M07. |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Review independen: Subagent reviewer (`f3ed3778`) memberi skor 4.9 (0 P0, P1 tautan sementara kartu referensi & generasi screenshot, P2 wording & wrapping banner); seluruh temuan P1/P2 diperbaiki, warna tombol mode gelap & `<pre>` 360px disempurnakan, lalu diverifikasi ulang via `npm run check` (62/62 E2E) & screenshot.

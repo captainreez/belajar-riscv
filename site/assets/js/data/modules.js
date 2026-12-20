@@ -103,7 +103,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 20,
     prereq: ['m00'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menjelaskan komponen kontrak sebuah ISA.',
       'Membandingkan pendekatan RISC dan CISC.',

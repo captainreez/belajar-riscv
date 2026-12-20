@@ -234,3 +234,50 @@ export function registerName(num, abi = false) {
   if (!reg) return `x${num}`;
   return abi ? reg.abi : `x${reg.num}`;
 }
+
+/**
+ * Menyusun nama varian ISA RISC-V kanonik dari lebar XLEN, basis, dan daftar ekstensi.
+ * @param {object} spec - Spesifikasi varian.
+ * @param {32|64} [spec.xlen=32] - Lebar register (32 atau 64).
+ * @param {'I'|'E'} [spec.base='I'] - Basis ISA ('E' hanya untuk RV32).
+ * @param {Iterable<string>} [spec.extensions=[]] - Ekstensi aktif (M, A, F, D, C, V, Zicsr, Zifencei).
+ * @returns {{ name: string, normalizedExtensions: string[], usedG: boolean, effectiveBase: 'I'|'E', autoAddedF: boolean }} Hasil pembentukan varian.
+ */
+export function buildRiscvVariant({ xlen = 32, base = 'I', extensions = [] } = {}) {
+  const cleanXlen = Number(xlen) === 64 ? 64 : 32;
+  const effectiveBase = cleanXlen === 32 && base === 'E' ? 'E' : 'I';
+  const extSet = new Set(Array.from(extensions));
+  let autoAddedF = false;
+  if (extSet.has('D') && !extSet.has('F')) {
+    extSet.add('F');
+    autoAddedF = true;
+  }
+
+  const gReq = ['M', 'A', 'F', 'D', 'Zicsr', 'Zifencei'];
+  const usedG = effectiveBase === 'I' && gReq.every((e) => extSet.has(e));
+
+  const singleOrder = ['M', 'A', 'F', 'D', 'C', 'V'];
+  const zOrder = ['Zicsr', 'Zifencei'];
+
+  let main = effectiveBase;
+  if (usedG) {
+    main = 'G';
+    if (extSet.has('C')) main += 'C';
+    if (extSet.has('V')) main += 'V';
+  } else {
+    for (const k of singleOrder) {
+      if (extSet.has(k)) main += k;
+    }
+  }
+
+  const zParts = usedG ? [] : zOrder.filter((z) => extSet.has(z));
+  const name = `RV${cleanXlen}${main}${zParts.length ? `_${zParts.join('_')}` : ''}`;
+
+  return {
+    name,
+    normalizedExtensions: [...singleOrder.filter((k) => extSet.has(k)), ...zOrder.filter((z) => extSet.has(z))],
+    usedG,
+    effectiveBase,
+    autoAddedF,
+  };
+}
