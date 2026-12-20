@@ -826,6 +826,30 @@ export const GLOSSARY = [
     modules: ['m19'],
     see: ['privilege-mode', 'cache'],
   },
+  {
+    id: 'stall',
+    term: 'Stall (gelembung pipeline)',
+    en: 'Pipeline stall (bubble)',
+    def: 'Penundaan sementara (menyisipkan gelembung NOP) di dalam pipeline saat instruksi menunggu data dari instruksi sebelumnya.',
+    modules: ['m16'],
+    see: ['hazard', 'forwarding', 'flush'],
+  },
+  {
+    id: 'flush',
+    term: 'Flush (pembatalan instruksi)',
+    en: 'Pipeline flush',
+    def: 'Pembatalan instruksi yang terlanjur diambil di IF/ID ketika cabang (branch) ternyata diambil atau terjadi trap.',
+    modules: ['m16'],
+    see: ['hazard', 'control-hazard', 'stall'],
+  },
+  {
+    id: 'hit-rate',
+    term: 'Hit rate',
+    en: 'Cache hit rate',
+    def: 'Persentase akses memori yang berhasil ditemukan di dalam cache (Hits / Total Akses).',
+    modules: ['m17'],
+    see: ['cache', 'amat'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

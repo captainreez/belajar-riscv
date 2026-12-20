@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 8 — Halaman Pendukung & Polish (`kartu-rv32i.html`, `glosarium.html`, `tentang.html`, `404.html`, beranda)**
+- Fase aktif: **Fase 9 — Audit Akhir & Rilis v1.0.0**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 23 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 174/174 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 27 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 188/188 lulus)
 
 ## Sedang dikerjakan
-- Membangun halaman pendukung **Fase 8** (`referensi/kartu-rv32i.html`, `referensi/glosarium.html`, `tentang.html`, `404.html`, melengkapi `index.html`).
+- Audit akhir **Fase 9** (hapus banner Beta, lengkapi tautan footer, `npm run check` + `npm run shots` penuh, `qa/FINAL_REPORT.md`, tag `v1.0.0`).
 
 ## Langkah berikutnya
-1. Bangun `referensi/kartu-rv32i.html`, `referensi/glosarium.html`, `tentang.html`, dan `404.html` + tes E2E `pendukung.spec.mjs`.
-2. Jalankan audit **Fase 9**: hapus banner Beta, `npm run check` penuh + `qa/FINAL_REPORT.md` + tag `v1.0.0`.
+1. Hapus banner Beta di `site/assets/js/app/shell.js`, perbarui versi footer ke `v1.0.0`, dan jalankan `npm run check` + `npm run shots` penuh.
+2. Tulis `qa/FINAL_REPORT.md`, perbarui `PROGRESS.md`, commit rilis, dan buat tag lokal `v1.0.0`.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -24,7 +24,7 @@
 - [x] F5 Bab 2: M05–M13 + Lab simulator
 - [x] F6 Bab 3: pipeline/predictor core + M14–M16
 - [x] F7 Bab 4: cache/perf core + M17–M19
-- [ ] F8 Halaman pendukung & polish
+- [x] F8 Halaman pendukung & polish
 - [ ] F9 Audit akhir, rilis v1.0.0
 
 ## Status modul

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tentang — RISC-V Visual Lab</title>
+  <meta name="description" content="Informasi tentang RISC-V Visual Lab: tujuan pembelajaran, arsitektur statis tanpa pelacak, sumber rujukan, dan lisensi.">
+  <meta name="theme-color" content="#3B5BDB">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+  <script type="module" src="assets/js/pages/tentang.js"></script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="page">
+    <section class="page-head">
+      <h1>Tentang RISC-V Visual Lab</h1>
+      <p>Laboratorium belajar interaktif arsitektur komputer berbasis RV32IM untuk mahasiswa teknik pemula.</p>
+    </section>
+
+    <section class="card" style="margin-bottom: var(--sp-3);">
+      <h2>Tujuan &amp; Cara Memakai</h2>
+      <p>Setiap dari 20 modul (M00–M19) dibangun dengan prinsip <em>visual-first</em>: panggung interaktif terlebih dahulu, diikuti penjelasan singkat dan kuis dengan pembahasan lengkap. Gunakan tombol tema (Terang/Gelap) serta tombol "Kurangi animasi" di bilah atas sesuai kenyamananmu.</p>
+    </section>
+
+    <section class="card" style="margin-bottom: var(--sp-3);">
+      <h2>Teknologi &amp; Privasi</h2>
+      <p>Situs ini 100% statis menggunakan HTML, CSS, dan JavaScript ES2022 murni tanpa CDN, framework eksternal, atau pelacak analitik. Seluruh progres belajar dan draf kode simulator disimpan secara lokal di browser (<code>localStorage</code>).</p>
+    </section>
+
+    <section class="card" style="margin-bottom: var(--sp-3);">
+      <h2>Sumber Rujukan &amp; Transparansi</h2>
+      <p>Materi merujuk pada spesifikasi resmi RISC-V Unprivileged/Privileged serta buku teks <em>Computer Organization and Design: The Hardware/Software Interface (RISC-V Edition)</em> oleh Patterson &amp; Hennessy dan <em>Digital Design and Computer Architecture (RISC-V Edition)</em> oleh Harris &amp; Harris.</p>
+      <p>Konten disusun dengan bantuan AI dan diverifikasi dengan tes otomatis terhadap data acuan yang dicek silang dengan LLVM dan emulator Unicorn.</p>
+    </section>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini membutuhkan JavaScript untuk navigasi dinamis.</p></noscript>
+</body>
+</html>
