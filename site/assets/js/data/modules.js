@@ -231,7 +231,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 45,
     prereq: ['m08', 'm09', 'm10', 'm11', 'm12'],
-    ready: false,
+    ready: true,
     objectives: [
       'Merakit, menjalankan, dan melakukan step mundur/maju program.',
       'Memeriksa perubahan register, memori, dan keluaran ecall.',

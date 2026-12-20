@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M13 · Simulator: Misi Praktik + Lab Simulator)**
+- Fase aktif: **Fase 6 — Bab 3 Mikroarsitektur (berikutnya: M14 · Datapath Single-Cycle)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 15 halaman + checksum golden valid; `test:unit` 53/53 lulus; `lint:html` lulus; `test:e2e` 122/122 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 17 halaman + checksum golden valid; `test:unit` 53/53 lulus; `lint:html` lulus; `test:e2e` 134/134 lulus)
 
 ## Sedang dikerjakan
-- Membangun `ui/simulator.js`, **M13 (`site/modul/13-simulator.html`)**, dan **`site/lab/simulator.html`**.
+- Memulai **Fase 6**: `data/datapath-layout.js`, `core/datapath.js`, `ui/datapath-view.js`, dan **M14 (`site/modul/14-single-cycle.html`)**.
 
 ## Langkah berikutnya
-1. Selesaikan `ui/simulator.js`, **M13**, dan **`site/lab/simulator.html`**, tes `m13.spec.mjs`, screenshot, scorecard, dan commit (menutup Fase 5).
-2. Lanjutkan ke Fase 6 (Bab 3: M14–M16).
+1. Bangun `data/datapath-layout.js`, `core/datapath.js`, `ui/datapath-view.js`, dan **M14 (`site/modul/14-single-cycle.html`)**.
+2. Lanjutkan `core/pipeline.js`, `core/predictor.js`, `ui/pipeline-grid.js`, **M15**, dan **M16**.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -21,7 +21,7 @@
 - [ ] F2 Repo GitHub + CI + deploy Pages (beta) *(dilewati — pengguna akan push manual via Git Bash)*
 - [x] F3 Mesin inti (bits, isa, encoder, assembler, memori, cpu) + tes golden
 - [x] F4 Bab 0–1: M00–M04
-- [ ] F5 Bab 2: M05–M13 + Lab simulator
+- [x] F5 Bab 2: M05–M13 + Lab simulator
 - [ ] F6 Bab 3: pipeline/predictor core + M14–M16
 - [ ] F7 Bab 4: cache/perf core + M17–M19
 - [ ] F8 Halaman pendukung & polish
@@ -43,7 +43,7 @@
 | M10 | selesai | 4.9 | `npm run check` + 6 shots | 6 stage kontrol aliran, P02-sum golden, `m10.spec.mjs` |
 | M11 | selesai | 4.9 | `npm run check` + 6 shots | 6 stage fungsi/stack/rekursi P04, 3 bug nyata S5, `m11.spec.mjs` |
 | M12 | selesai | 4.9 | `npm run check` + 6 shots | `code-editor.js` + 5 stage assembler dua pass & `m12.spec.mjs` |
-| M13 | belum | – | – | – | |
+| M13 | selesai | 4.9 | `npm run check` + 12 shots | `simulator.js`, `examples.js`, `lab/simulator.html`, 6 misi, `m13.spec.mjs` |
 | M14 | belum | – | – | – | |
 | M15 | belum | – | – | – | |
 | M16 | belum | – | – | – | |
@@ -52,6 +52,11 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M13 & Lab Simulator selesai — Fase 5 rampung (score 4.9)
+- Membangun `site/assets/js/data/examples.js` (12 program golden), `site/assets/css/pages/simulator.css`, dan `site/assets/js/ui/simulator.js` (editor, register, memori, listing, breakpoint, run asinkron, step/mundur, bagikan `#src=`).
+- Membangun `site/lab/simulator.html` + `pages/lab-simulator.js` serta `site/modul/13-simulator.html` (4 stage termasuk 6 misi pemrograman berpemeriksa otomatis, 1 checkpoint, kuis 6 soal), `m13/*`, dan `tests/e2e/m13.spec.mjs`.
+- Memverifikasi `npm run check` lulus (17 halaman `check:static`, 53/53 unit, `lint:html`, 134/134 E2E) serta 12 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M12 selesai (score 4.9)
 - Membangun `site/modul/12-assembler.html` (S1–S5, 1 checkpoint `match`, kuis 7 soal, ringkasan, miskonsepsi), `m12.css`, `m12.js`, `m12/*`, dan `tests/e2e/m12.spec.mjs`.
 - Menambahkan 3 entri glosarium (`two-pass`, `linker`, `loader`) di `site/assets/js/data/glossary.js`.

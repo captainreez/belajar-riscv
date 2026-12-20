@@ -226,3 +226,19 @@ Catatan verifikasi: `npm run check` lulus (114/114 E2E termasuk `m11.spec.mjs`, 
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (122/122 E2E termasuk `m12.spec.mjs`, 53/53 unit test, `lint:html`, `check:static` 15 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M13 — Simulator: Misi Praktik (+ Lab Simulator)
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Tata letak simulator 2 kolom (editor kiri, register/memori/listing kanan, konsol bawah) & 6 kartu misi langsung jelas |
+| 2. Visual-first (≤120 kata/section) | 5 | 4 stage padat dan alat simulator lengkap |
+| 3. Interaktivitas bermakna | 5 | 12 program golden, breakpoint gutter, run asinkron 100k langkah, step/mundur, bagikan `#src=`, serta 6 misi berpemeriksa otomatis |
+| 4. Akurasi teknis (golden) | 5 | P04-factorial (`120`), breakpoint + step/mundur P02, dan batas langkah infinite loop diuji E2E |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px & 1280px (`modul/13-simulator.html` dan `lab/simulator.html`), tema terang & gelap |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah teknis konsisten |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (134/134 E2E termasuk `m13.spec.mjs` & smoke `lab/simulator.html`, 53/53 unit test, `lint:html`, `check:static` 17 halaman) dan 12 screenshot (`360/768/1280` × light/dark) diperiksa.
