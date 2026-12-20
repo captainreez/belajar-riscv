@@ -714,6 +714,22 @@ export const GLOSSARY = [
     modules: ['m03', 'm14', 'm15'],
     see: ['datapath'],
   },
+  {
+    id: 'throughput',
+    term: 'Throughput',
+    en: 'Throughput',
+    def: 'Jumlah tugas atau instruksi yang berhasil diselesaikan per satuan waktu; pipelining melipatgandakan throughput meski latensi tiap instruksi tidak turun.',
+    modules: ['m15', 'm18'],
+    see: ['pipeline', 'latency'],
+  },
+  {
+    id: 'latency',
+    term: 'Latensi',
+    en: 'Latency',
+    def: 'Total waktu yang dibutuhkan oleh satu instruksi tunggal dari awal (IF) hingga selesai (WB).',
+    modules: ['m15', 'm17', 'm18'],
+    see: ['pipeline', 'throughput'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

@@ -258,3 +258,19 @@ Catatan verifikasi: `npm run check` lulus (134/134 E2E termasuk `m13.spec.mjs` &
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (140/140 E2E termasuk `m14.spec.mjs`, 57/57 unit test termasuk `datapath.test.mjs`, `lint:html`, `check:static` 18 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M15 — Pipelining
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Analogi laundry, 5 tahap + 4 register pipeline, dan diagram `pipeline-grid` PL1 langsung terbaca |
+| 2. Visual-first (≤120 kata/section) | 5 | 5 stage interaktif ringkas dengan narator `aria-live` |
+| 3. Interaktivitas bermakna | 5 | Toggle laundry berurutan/pipeline + slider `n`, stepper siklus 1–9 sinkron snapshot WB..IF, pembuat grid 4×8, dan kalkulator `perf.js` |
+| 4. Akurasi teknis (golden) | 5 | `core/pipeline.js` lulus 7/7 program `pipeline.json` (forwarding & noForwarding); `perf.js` diuji unit |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px & 1280px, tema terang & gelap, tanpa overflow |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah glosarium (`pipeline`, `throughput`, `latency`) tertaut |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (148/148 E2E termasuk `m15.spec.mjs`, 59/59 unit test termasuk `pipeline.test.mjs` & `predictor.test.mjs`, `lint:html`, `check:static` 19 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.

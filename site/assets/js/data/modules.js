@@ -263,7 +263,7 @@ export const MODULES = [
     chapter: 3,
     minutes: 35,
     prereq: ['m14'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menjelaskan konsep pipelining dengan analogi dan pada CPU.',
       'Menyebutkan 5 tahap IF, ID, EX, MEM, WB dan register pipeline.',

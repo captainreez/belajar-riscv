@@ -1,0 +1,120 @@
+.m15-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.m15-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.m15-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-3);
+}
+
+.m15-snap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.m15-snap-card {
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.pl-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.pl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.pl-table th,
+.pl-table td {
+  padding: 5px 6px;
+  border: 1px solid var(--border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pl-asm-col {
+  text-align: left !important;
+  background: var(--surface-2);
+}
+
+.pl-cyc-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.is-cur-col {
+  outline: 2px solid var(--primary);
+}
+
+.pl-cell--if,
+.pl-cell--id,
+.pl-cell--ex,
+.pl-cell--mem,
+.pl-cell--wb {
+  background: var(--f-imm);
+  color: var(--field-text);
+  font-weight: 700;
+}
+
+.pl-cell--stall {
+  background: var(--surface-2);
+  color: var(--err);
+  font-weight: 700;
+}
+
+.m15-paint-btn {
+  min-width: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.m15-paint-btn.is-filled {
+  background: var(--f-imm);
+  color: var(--field-text);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+.m15-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+}

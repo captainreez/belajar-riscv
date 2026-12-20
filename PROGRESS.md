@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 6 — Bab 3 Mikroarsitektur (berikutnya: M15 · Pipelining)**
+- Fase aktif: **Fase 6 — Bab 3 Mikroarsitektur (berikutnya: M16 · Hazard, Forwarding & Prediksi Cabang)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 18 halaman + checksum golden valid; `test:unit` 57/57 lulus; `lint:html` lulus; `test:e2e` 140/140 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 19 halaman + checksum golden valid; `test:unit` 59/59 lulus; `lint:html` lulus; `test:e2e` 148/148 lulus)
 
 ## Sedang dikerjakan
-- Membangun `core/pipeline.js`, `ui/pipeline-grid.js`, dan **M15 (`site/modul/15-pipeline.html`)**.
+- Membangun **M16 (`site/modul/16-hazard.html`)** (menutup Fase 6).
 
 ## Langkah berikutnya
-1. Selesaikan `core/pipeline.js` (+ golden unit test `pipeline.json`), `ui/pipeline-grid.js`, dan **M15**.
-2. Lanjutkan `core/predictor.js`, **M16**, lalu Fase 7 (M17–M19).
+1. Selesaikan **M16 (`site/modul/16-hazard.html`)**, `m16.spec.mjs`, screenshot, scorecard, dan commit.
+2. Lanjutkan ke Fase 7 (`core/cache.js`, `ui/cache-view.js`, M17–M19).
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -45,13 +45,19 @@
 | M12 | selesai | 4.9 | `npm run check` + 6 shots | `code-editor.js` + 5 stage assembler dua pass & `m12.spec.mjs` |
 | M13 | selesai | 4.9 | `npm run check` + 12 shots | `simulator.js`, `examples.js`, `lab/simulator.html`, 6 misi, `m13.spec.mjs` |
 | M14 | selesai | 4.9 | `npm run check` + 6 shots | `datapath.js`, `datapath-view.js`, 6 stage single-cycle, `m14.spec.mjs` |
-| M15 | belum | – | – | – | |
+| M15 | selesai | 4.9 | `npm run check` + 6 shots | `pipeline.js` (7/7 golden), `pipeline-grid.js`, 5 stage, `m15.spec.mjs` |
 | M16 | belum | – | – | – | |
 | M17 | belum | – | – | – | |
 | M18 | belum | – | – | – | |
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M15 selesai (score 4.9)
+- Membangun `core/pipeline.js` (+ `tests/unit/pipeline.test.mjs` lulus 7/7 program `pipeline.json`), `core/predictor.js` (+ `tests/unit/predictor.test.mjs` lulus 4/4 `predictor.json`), dan `ui/pipeline-grid.js`.
+- Membangun `site/modul/15-pipeline.html` (S1–S5, 1 checkpoint, kuis 7 soal, ringkasan, miskonsepsi), `m15/*`, dan `tests/e2e/m15.spec.mjs`.
+- Menambahkan 2 entri glosarium (`throughput`, `latency`) di `site/assets/js/data/glossary.js`.
+- Memverifikasi `npm run check` lulus (19 halaman `check:static`, 59/59 unit, `lint:html`, 148/148 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M14 selesai (score 4.9)
 - Membangun `data/datapath-layout.js`, `data/control-table.js`, `core/datapath.js` (+ `tests/unit/datapath.test.mjs` lulus 37/37 mnemonic `control.json`), dan `ui/datapath-view.js`.
 - Membangun `site/modul/14-single-cycle.html` (S1–S6, 2 checkpoint, kuis 8 soal, ringkasan, miskonsepsi), `m14/*`, dan `tests/e2e/m14.spec.mjs`.
