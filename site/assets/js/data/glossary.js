@@ -754,6 +754,30 @@ export const GLOSSARY = [
     modules: ['m16'],
     see: ['control-hazard'],
   },
+  {
+    id: 'locality',
+    term: 'Lokalitas (spasial & temporal)',
+    en: 'Locality of reference',
+    def: 'Kecenderungan program mengakses ulang data yang baru dipakai (temporal) dan data di alamat yang berdekatan (spasial).',
+    modules: ['m17'],
+    see: ['cache', 'amat'],
+  },
+  {
+    id: 'amat',
+    term: 'AMAT (Average Memory Access Time)',
+    en: 'Average Memory Access Time',
+    def: 'Rata-rata waktu akses memori: Hit Time + (Miss Rate × Miss Penalty).',
+    modules: ['m17', 'm18'],
+    see: ['cache', 'latency'],
+  },
+  {
+    id: 'write-back',
+    term: 'Write-back vs Write-through',
+    en: 'Write-back / Write-through',
+    def: 'Write-back menunda penulisan ke memori utama sampai blok dirty dikeluarkan; write-through menulis langsung ke memori pada setiap store.',
+    modules: ['m17'],
+    see: ['cache'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

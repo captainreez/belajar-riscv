@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M17 · Hierarki Memori &amp; Cache — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari hierarki memori, lokalitas spasial & temporal, pemecahan tag/index/offset, simulasi cache C1-C10, write-back vs write-through, 3C, dan AMAT.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M17 · Hierarki Memori &amp; Cache — RISC-V Visual Lab">
+  <meta property="og:description" content="Simulator cache interaktif lengkap dengan 10 skenario golden (DM, 2-way, FA, LRU, FIFO, WB/WT) dan kalkulator AMAT.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m17.css">
+  <script type="module" src="../assets/js/pages/m17.js"></script>
+</head>
+<body data-page="module" data-module-id="m17">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 4 · Modul 17 · ± 45 menit</p>
+      <h1>Hierarki Memori &amp; Cache</h1>
+      <p class="module-hero__lead">Bagaimana <span class="term" data-term="cache">cache</span> kecil yang sangat cepat memanfaatkan <span class="term" data-term="locality">lokalitas</span> agar memori terasa sebesar DRAM dan secepat register.</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="09-memori.html">M09 (Memori)</a></p>
+      <ul data-objectives>
+        <li>Menjelaskan hierarki memori dan prinsip lokalitas spasial/temporal.</li>
+        <li>Memecah alamat 32-bit menjadi <code>tag</code>, <code>index</code>, dan <code>offset</code>.</li>
+        <li>Mensimulasikan <em>hit/miss</em> untuk <em>direct-mapped</em>, <em>set-associative</em>, dan <em>fully-associative</em>.</li>
+        <li>Membandingkan LRU vs FIFO, <span class="term" data-term="write-back">write-back vs write-through</span>, 3C, dan <span class="term" data-term="amat">AMAT</span>.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">Piramida memori</h2>
+      <div class="scene-text">
+        <p>Semakin dekat ke CPU, memori semakin kecil kapasitasnya tetapi jauh lebih cepat. Aktifkan analogi manusiawi (1 siklus = 1 detik) untuk merasakan perbedaannya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m17-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">Lokalitas temporal &amp; spasial</h2>
+      <div class="scene-text">
+        <p>Program cenderung mengakses ulang data yang sama (temporal) dan tetangga alamatnya (spasial). Bandingkan pola berurutan dengan akses acak.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m17-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Membelah alamat: Tag | Index | Offset</h2>
+      <div class="scene-text">
+        <p>Alamat 32-bit dibagi menjadi <code>offset</code> (posisi byte dalam blok), <code>index</code> (memilih set), dan <code>tag</code> (identitas blok). Atur konfigurasi untuk melihat jumlah bitnya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m17-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m17-s3-check" aria-label="Cek pemahaman bit index"></section>
+
+    <section class="scene scene--wide" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Simulator cache (C1–C10)</h2>
+      <div class="scene-text">
+        <p>Pilih salah satu dari 10 skenario golden (C1–C10) untuk menjalankan simulasi langkah demi langkah atau sekaligus, lengkap dengan statistik hit/miss dan 3C.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m17-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">3C &amp; Kalkulator AMAT</h2>
+      <div class="scene-text">
+        <p><em>Miss</em> dibagi menjadi <em>Compulsory</em>, <em>Capacity</em>, dan <em>Conflict</em>. Hitung waktu akses rata-rata dengan rumus <code>AMAT = Hit Time + Miss Rate × Miss Penalty</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m17-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m17-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m17-summary-grid">
+        <div class="card">
+          <h3>Hierarki &amp; Lokalitas</h3>
+          <p>Lokalitas temporal &amp; spasial membuat cache kecil mencapai hit rate tinggi.</p>
+        </div>
+        <div class="card">
+          <h3>Tag | Index | Offset</h3>
+          <p>offset = log2(blok), index = log2(set), tag = 32 − index − offset.</p>
+        </div>
+        <div class="card">
+          <h3>Asosiativitas &amp; Kebijakan</h3>
+          <p>Set-associative mengurangi conflict miss; LRU lebih unggul dari FIFO pada lokalitas.</p>
+        </div>
+        <div class="card">
+          <h3>Write &amp; AMAT</h3>
+          <p>Write-back hemat bandwidth; AMAT = HitTime + MissRate × MissPenalty.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m17-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

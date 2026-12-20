@@ -290,3 +290,19 @@ Catatan verifikasi: `npm run check` lulus (148/148 E2E termasuk `m15.spec.mjs`, 
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (158/158 E2E termasuk `m16.spec.mjs`, 61/61 unit test termasuk `cache.test.mjs`, `lint:html`, `check:static` 20 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M17 — Hierarki Memori & Cache
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Piramida memori, heatmap lokalitas, pembelah alamat, dan tabel set × way langsung terbaca |
+| 2. Visual-first (≤120 kata/section) | 5 | 5 stage interaktif padat dengan narator `aria-live` |
+| 3. Interaktivitas bermakna | 5 | Analogi 1 siklus = 1 detik, 3 pola lokalitas, konfigurator Tag/Index/Offset, 10 skenario cache C1–C10, kalkulator AMAT |
+| 4. Akurasi teknis (golden) | 5 | `core/cache.js` lulus 10/10 skenario `cache.json` (C1–C10); C1/C6/C9/C10 diverifikasi E2E |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px & 1280px, tema terang & gelap, tanpa overflow |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah glosarium (`locality`, `amat`, `write-back`) tertaut |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (164/164 E2E termasuk `m17.spec.mjs`, 61/61 unit test, `lint:html`, `check:static` 21 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.

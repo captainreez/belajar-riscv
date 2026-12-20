@@ -295,7 +295,7 @@ export const MODULES = [
     chapter: 4,
     minutes: 45,
     prereq: ['m09'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menjelaskan hierarki memori dan prinsip lokalitas.',
       'Memecah alamat menjadi tag, index, dan offset.',

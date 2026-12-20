@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 7 — Bab 4 Memori & Performa (berikutnya: M17 · Hierarki Memori & Cache)**
+- Fase aktif: **Fase 7 — Bab 4 Memori & Performa (berikutnya: M18 · Mengukur Performa)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 20 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 158/158 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 21 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 164/164 lulus)
 
 ## Sedang dikerjakan
-- Memulai **Fase 7**: `ui/cache-view.js` dan **M17 (`site/modul/17-cache.html`)**.
+- Membangun **M18 (`site/modul/18-performa.html`)** dan **M19 (`site/modul/19-lanjutan.html`)**.
 
 ## Langkah berikutnya
-1. Bangun `ui/cache-view.js`, **M17 (`site/modul/17-cache.html`)**, tes `m17.spec.mjs`, screenshot, scorecard, dan commit.
-2. Lanjutkan **M18**, **M19**, lalu Fase 8 (halaman pendukung & polish).
+1. Selesaikan **M18 (`site/modul/18-performa.html`)**, `m18.spec.mjs`, screenshot, scorecard, dan commit.
+2. Selesaikan **M19 (`site/modul/19-lanjutan.html`)**, lalu masuk Fase 8 (halaman pendukung & polish).
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -47,11 +47,17 @@
 | M14 | selesai | 4.9 | `npm run check` + 6 shots | `datapath.js`, `datapath-view.js`, 6 stage single-cycle, `m14.spec.mjs` |
 | M15 | selesai | 4.9 | `npm run check` + 6 shots | `pipeline.js` (7/7 golden), `pipeline-grid.js`, 5 stage, `m15.spec.mjs` |
 | M16 | selesai | 4.9 | `npm run check` + 6 shots | 5 stage hazard/forwarding/reorder/prediktor & `m16.spec.mjs` |
-| M17 | belum | – | – | – | |
+| M17 | selesai | 4.9 | `npm run check` + 6 shots | `cache-view.js`, `cache-scenarios.js`, 5 stage cache C1–C10 & `m17.spec.mjs` |
 | M18 | belum | – | – | – | |
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M17 selesai (score 4.9)
+- Membangun `data/cache-scenarios.js` (C1–C10) dan `ui/cache-view.js`.
+- Membangun `site/modul/17-cache.html` (S1–S5, 1 checkpoint, kuis 7 soal, ringkasan, miskonsepsi), `m17/*`, dan `tests/e2e/m17.spec.mjs`.
+- Menambahkan 3 entri glosarium (`locality`, `amat`, `write-back`) di `site/assets/js/data/glossary.js`.
+- Memverifikasi `npm run check` lulus (21 halaman `check:static`, 61/61 unit, `lint:html`, 164/164 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M16 selesai — Fase 6 rampung (score 4.9)
 - Membangun `site/modul/16-hazard.html` (S1–S5, 1 checkpoint, kuis 8 soal, ringkasan, miskonsepsi), `m16/*`, dan `tests/e2e/m16.spec.mjs`.
 - Menambahkan dukungan sel `flush` pada `ui/pipeline-grid.js` serta 3 entri glosarium (`data-hazard`, `control-hazard`, `branch-prediction`).
