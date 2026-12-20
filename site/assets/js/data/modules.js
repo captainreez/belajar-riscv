@@ -87,7 +87,7 @@ export const MODULES = [
     chapter: 1,
     minutes: 25,
     prereq: ['m01', 'm02', 'm03'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menjelaskan ALU sebagai gabungan unit yang dipilih multiplexer.',
       'Membedakan SLT/SLTU dan SLL/SRL/SRA.',

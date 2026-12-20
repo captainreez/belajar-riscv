@@ -1,0 +1,123 @@
+.m04-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.m04-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.m04-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.m04-panel h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.m04-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.m04-table th,
+.m04-table td {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.m04-table tr.is-active {
+  background: var(--f-imm);
+  color: var(--field-text);
+  font-weight: 700;
+}
+
+.m04-units-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.m04-unit-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2);
+  opacity: 0.65;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.m04-unit-box.is-active {
+  opacity: 1;
+  border-color: var(--warning);
+  background: var(--f-imm);
+  color: var(--field-text);
+  font-weight: 700;
+}
+
+.m04-shift-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  margin-block: var(--sp-2);
+}
+
+.m04-nibble {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.m04-sbit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.m04-sbit.is-zero-in {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.m04-sbit.is-sign-in {
+  background: var(--f-funct3);
+  color: var(--field-text);
+  font-weight: 700;
+}
+
+.m04-sbit.is-one {
+  background: var(--f-imm);
+  color: var(--field-text);
+  font-weight: 700;
+}
+
+.m04-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+}

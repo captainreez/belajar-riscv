@@ -3,24 +3,24 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M04 · ALU: Otak Hitung CPU)**
+- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M05 · ISA & Dunia RISC-V)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 6 halaman + checksum golden valid; `test:unit` 45/45 lulus; `lint:html` lulus; `test:e2e` 46/46 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 7 halaman + checksum golden valid; `test:unit` 45/45 lulus; `lint:html` lulus; `test:e2e` 54/54 lulus)
 
 ## Sedang dikerjakan
-- Menyelesaikan modul **M04 (`site/modul/04-alu.html`)** beserta audit Fase 4.
+- Memulai Fase 5 (Bab 2): modul **M05 (`site/modul/05-isa.html`)** hingga **M13 + Lab Simulator (`site/lab/simulator.html`)**.
 
 ## Langkah berikutnya
-1. Selesaikan **M04 (`site/modul/04-alu.html`)**, tes E2E `m04.spec.mjs`, audit screenshot, review independen, scorecard, audit akhir Fase 4, dan commit.
-2. Lanjut ke Fase 5 (Bab 2: M05–M13 + Lab Simulator).
+1. Selesaikan **M05 (`site/modul/05-isa.html`)** beserta unit test pembangun varian `buildRiscvVariant`, `m05.spec.mjs`, audit screenshot, review independen, scorecard, dan commit.
+2. Lanjutkan secara berurutan M06–M13 dan komponen Lab Simulator.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
 - [x] F1 Fondasi desain, shell, komponen UI, beranda kerangka
 - [ ] F2 Repo GitHub + CI + deploy Pages (beta) *(dilewati — pengguna akan push manual via Git Bash)*
 - [x] F3 Mesin inti (bits, isa, encoder, assembler, memori, cpu) + tes golden
-- [ ] F4 Bab 0–1: M00–M04
+- [x] F4 Bab 0–1: M00–M04
 - [ ] F5 Bab 2: M05–M13 + Lab simulator
 - [ ] F6 Bab 3: pipeline/predictor core + M14–M16
 - [ ] F7 Bab 4: cache/perf core + M17–M19
@@ -34,7 +34,7 @@
 | M01 | selesai | 4.7 | 5 | 5/5 | Review independen putaran 1 diperbaiki & lolos putaran 2 |
 | M02 | selesai | 4.8 | 5 | 3/3 | Review independen putaran 1 (2 P0, 5 P1) diperbaiki & lolos putaran 2 |
 | M03 | selesai | 4.8 | 5 | 3/3 | Review independen putaran 1 (1 P0, 4 P1, 5 P2) diperbaiki & lolos putaran 2 |
-| M04 | belum | – | – | – | |
+| M04 | selesai | 4.7 | 5 | 3/3 | Review independen putaran 1 (3 P0, 6 P1, audit Bab 0–1) diperbaiki & lolos putaran 2 |
 | M05 | belum | – | – | – | |
 | M06 | belum | – | – | – | |
 | M07 | belum | – | – | – | |
@@ -52,6 +52,12 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-20 — Modul M04 selesai & Fase 4 (Bab 0–1) tuntas (score 4.7)
+- Dikerjakan: Membangun `site/modul/04-alu.html`, `m04.css`, `m04.js`, `m04/s1-blackbox.js`..`s7-playground.js`, `m04/quiz-data.js`, entri glosarium di `data/glossary.js` (+ perbaikan tautan `alu -> multiplexer`), serta tes `tests/unit/alu-edge.test.mjs` (10 operasi × 5 kasus tepi) dan `tests/e2e/m04.spec.mjs`.
+- Review & audit Fase 4: Subagent reviewer independen (`294e6fab`) menemukan 3 P0 (warna salinan tanda SRA `--f-opcode` → `--f-funct3`, tumpang tindih label garis bilangan S4, ketiadaan diagram SVG internal ALU di S2), 6 P1 (label panel A/B, tabel 360px terjepit, animasi/label dinamis S3, `aria-pressed` S2/S6, pengelompokan nibble S5), dan P2 — seluruhnya diperbaiki dan diaudit lintas M00–M04 (0 error HTML/axe/budget/glossary).
+- Hasil `npm run check`: `check:static` lulus (7 halaman, checksum golden valid), `test:unit` 45/45 lulus, `lint:html` lulus, `test:e2e` 54/54 lulus.
+- Commit: (commit lokal M04 / penutup Fase 4)
+
 ### 2026-12-20 — Modul M03 selesai (score 4.8)
 - Dikerjakan: Membangun `site/modul/03-sekuensial.html`, `m03.css`, `m03.js`, `m03/s1-memory.js`..`s5-fsm.js`, `m03/quiz-data.js`, `ui/waveform.js`, menambah `createRegister`, `ghzToPeriodPs`, `periodPsToMaxGhz`, `evaluateTiming` di `core/logic.js`, entri glosarium di `data/glossary.js`, serta tes `tests/unit/sequential-timing.test.mjs` dan `tests/e2e/m03.spec.mjs`.
 - Review & perbaikan: Subagent reviewer independen (`5faa1101`) menemukan 1 P0 (`--f-op` seharusnya `--f-opcode` pada segmen `clk→Q`), 4 P1 (nomor ganda di kuis akhir, clipping SVG DFF di 360px, teks bar S4 terpotong, absen kepala panah FSM S5), dan 5 P2 — seluruhnya diperbaiki dan diverifikasi ulang via screenshot putaran 2 & `npm run check`.

@@ -77,3 +77,20 @@ Review independen: Putaran 1 oleh subagent reviewer (`c7b1e1e6`) menemukan 2 P0 
 
 **Rata-rata:** 4.8 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Review independen: Putaran 1 oleh subagent reviewer (`5faa1101`) menemukan 1 P0 (`--f-op` seharusnya `--f-opcode` pada segmen `clk→Q`) & 4 P1 (nomor ganda di kuis akhir, clipping SVG DFF di 360px, clipping teks bar S4, absen kepala panah FSM S5) serta beberapa P2; seluruhnya diperbaiki dan diverifikasi ulang via `npm run check` (46/46 E2E) & screenshot putaran 2.
+
+## M04 — ALU: Otak Hitung CPU · putaran 2 · 2026-12-20
+
+| Kriteria | Nilai | Bukti / catatan |
+|---|---|---|
+| 1. Akurasi teknis | 5 | Seluruh 10 operasi `alu()` & `ALU_OPS` teruji pada ≥ 5 kasus tepi (`alu-edge.test.mjs`: `0x80000000`, `0xFFFFFFFF`, geser `0`/`31`/`33`, `A + ~B + 1`, `SLT`/`SLTU`, serta catatan konvensi Patterson & Hennessy §9). |
+| 2. Visualisasi & interaktivitas | 5 | 7 stage interaktif: kotak hitam ALU bentuk V, diagram SVG internal 6 unit paralel → Mux `ALUControl`, stepper 3 tahap `A + ~B + 1` dengan kedipan inversi `~B`, dua garis bilangan `SLT`/`SLTU`, strip geser 32-bit terkelompok per 4 bit, perbandingan tanpa flag, & playground ber-riwayat. |
+| 3. Kejelasan bahasa & pedagogi | 5 | Prosa 19–38 kata/section, variasi jawaban kuis checkpoint & akhir lengkap, 2 kartu miskonsepsi, narator selalu terisi kembali saat Reset. |
+| 4. Konsistensi desain & tata letak | 5 | `m04.css` 0 hex literal, memakai `--f-funct3` ungu untuk bit salinan tanda SRA dan `var(--r-sm)`, semua panel `A` & `B` berlabel jelas. |
+| 5. Keterbacaan & tipografi | 4 | Tabel kode ALU memiliki pembungkus scroll horizontal `white-space: nowrap` agar di 360px teks sumber kode tidak terpotong per huruf. |
+| 6. Responsivitas (mobile & tablet) | 4 | Strip bit S5 dikelompokkan per 4 bit (wrap rapi 16+16 di 360px); titik & label `A`/`B` pada garis bilangan S4 dipisah vertikal/horizontal agar tidak menimpa `0`. |
+| 7. Aksesibilitas & animasi | 5 | Atribut `aria-pressed` pada kontrol S1/S2/S6, region tabel dapat digulir keyboard, animasi S3 menghormati `isReducedMotion()`, lulus axe-core & `reduced-motion`. |
+| 8. Kualitas teknis kode | 5 | Logika murni di `core/alu.js` + `core/bits.js`; relasi glosarium `alu -> multiplexer` diperbaiki; cleanup lengkap di `destroy()`. |
+| 9. Kegunaan & pengalaman belajar | 4 | Pengenalan simbol ALU V-shape dan sinyal `ALUControl`/`Zero` konsisten menyambung langsung ke Datapath M14. |
+
+**Rata-rata:** 4.7 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Review independen: Putaran 1 oleh subagent reviewer (`294e6fab`) menemukan 3 P0 (warna salinan tanda SRA abu-abu bukan ungu, label `A`/`B` bertumpuk di garis bilangan S4, ketiadaan diagram SVG internal ALU di S2) & 6 P1 (label panel A/B, tabel 360px terjepit, animasi/label dinamis S3, `aria-pressed` S2/S6, pengelompokan nibble S5) serta beberapa P2 + audit lengkap Bab 0–1; seluruhnya diperbaiki dan diverifikasi ulang via `npm run check` (54/54 E2E) & screenshot putaran 2.

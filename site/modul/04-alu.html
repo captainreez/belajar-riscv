@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M04 · ALU: Otak Hitung CPU — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari ALU 32-bit RISC-V: struktur internal dengan multiplexer, pengurangan A + ~B + 1, SLT vs SLTU, shift SLL/SRL/SRA, dan arsitektur tanpa flag.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M04 · ALU: Otak Hitung CPU — RISC-V Visual Lab">
+  <meta property="og:description" content="Pelajari cara kerja ALU 32-bit, pengurangan two's complement, perbandingan bertanda/tak bertanda, dan operasi geser bit.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m04.css">
+  <script type="module" src="../assets/js/pages/m04.js"></script>
+</head>
+<body data-page="module" data-module-id="m04">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 1 · Modul 04 · ± 25 menit</p>
+      <h1>ALU: Otak Hitung CPU</h1>
+      <p class="module-hero__lead">Bagaimana satu unit <span class="term" data-term="alu">ALU</span> (<em>Arithmetic Logic Unit</em>) dapat menghitung sepuluh operasi berbeda hanya lewat satu sinyal pemilih?</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="01-bilangan.html">M01</a> · <a href="02-logika.html">M02</a> · <a href="03-sekuensial.html">M03</a></p>
+      <ul data-objectives>
+        <li>Menjelaskan ALU sebagai kumpulan unit (adder, logika, <em>shifter</em> (penggeser), pembanding) yang dipilih oleh <span class="term" data-term="multiplexer">multiplexer</span>.</li>
+        <li>Menjelaskan pengurangan sebagai <code>A + ~B + 1</code>.</li>
+        <li>Membedakan <span class="term" data-term="slt">SLT</span> dan SLTU.</li>
+        <li>Membedakan operasi geser SLL, SRL, dan SRA.</li>
+        <li>Menjelaskan mengapa RISC-V tidak memakai <span class="term" data-term="flag-register">register flag</span>.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene scene--wide" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">ALU sebagai kotak hitam</h2>
+      <div class="scene-text">
+        <p><span class="term" data-term="alu">ALU</span> menerima dua operan 32-bit <code>A</code> dan <code>B</code>, lalu memakai sinyal kontrol 4-bit <span class="term" data-term="alu-control">ALUControl</span> untuk menghasilkan <code>Result</code> serta sinyal <code>Zero</code>.</p>
+        <p>Pilih operasi dan ubah masukan di bawah untuk mengamati keluarannya langsung.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m04-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">Di dalam ALU</h2>
+      <div class="scene-text">
+        <p>Di dalam ALU, semua sub-unit menghitung secara paralel. Sinyal <span class="term" data-term="alu-control">ALUControl</span> mengendalikan <em>multiplexer</em> akhir untuk memilih hasil yang diteruskan.</p>
+        <p>Klik operasi pada kontrol di bawah untuk melihat jalur yang disorot dan tabel kodenya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m04-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Pengurangan = penjumlahan</h2>
+      <div class="scene-text">
+        <p>ALU tidak butuh rangkaian pengurang terpisah. Dalam sistem <em>two's complement</em>, operasi <code>A − B</code> dihitung sebagai <code>A + (~B) + 1</code> menggunakan <em>adder</em> yang sama.</p>
+        <p>Ikuti tiga tahap animasi di bawah pada beberapa pasangan contoh.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m04-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">SLT vs SLTU</h2>
+      <div class="scene-text">
+        <p>Pola 32 bit yang sama memberi hasil perbandingan berbeda bergantung sudut pandangnya: <span class="term" data-term="slt">SLT</span> membaca bilangan bertanda (<em>signed</em>), sedangkan SLTU membaca tak bertanda (<em>unsigned</em>).</p>
+        <p>Uji preset <code>0xFFFFFFFF</code> vs <code>1</code> pada dua garis bilangan di bawah.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m04-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m04-s4-check" aria-label="Cek pemahaman SLT dan SLTU"></section>
+
+    <section class="scene scene--wide" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Operasi geser bit (Shift)</h2>
+      <div class="scene-text">
+        <p><code>SLL</code> mengisi 0 dari kanan, <code>SRL</code> mengisi 0 dari kiri, dan <code>SRA</code> menyalin bit tanda. RISC-V hanya memakai 5 bit bawah jumlah geser.</p>
+        <p>Coba masukkan <code>B = 33</code> untuk membuktikan hanya 5 bit terendah yang terpakai.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m04-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s6" data-section="s6" aria-labelledby="s6-title">
+      <h2 id="s6-title">RISC-V tanpa register flag</h2>
+      <div class="scene-text">
+        <p>Banyak arsitektur menyimpan <span class="term" data-term="flag-register">flag</span> kondisi (Z, N, C, V). Sebaliknya, RISC-V membandingkan register langsung saat percabangan atau menulis 0/1 ke register lewat <code>slt</code>/<code>sltu</code>.</p>
+        <p>Bandingkan alur dua gaya tersebut di bawah ini.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s6" data-testid="m04-s6-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s7" data-section="s7" aria-labelledby="s7-title">
+      <h2 id="s7-title">ALU Playground</h2>
+      <div class="scene-text">
+        <p>Gabungkan seluruh operasi ALU 32-bit, lihat hasil dalam heksadesimal serta desimal <em>signed</em> dan <em>unsigned</em>, lalu catat riwayat pengujianmu.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s7" data-testid="m04-s7-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m04-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m04-summary-grid">
+        <div class="card">
+          <h3>Multiplexer Internal</h3>
+          <p>Semua sub-unit menghitung paralel; ALUControl memilih tepat satu hasil.</p>
+        </div>
+        <div class="card">
+          <h3>Sub = Add + ~B + 1</h3>
+          <p>Pengurangan memakai adder yang sama dengan membalik B dan memberi carry-in 1.</p>
+        </div>
+        <div class="card">
+          <h3>SLT vs SLTU &amp; Shift</h3>
+          <p>SLT memakai tafsir signed, SLTU unsigned. SLL/SRL isi 0; SRA salin bit tanda; shamt = B[4:0].</p>
+        </div>
+        <div class="card">
+          <h3>Tanpa Flag Tersembunyi</h3>
+          <p>Instruksi cabang membandingkan register langsung agar rancangan pipeline tetap sederhana.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m04-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

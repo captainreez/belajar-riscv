@@ -88,7 +88,7 @@ export const GLOSSARY = [
     en: 'Arithmetic Logic Unit',
     def: 'Unit hitung utama CPU yang menjalankan operasi aritmetika, logika, pergeseran, dan perbandingan.',
     modules: ['m04', 'm14'],
-    see: ['mux'],
+    see: ['multiplexer'],
   },
   {
     id: 'bit',
@@ -393,6 +393,30 @@ export const GLOSSARY = [
     def: 'Model rangkaian sekuensial dengan jumlah keadaan terbatas yang berpindah antar keadaan berdasarkan masukan dan sinyal clock.',
     modules: ['m03', 'm16'],
     see: ['rangkaian-sekuensial'],
+  },
+  {
+    id: 'alu-control',
+    term: 'ALUControl',
+    en: 'ALU control signal',
+    def: 'Sinyal kontrol 4-bit yang memilih operasi mana dari dalam ALU (AND, OR, ADD, SUB, shift, atau pembanding) yang diteruskan ke keluaran.',
+    modules: ['m04', 'm14'],
+    see: ['alu', 'multiplexer'],
+  },
+  {
+    id: 'slt',
+    term: 'SLT / SLTU',
+    en: 'Set Less Than (Signed / Unsigned)',
+    def: 'Operasi ALU yang menghasilkan 1 jika A < B dan 0 jika sebaliknya; SLT menafsirkan bertanda sedangkan SLTU tak bertanda.',
+    modules: ['m04', 'm08'],
+    see: ['alu', 'twos-complement'],
+  },
+  {
+    id: 'flag-register',
+    term: 'Register flag',
+    en: 'Condition flags register',
+    def: 'Register tersembunyi penyimpan status Z, N, C, V pada arsitektur non-RISC-V; RISC-V tidak memakainya agar pipeline tetap sederhana.',
+    modules: ['m01', 'm04', 'm10'],
+    see: ['alu', 'pipeline'],
   },
 ];
 
