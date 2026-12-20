@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M03 · Rangkaian Sekuensial &amp; Clock — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari D flip-flop, sinyal clock, register dengan write-enable, jalur kritis, dan mesin keadaan FSM secara interaktif.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M03 · Rangkaian Sekuensial &amp; Clock — RISC-V Visual Lab">
+  <meta property="og:description" content="Pelajari D flip-flop, clock, register, jalur kritis, dan FSM secara visual.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m03.css">
+  <script type="module" src="../assets/js/pages/m03.js"></script>
+</head>
+<body data-page="module" data-module-id="m03">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 1 · Modul 03 · ± 20 menit</p>
+      <h1>Rangkaian Sekuensial &amp; Clock</h1>
+      <p class="module-hero__lead">Bagaimana prosesor mengingat nilai antar siklus dan menjaga seluruh sinyal tetap selaras pada irama detak <em>clock</em>?</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="02-logika.html">M02 · Gerbang Logika &amp; Rangkaian Kombinasional</a></p>
+      <ul data-objectives>
+        <li>Membedakan <span class="term" data-term="rangkaian-kombinasional">rangkaian kombinasional</span> (tanpa memori) dan <span class="term" data-term="rangkaian-sekuensial">rangkaian sekuensial</span> (punya keadaan).</li>
+        <li>Menjelaskan <span class="term" data-term="flip-flop">D flip-flop</span> yang berubah hanya pada <span class="term" data-term="tepi-naik">tepi naik</span> <span class="term" data-term="clock">clock</span>.</li>
+        <li>Menjelaskan <span class="term" data-term="register">register</span> sebagai kumpulan flip-flop dengan <span class="term" data-term="write-enable">write-enable</span>.</li>
+        <li>Menghubungkan periode <em>clock</em> dengan <span class="term" data-term="jalur-kritis">jalur kritis</span>.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">Rangkaian yang bisa mengingat</h2>
+      <div class="scene-text">
+        <p>Keluaran rangkaian kombinasional hanya bergantung pada masukan saat ini. Sebaliknya, <span class="term" data-term="rangkaian-sekuensial">rangkaian sekuensial</span> ikut mengingat keadaan sebelumnya.</p>
+        <p>Klik tombol masukan yang sama pada penjumlah dan penghitung di bawah untuk melihat perbedaannya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m03-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">D flip-flop &amp; clock</h2>
+      <div class="scene-text">
+        <p><span class="term" data-term="flip-flop">D flip-flop</span> menyalin masukan <code>D</code> ke keluaran <code>Q</code> hanya saat <span class="term" data-term="tepi-naik">tepi naik</span> <em>clock</em>. Di luar momen itu, nilai <code>Q</code> tetap.</p>
+        <p>Ubah saklar <code>D</code> kapan saja, lalu tekan tik <em>clock</em> dan pantau diagram gelombang di bawah.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m03-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m03-s2-check" aria-label="Cek pemahaman D flip-flop"></section>
+
+    <section class="scene scene--wide" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Register 8-bit dengan write enable</h2>
+      <div class="scene-text">
+        <p><span class="term" data-term="register">Register</span> menggabungkan beberapa flip-flop pada satu sinyal <em>clock</em> yang sama. Sinyal <span class="term" data-term="write-enable">write enable</span> (WE) menentukan apakah nilai baru dimuat.</p>
+        <p>Uji mematikan WE sebelum menekan tik <em>clock</em> untuk melihat data lama dipertahankan.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m03-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Clock &amp; jalur kritis</h2>
+      <div class="scene-text">
+        <p>Periode <em>clock</em> (<code>T = 1/f</code>) harus lebih besar atau sama dengan waktu tunda <span class="term" data-term="jalur-kritis">jalur kritis</span> ditambah beban register.</p>
+        <p>Naikkan frekuensi hingga melampaui batas periode untuk menyaksikan pelanggaran <em>timing</em>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m03-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m03-s4-check" aria-label="Cek pemahaman jalur kritis"></section>
+
+    <section class="scene" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Mesin keadaan kecil: penghitung 2-bit jenuh</h2>
+      <div class="scene-text">
+        <p>Gabungan register dan logika keadaan-berikutnya membentuk <span class="term" data-term="fsm">mesin keadaan</span> (<em>finite state machine</em> / FSM).</p>
+        <p>Tekan Naik atau Turun untuk melihat keadaan jenuh di <code>00</code> dan <code>11</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m03-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m03-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m03-summary-grid">
+        <div class="card">
+          <h3>Kombinasional vs Sekuensial</h3>
+          <p>Kombinasional tidak berkeadaan; sekuensial menyimpan memori antar langkah.</p>
+        </div>
+        <div class="card">
+          <h3>D Flip-Flop &amp; Tepi Naik</h3>
+          <p>Keluaran Q hanya berubah mengikuti D saat tepi naik clock (0 → 1).</p>
+        </div>
+        <div class="card">
+          <h3>Register &amp; WE</h3>
+          <p>Register 8/32-bit memuat D pada tepi clock hanya jika sinyal WE aktif (1).</p>
+        </div>
+        <div class="card">
+          <h3>Periode &amp; Jalur Kritis</h3>
+          <p>Periode T = 1/f wajib menampung clk→Q + logika terlama + setup. FSM memakai register keadaan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m03-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

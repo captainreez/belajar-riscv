@@ -1,0 +1,148 @@
+.m03-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.m03-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-3);
+}
+
+.m03-panel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.m03-panel h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.m03-dff-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: center;
+  margin-bottom: var(--sp-3);
+}
+
+.m03-dff-row > * {
+  min-width: 0;
+}
+
+.m03-dff-row > div:first-child svg {
+  max-width: 240px;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .m03-dff-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.m03-lamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+}
+
+.m03-lamp.is-on {
+  background: var(--f-imm);
+  color: var(--field-text);
+  border-color: var(--warning);
+}
+
+.m03-timing-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-block: var(--sp-3);
+}
+
+.m03-bar-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.m03-seg-clkq {
+  background: var(--f-opcode);
+  color: var(--field-text);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.m03-seg-logic {
+  background: var(--f-imm);
+  color: var(--field-text);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.m03-seg-setup {
+  background: var(--f-rs1);
+  color: var(--field-text);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.m03-period-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--primary);
+}
+
+.m03-violation {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--danger);
+  background: var(--surface);
+  color: var(--danger);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.m03-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+}

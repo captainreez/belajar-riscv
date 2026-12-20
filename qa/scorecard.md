@@ -60,3 +60,20 @@ Review independen: Putaran 1 oleh subagent reviewer (`a793879a`) menemukan 1 P0 
 
 **Rata-rata:** 4.8 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Review independen: Putaran 1 oleh subagent reviewer (`c7b1e1e6`) menemukan 2 P0 (pengkabelan SVG HA/FA & ketiadaan tabel kebenaran sinkron di S3) serta 5 P1 (tabrakan label Mux 4:1, `<select>` 360px terpotong, fokus keyboard S1/S2 hilang saat render, celah port gerbang SVG, `Jalankan` S4 melompat tanpa animasi); seluruhnya diperbaiki dan diverifikasi ulang via `npm run check` (38/38 E2E) & screenshot putaran 2.
+
+## M03 — Rangkaian Sekuensial & Clock · putaran 2 · 2026-12-20
+
+| Kriteria | Nilai | Bukti / catatan |
+|---|---|---|
+| 1. Akurasi teknis | 5 | DFF tepi naik, register 8-bit dengan WE, konversi f↔T, jalur kritis `lw` 750 ps → 1,33 GHz (04-referensi §9), & FSM 2-bit jenuh diuji di `sequential-timing.test.mjs`. |
+| 2. Visualisasi & interaktivitas | 5 | 5 stage interaktif: kombinasional vs sekuensial, DFF + *waveform* 16 siklus, register 8-bit WE + waveform bus heks, simulasi batas periode `T` vs jalur kritis, & FSM 2-bit jenuh dengan panah arah. |
+| 3. Kejelasan bahasa & pedagogi | 5 | Teks 33–40 kata/section, desimal memakai koma Indonesia, variasi indeks jawaban kuis, 2 cek pemahaman + 6 kuis akhir + 2 flipcard miskonsepsi. |
+| 4. Konsistensi desain & tata letak | 5 | Menggunakan token `--f-opcode` (0 hex di `m03.css`), bar timing + legenda rapi di light/dark mode. |
+| 5. Keterbacaan & tipografi | 5 | Monospace & font token terjaga; label bar tidak terklip; nomor ganda pada prompt kuis dihapus. |
+| 6. Responsivitas (mobile & tablet) | 4 | DFF SVG di 360px tidak lagi terpotong; waveform dapat digulir horizontal; layout 2-kolom menumpuk rapi. |
+| 7. Aksesibilitas & animasi | 5 | Kontainer waveform dapat difokus keyboard (`tabindex="0"` + `role="region"`), lolos axe-core desktop/mobile & `reduced-motion`. |
+| 8. Kualitas teknis kode | 5 | Logika murni `createDff`, `createRegister`, `ghzToPeriodPs`, `periodPsToMaxGhz`, `evaluateTiming` di `core/logic.js`; cleanup interval & listener di `destroy()`. |
+| 9. Kegunaan & pengalaman belajar | 4 | Penghubung eksplisit ke Register File M14 & Prediktor 2-bit M16 lewat callout terarah dan glosarium. |
+
+**Rata-rata:** 4.8 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Review independen: Putaran 1 oleh subagent reviewer (`5faa1101`) menemukan 1 P0 (`--f-op` seharusnya `--f-opcode` pada segmen `clk→Q`) & 4 P1 (nomor ganda di kuis akhir, clipping SVG DFF di 360px, clipping teks bar S4, absen kepala panah FSM S5) serta beberapa P2; seluruhnya diperbaiki dan diverifikasi ulang via `npm run check` (46/46 E2E) & screenshot putaran 2.

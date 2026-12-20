@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M03 · Rangkaian Sekuensial & Clock)**
+- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M04 · ALU: Otak Hitung CPU)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 5 halaman + checksum golden valid; `test:unit` 30/30 lulus; `lint:html` lulus; `test:e2e` 38/38 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 6 halaman + checksum golden valid; `test:unit` 45/45 lulus; `lint:html` lulus; `test:e2e` 46/46 lulus)
 
 ## Sedang dikerjakan
-- Membangun modul **M03 (`site/modul/03-sekuensial.html`)**, tes unit & E2E, lalu **M04 (`site/modul/04-alu.html`)**.
+- Menyelesaikan modul **M04 (`site/modul/04-alu.html`)** beserta audit Fase 4.
 
 ## Langkah berikutnya
-1. Selesaikan **M03 (`site/modul/03-sekuensial.html`)** beserta tes unit perhitungan f↔T, `m03.spec.mjs`, audit screenshot, review independen, scorecard, dan commit.
-2. Bangun **M04 (`site/modul/04-alu.html`)** beserta audit Fase 4.
+1. Selesaikan **M04 (`site/modul/04-alu.html`)**, tes E2E `m04.spec.mjs`, audit screenshot, review independen, scorecard, audit akhir Fase 4, dan commit.
+2. Lanjut ke Fase 5 (Bab 2: M05–M13 + Lab Simulator).
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -33,7 +33,7 @@
 | M00 | selesai | 4.9 | 5 | 6/6 | Review independen putaran 1 diperbaiki & lolos putaran 2 |
 | M01 | selesai | 4.7 | 5 | 5/5 | Review independen putaran 1 diperbaiki & lolos putaran 2 |
 | M02 | selesai | 4.8 | 5 | 3/3 | Review independen putaran 1 (2 P0, 5 P1) diperbaiki & lolos putaran 2 |
-| M03 | belum | – | – | – | |
+| M03 | selesai | 4.8 | 5 | 3/3 | Review independen putaran 1 (1 P0, 4 P1, 5 P2) diperbaiki & lolos putaran 2 |
 | M04 | belum | – | – | – | |
 | M05 | belum | – | – | – | |
 | M06 | belum | – | – | – | |
@@ -52,6 +52,12 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-20 — Modul M03 selesai (score 4.8)
+- Dikerjakan: Membangun `site/modul/03-sekuensial.html`, `m03.css`, `m03.js`, `m03/s1-memory.js`..`s5-fsm.js`, `m03/quiz-data.js`, `ui/waveform.js`, menambah `createRegister`, `ghzToPeriodPs`, `periodPsToMaxGhz`, `evaluateTiming` di `core/logic.js`, entri glosarium di `data/glossary.js`, serta tes `tests/unit/sequential-timing.test.mjs` dan `tests/e2e/m03.spec.mjs`.
+- Review & perbaikan: Subagent reviewer independen (`5faa1101`) menemukan 1 P0 (`--f-op` seharusnya `--f-opcode` pada segmen `clk→Q`), 4 P1 (nomor ganda di kuis akhir, clipping SVG DFF di 360px, teks bar S4 terpotong, absen kepala panah FSM S5), dan 5 P2 — seluruhnya diperbaiki dan diverifikasi ulang via screenshot putaran 2 & `npm run check`.
+- Hasil `npm run check`: `check:static` lulus (6 halaman, checksum golden valid), `test:unit` 45/45 lulus, `lint:html` lulus, `test:e2e` 46/46 lulus.
+- Commit: (commit lokal M03)
+
 ### 2026-12-20 — Modul M02 selesai (score 4.8)
 - Dikerjakan: Membangun `site/modul/02-logika.html`, `m02.css`, `m02.js`, `m02/s1-gates.js`..`s6-decoder.js`, `m02/quiz-data.js`, `ui/gates-svg.js` (`gateSymbol`, `gatePorts`, `signalWire`, `muxTrapezium`), memperbarui `data/modules.js` & `data/glossary.js`, serta menambahkan tes `tests/unit/ripple-truth.test.mjs` dan `tests/e2e/m02.spec.mjs`.
 - Review & perbaikan: Subagent reviewer independen (`c7b1e1e6`) menemukan 2 P0 (kabel Half/Full Adder terputus & menembus gerbang serta absennya tabel kebenaran sinkron di S3) dan 5 P1 (tabrakan label Mux 4:1, `<select>` 360px terpotong, fokus keyboard S1/S2 hilang saat update DOM, celah port gerbang SVG, dan tombol Jalankan S4 tanpa animasi langkah) — seluruhnya diperbaiki dan diverifikasi lewat screenshot putaran 2 & `npm run check`.

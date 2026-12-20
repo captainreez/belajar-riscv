@@ -71,7 +71,7 @@ export const MODULES = [
     chapter: 1,
     minutes: 20,
     prereq: ['m02'],
-    ready: false,
+    ready: true,
     objectives: [
       'Membedakan rangkaian kombinasional dan sekuensial.',
       'Menjelaskan D flip-flop dan register dengan write-enable.',

@@ -154,3 +154,64 @@ export function createDff(initial = 0) {
     },
   };
 }
+
+/**
+ * Membuat model register n-bit dengan write enable (WE) yang memperbarui nilai saat tepi naik clock.
+ * @param {number} [bits=8] - Lebar bit register (1..32).
+ * @param {number} [initial=0] - Nilai awal.
+ * @returns {{ get state(): number, tick: (rising: boolean, we: boolean, d: number) => number }} Model register.
+ */
+export function createRegister(bits = 8, initial = 0) {
+  const mask = bits >= 32 ? 0xFFFFFFFF : ((1 << bits) - 1);
+  let q = (initial & mask) >>> 0;
+  return {
+    get state() {
+      return q;
+    },
+    tick(rising, we, d) {
+      if (rising && we) q = (d & mask) >>> 0;
+      return q;
+    },
+  };
+}
+
+/**
+ * Mengonversi frekuensi clock dalam GHz menjadi periode dalam pikodetik (ps).
+ * @param {number} freqGhz - Frekuensi clock (GHz), harus > 0.
+ * @returns {number} Periode clock dalam pikodetik (ps).
+ */
+export function ghzToPeriodPs(freqGhz) {
+  if (!(freqGhz > 0)) return Infinity;
+  return 1000 / freqGhz;
+}
+
+/**
+ * Mengonversi total delay jalur kritis (ps) menjadi frekuensi maksimum dalam GHz.
+ * @param {number} periodPs - Periode/delay minimum dalam pikodetik (ps), harus > 0.
+ * @returns {number} Frekuensi maksimum (GHz).
+ */
+export function periodPsToMaxGhz(periodPs) {
+  if (!(periodPs > 0)) return Infinity;
+  return 1000 / periodPs;
+}
+
+/**
+ * Mengevaluasi batas timing satu siklus clock terhadap jalur kritis (clk->Q + logika + setup).
+ * @param {number} freqGhz - Frekuensi clock target (GHz).
+ * @param {number} logicPs - Delay logika kombinasional (ps).
+ * @param {number} [clkToQPs=40] - Delay clk->Q register (ps).
+ * @param {number} [setupPs=60] - Setup time register tujuan (ps).
+ * @returns {{ periodPs: number, requiredPs: number, slackPs: number, valid: boolean, maxFreqGhz: number }} Hasil evaluasi timing.
+ */
+export function evaluateTiming(freqGhz, logicPs, clkToQPs = 40, setupPs = 60) {
+  const periodPs = ghzToPeriodPs(freqGhz);
+  const requiredPs = clkToQPs + logicPs + setupPs;
+  const slackPs = periodPs - requiredPs;
+  return {
+    periodPs,
+    requiredPs,
+    slackPs,
+    valid: periodPs >= requiredPs,
+    maxFreqGhz: periodPsToMaxGhz(requiredPs),
+  };
+}
