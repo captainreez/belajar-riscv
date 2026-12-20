@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M02 · Gerbang Logika &amp; Rangkaian Kombinasional — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari gerbang logika dasar, half/full adder, ripple-carry adder, multiplexer, dan decoder secara interaktif.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M02 · Gerbang Logika &amp; Rangkaian Kombinasional — RISC-V Visual Lab">
+  <meta property="og:description" content="Pelajari gerbang logika, adder, multiplexer, dan decoder penyusun prosesor RISC-V.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m02.css">
+  <script type="module" src="../assets/js/pages/m02.js"></script>
+</head>
+<body data-page="module" data-module-id="m02">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 1 · Modul 02 · ± 30 menit</p>
+      <h1>Gerbang Logika &amp; Rangkaian Kombinasional</h1>
+      <p class="module-hero__lead">Bagaimana sinyal 0 dan 1 diolah menjadi penjumlahan, pemilihan jalur data, dan pengalamatan register?</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="01-bilangan.html">M01 · Bilangan &amp; Representasi Data</a></p>
+      <ul data-objectives>
+        <li>Menjelaskan fungsi <span class="term" data-term="gerbang-logika">gerbang logika</span> NOT, AND, OR, XOR, NAND, dan NOR lewat <span class="term" data-term="tabel-kebenaran">tabel kebenaran</span>.</li>
+        <li>Menyusun <span class="term" data-term="half-adder">half adder</span> dan <span class="term" data-term="full-adder">full adder</span>.</li>
+        <li>Menjelaskan <span class="term" data-term="ripple-carry">ripple-carry adder</span> dan pertambahan <em>delay</em> (tunda)-nya.</li>
+        <li>Menjelaskan <span class="term" data-term="multiplexer">multiplexer</span> dan <span class="term" data-term="decoder">decoder</span> di dalam CPU.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene scene--wide" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">Gerbang dasar</h2>
+      <div class="scene-text">
+        <p>Setiap <span class="term" data-term="gerbang-logika">gerbang logika</span> mengubah masukan 0/1 menjadi keluaran 0/1 sesuai aturan tetap pada <span class="term" data-term="tabel-kebenaran">tabel kebenaran</span>.</p>
+        <p>Klik saklar A dan B pada tiap kartu untuk melihat kabel menyala amber saat bernilai 1.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m02-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">Tebak gerbang misteri</h2>
+      <div class="scene-text">
+        <p>Tabel kebenaran adalah identitas unik sebuah gerbang. Dari masukan dan keluaran, kamu bisa mengenali isi kotak hitam.</p>
+        <p>Ubah input A dan B hingga minimal dua baris tabel terisi, lalu pilih gerbang yang sesuai.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m02-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Half adder &amp; full adder</h2>
+      <div class="scene-text">
+        <p>Bagaimana gerbang logika menjumlahkan dua bit? Penjumlahan 1-bit memakai XOR untuk <code>Sum</code> dan AND/OR untuk <code>Cout</code>.</p>
+        <p>Bandingkan Half Adder dan Full Adder (yang ikut menerima <code>Cin</code>), lalu telusuri alur gerbangnya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m02-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m02-s3-check" aria-label="Cek pemahaman full adder"></section>
+
+    <section class="scene scene--wide" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Ripple-carry adder 8-bit</h2>
+      <div class="scene-text">
+        <p>Penjumlahan 8-bit merangkai delapan Full Adder dari kanan ke kiri. Carry keluar tiap kotak masuk ke bit kirinya.</p>
+        <p>Pilih preset <code>0x0F + 0x01</code> dan klik Jalankan untuk melihat mengapa lebar bit memperlambat penjumlah.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m02-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Multiplexer: saklar pemilih</h2>
+      <div class="scene-text">
+        <p>CPU sering memilih satu sumber data dari beberapa pilihan, misalnya register atau konstanta. Tugas ini dikerjakan <span class="term" data-term="multiplexer">multiplexer</span> (mux).</p>
+        <p>Ubah sinyal <code>select</code> untuk melihat jalur mana yang diteruskan ke output.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m02-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s6" data-section="s6" aria-labelledby="s6-title">
+      <h2 id="s6-title">Decoder: memilih satu dari banyak</h2>
+      <div class="scene-text">
+        <p>Kebalikan dari memilih banyak ke satu, <span class="term" data-term="decoder">decoder</span> menyalakan tepat satu keluaran dari alamat biner <code>n</code>-bit.</p>
+        <p>Coba ubah mode ke <code>5 → 32</code> untuk melihat bagaimana CPU memilih satu dari 32 register.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s6" data-testid="m02-s6-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m02-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m02-summary-grid">
+        <div class="card">
+          <h3>6 Gerbang Dasar</h3>
+          <p>NOT, AND, OR, XOR, NAND, dan NOR mengolah 0/1 berdasarkan tabel kebenaran.</p>
+        </div>
+        <div class="card">
+          <h3>Half &amp; Full Adder</h3>
+          <p>Sum memakai XOR; carry keluar memakai AND dan OR.</p>
+        </div>
+        <div class="card">
+          <h3>Rantai Ripple-Carry</h3>
+          <p>Carry merambat dari LSB ke MSB sehingga delay bertambah linear terhadap jumlah bit.</p>
+        </div>
+        <div class="card">
+          <h3>Mux &amp; Decoder</h3>
+          <p>Mux memilih satu dari banyak masukan; decoder menyalakan satu dari 2<sup>n</sup> keluaran.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m02-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

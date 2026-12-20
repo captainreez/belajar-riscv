@@ -43,3 +43,20 @@ Review independen: Putaran 1 oleh subagent reviewer (`06665990`) menemukan 2 P0 
 
 **Rata-rata:** 4.7 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Review independen: Putaran 1 oleh subagent reviewer (`a793879a`) menemukan 1 P0 (slider S3 menghancurkan fokus) & 4 P1 (perataan nibble/kolom carry/kotak byte 360px/label roda two's complement); seluruhnya diperbaiki dan diverifikasi ulang via `npm run check` (38/38 E2E) & screenshot putaran 2.
+
+## M02 — Gerbang Logika & Rangkaian Kombinasional · putaran 2 · 2026-12-20
+
+| Kriteria | Nilai | Bukti / catatan |
+|---|---|---|
+| 1. Akurasi teknis | 5 | 6 gerbang dasar, half adder, full adder (diagram + tabel kebenaran sinkron 4/8 baris), ripple-carry adder 8-bit (`rippleAdd`), mux 2:1/4:1, & decoder 3→8 / 5→32 teruji lengkap di `ripple-truth.test.mjs`. |
+| 2. Visualisasi & interaktivitas | 5 | 6 stage visual interaktif: saklar 6 gerbang, tebak gerbang misteri 5 ronde, adder 2/3 tahap dengan titik percabangan kabel akurat, animasi rambatan carry FA0→FA7 & grafik delay 4–32 bit, mux trapesium, decoder one-hot. |
+| 3. Kejelasan bahasa & pedagogi | 5 | Teks ≤ 33 kata/section, istilah *delay* (tunda) konsisten, tabel kebenaran sinkron di S1/S2/S3, cek pemahaman inline + 7 kuis akhir + 2 flipcard miskonsepsi. |
+| 4. Konsistensi desain & tata letak | 5 | `m02.css` 0 hex literal, seluruh warna memakai token CSS; layout diagram & tabel rapi di 360/768/1280px light & dark tanpa tabrakan teks Mux atau clipping `<select>`. |
+| 5. Keterbacaan & tipografi | 5 | Simbol SVG tajam dengan sambungan port presisi (`gatePorts`), notasi `2<sup>n</sup>`, font monospace konsisten. |
+| 6. Responsivitas (mobile & tablet) | 4 | Grid kartu, tabel adder, kontrol mux, dan 32 kotak register tersusun responsif di 360px tanpa horizontal overflow. |
+| 7. Aksesibilitas & animasi | 5 | Fokus keyboard terjaga pada tombol input S1 & S2 (update DOM in-place), animasi ripple S4 menghormati `isReducedMotion()`, lulus axe-core di desktop & mobile. |
+| 8. Kualitas teknis kode | 5 | Seluruh logika gerbang & ripple murni di `core/logic.js`; komponen SVG bersama `gates-svg.js` ber-JSDoc lengkap; cleanup `destroy()` di seluruh stage. |
+| 9. Kegunaan & pengalaman belajar | 4 | Jembatan konseptual langsung ke ALU/Datapath M04 & M14 via callout terintegrasi dan glosarium. |
+
+**Rata-rata:** 4.8 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Review independen: Putaran 1 oleh subagent reviewer (`c7b1e1e6`) menemukan 2 P0 (pengkabelan SVG HA/FA & ketiadaan tabel kebenaran sinkron di S3) serta 5 P1 (tabrakan label Mux 4:1, `<select>` 360px terpotong, fokus keyboard S1/S2 hilang saat render, celah port gerbang SVG, `Jalankan` S4 melompat tanpa animasi); seluruhnya diperbaiki dan diverifikasi ulang via `npm run check` (38/38 E2E) & screenshot putaran 2.

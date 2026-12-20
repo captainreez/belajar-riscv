@@ -1,0 +1,106 @@
+.m02-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.m02-gates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-3);
+}
+
+.m02-gate-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.m02-tt {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.m02-tt th,
+.m02-tt td {
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.m02-tt tr.is-active {
+  background: var(--f-imm);
+  color: var(--field-text);
+  font-weight: 700;
+}
+
+.m02-rca-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: var(--sp-2);
+  margin-block: var(--sp-3);
+}
+
+.m02-fa-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-2);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.m02-fa-box.is-computing {
+  border-color: var(--warning);
+  background: var(--f-imm);
+  color: var(--field-text);
+  font-weight: 700;
+}
+
+.m02-fa-box.is-done {
+  border-color: var(--success);
+}
+
+.m02-delay-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--sp-3);
+}
+
+.m02-delay-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 75px;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.m02-delay-fill {
+  height: 12px;
+  border-radius: var(--r-sm);
+  background: var(--primary);
+}
+
+.m02-reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 4px;
+  margin-top: var(--sp-3);
+}
+
+.m02-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--sp-3);
+}

@@ -39,7 +39,7 @@ export const MODULES = [
     chapter: 1,
     minutes: 30,
     prereq: ['m00'],
-    ready: false,
+    ready: true,
     objectives: [
       'Mengonversi bilangan antara desimal, biner, dan heksadesimal.',
       'Menjelaskan unsigned, two’s complement, carry, dan overflow.',
@@ -55,7 +55,7 @@ export const MODULES = [
     chapter: 1,
     minutes: 30,
     prereq: ['m01'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menjelaskan fungsi gerbang dasar lewat tabel kebenaran.',
       'Menyusun half adder, full adder, dan ripple-carry adder.',

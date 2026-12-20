@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M02 · Gerbang Logika & Rangkaian Kombinasional)**
+- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M03 · Rangkaian Sekuensial & Clock)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
 - `npm run check` terakhir: LULUS (`check:static` 5 halaman + checksum golden valid; `test:unit` 30/30 lulus; `lint:html` lulus; `test:e2e` 38/38 lulus)
 
 ## Sedang dikerjakan
-- Menyelesaikan review independen & commit modul **M02 (`site/modul/02-logika.html`)**, lalu lanjut ke **M03 (`site/modul/03-sekuensial.html`)**.
+- Membangun modul **M03 (`site/modul/03-sekuensial.html`)**, tes unit & E2E, lalu **M04 (`site/modul/04-alu.html`)**.
 
 ## Langkah berikutnya
-1. Selesaikan review & commit **M02 (`site/modul/02-logika.html`)**.
-2. Bangun **M03 (`site/modul/03-sekuensial.html`)** dan **M04 (`site/modul/04-alu.html`)** beserta audit Fase 4.
+1. Selesaikan **M03 (`site/modul/03-sekuensial.html`)** beserta tes unit perhitungan f↔T, `m03.spec.mjs`, audit screenshot, review independen, scorecard, dan commit.
+2. Bangun **M04 (`site/modul/04-alu.html`)** beserta audit Fase 4.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -32,7 +32,7 @@
 |---|---|---|---|---|---|
 | M00 | selesai | 4.9 | 5 | 6/6 | Review independen putaran 1 diperbaiki & lolos putaran 2 |
 | M01 | selesai | 4.7 | 5 | 5/5 | Review independen putaran 1 diperbaiki & lolos putaran 2 |
-| M02 | belum | – | – | – | |
+| M02 | selesai | 4.8 | 5 | 3/3 | Review independen putaran 1 (2 P0, 5 P1) diperbaiki & lolos putaran 2 |
 | M03 | belum | – | – | – | |
 | M04 | belum | – | – | – | |
 | M05 | belum | – | – | – | |
@@ -52,6 +52,12 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-20 — Modul M02 selesai (score 4.8)
+- Dikerjakan: Membangun `site/modul/02-logika.html`, `m02.css`, `m02.js`, `m02/s1-gates.js`..`s6-decoder.js`, `m02/quiz-data.js`, `ui/gates-svg.js` (`gateSymbol`, `gatePorts`, `signalWire`, `muxTrapezium`), memperbarui `data/modules.js` & `data/glossary.js`, serta menambahkan tes `tests/unit/ripple-truth.test.mjs` dan `tests/e2e/m02.spec.mjs`.
+- Review & perbaikan: Subagent reviewer independen (`c7b1e1e6`) menemukan 2 P0 (kabel Half/Full Adder terputus & menembus gerbang serta absennya tabel kebenaran sinkron di S3) dan 5 P1 (tabrakan label Mux 4:1, `<select>` 360px terpotong, fokus keyboard S1/S2 hilang saat update DOM, celah port gerbang SVG, dan tombol Jalankan S4 tanpa animasi langkah) — seluruhnya diperbaiki dan diverifikasi lewat screenshot putaran 2 & `npm run check`.
+- Hasil `npm run check`: `check:static` lulus (5 halaman, checksum golden valid), `test:unit` 30/30 lulus, `lint:html` lulus, `test:e2e` 38/38 lulus.
+- Commit: (commit lokal M02)
+
 ### 2026-12-20 — Modul M01 selesai (score 4.7)
 - Dikerjakan: Membangun `site/modul/01-bilangan.html`, `m01.css`, `m01.js`, `m01/s1-bits.js`..`s7-ascii.js`, `m01/quiz-data.js`, beserta tes E2E `tests/e2e/m01.spec.mjs` & `tests/e2e/quiz.spec.mjs`.
 - Review & perbaikan: Subagent reviewer independen (`a793879a`) menemukan 1 P0 (slider S3 kehilangan fokus saat input) & 4 P1 (label roda two's complement, perataan nibble/kolom carry, ukuran kotak byte 360px); seluruhnya diperbaiki dan diverifikasi ulang via screenshot putaran 2 & `npm run check`.
