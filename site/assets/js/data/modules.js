@@ -279,7 +279,7 @@ export const MODULES = [
     chapter: 3,
     minutes: 45,
     prereq: ['m15'],
-    ready: false,
+    ready: true,
     objectives: [
       'Mengidentifikasi data hazard (RAW) dan control hazard.',
       'Menghitung stall dengan dan tanpa forwarding, serta flush branch.',

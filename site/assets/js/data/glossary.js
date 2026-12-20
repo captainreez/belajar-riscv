@@ -730,6 +730,30 @@ export const GLOSSARY = [
     modules: ['m15', 'm17', 'm18'],
     see: ['pipeline', 'throughput'],
   },
+  {
+    id: 'data-hazard',
+    term: 'Data hazard (RAW)',
+    en: 'Data hazard (Read-After-Write)',
+    def: 'Situasi saat instruksi membutuhkan nilai register yang belum selesai ditulis oleh instruksi sebelumnya di dalam pipeline.',
+    modules: ['m16'],
+    see: ['forwarding', 'control-hazard'],
+  },
+  {
+    id: 'control-hazard',
+    term: 'Control hazard',
+    en: 'Control hazard (branch hazard)',
+    def: 'Ketidakpastian alamat instruksi berikutnya saat branch/jump belum selesai dievaluasi, yang dapat memaksa pipeline membuang (flush) instruksi terlanjur diambil.',
+    modules: ['m16'],
+    see: ['data-hazard', 'branch-prediction'],
+  },
+  {
+    id: 'branch-prediction',
+    term: 'Prediksi cabang',
+    en: 'Branch prediction',
+    def: 'Mekanisme menebak arah branch (1-bit atau 2-bit saturating counter) agar pipeline tetap terisi sambil menunggu kepastian di tahap EX.',
+    modules: ['m16'],
+    see: ['control-hazard'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

@@ -39,7 +39,8 @@ export function mountPipelineGrid(el, opts) {
       )
     );
 
-    const bodyRows = (sim.rows || []).map((r) => {
+    const bodyRows = [];
+    for (const r of sim.rows || []) {
       const cells = cols.map((c) => {
         let stage = '';
         if (r.IF === c) stage = 'IF';
@@ -55,14 +56,35 @@ export function mountPipelineGrid(el, opts) {
           c === activeCycle ? 'is-cur-col' : '',
         ].filter(Boolean).join(' ');
 
-        return h('td', { class: cls }, stage === 'STALL' ? '••' : stage);
+        return h('td', {
+          class: cls,
+          ...(stage === 'STALL' ? { 'data-cell': 'stall' } : {}),
+        }, stage === 'STALL' ? '••' : stage);
       });
 
-      return h('tr', null,
-        h('th', { class: 'pl-asm-col', scope: 'row' }, r.asm),
-        ...cells
+      bodyRows.push(
+        h('tr', null,
+          h('th', { class: 'pl-asm-col', scope: 'row' }, r.asm),
+          ...cells
+        )
       );
-    });
+
+      if (r.taken) {
+        const flushCells = cols.map((c) => {
+          const isFlush = c === r.ID + 1 || c === r.EX;
+          return h('td', {
+            class: `pl-cell ${isFlush ? 'pl-cell--flush' : ''}`,
+            ...(isFlush ? { 'data-cell': 'flush' } : {}),
+          }, isFlush ? 'flush' : '');
+        });
+        bodyRows.push(
+          h('tr', null,
+            h('th', { class: 'pl-asm-col', scope: 'row' }, '↳ (dibatalkan)'),
+            ...flushCells
+          )
+        );
+      }
+    }
 
     el.replaceChildren(
       h('div', { class: 'pl-wrap', tabindex: '0', role: 'region', 'aria-label': 'Diagram waktu pipeline', 'data-testid': `${prefix}-grid` },

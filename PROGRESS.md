@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 6 — Bab 3 Mikroarsitektur (berikutnya: M16 · Hazard, Forwarding & Prediksi Cabang)**
+- Fase aktif: **Fase 7 — Bab 4 Memori & Performa (berikutnya: M17 · Hierarki Memori & Cache)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 19 halaman + checksum golden valid; `test:unit` 59/59 lulus; `lint:html` lulus; `test:e2e` 148/148 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 20 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 158/158 lulus)
 
 ## Sedang dikerjakan
-- Membangun **M16 (`site/modul/16-hazard.html`)** (menutup Fase 6).
+- Memulai **Fase 7**: `ui/cache-view.js` dan **M17 (`site/modul/17-cache.html`)**.
 
 ## Langkah berikutnya
-1. Selesaikan **M16 (`site/modul/16-hazard.html`)**, `m16.spec.mjs`, screenshot, scorecard, dan commit.
-2. Lanjutkan ke Fase 7 (`core/cache.js`, `ui/cache-view.js`, M17–M19).
+1. Bangun `ui/cache-view.js`, **M17 (`site/modul/17-cache.html`)**, tes `m17.spec.mjs`, screenshot, scorecard, dan commit.
+2. Lanjutkan **M18**, **M19**, lalu Fase 8 (halaman pendukung & polish).
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -22,7 +22,7 @@
 - [x] F3 Mesin inti (bits, isa, encoder, assembler, memori, cpu) + tes golden
 - [x] F4 Bab 0–1: M00–M04
 - [x] F5 Bab 2: M05–M13 + Lab simulator
-- [ ] F6 Bab 3: pipeline/predictor core + M14–M16
+- [x] F6 Bab 3: pipeline/predictor core + M14–M16
 - [ ] F7 Bab 4: cache/perf core + M17–M19
 - [ ] F8 Halaman pendukung & polish
 - [ ] F9 Audit akhir, rilis v1.0.0
@@ -46,12 +46,18 @@
 | M13 | selesai | 4.9 | `npm run check` + 12 shots | `simulator.js`, `examples.js`, `lab/simulator.html`, 6 misi, `m13.spec.mjs` |
 | M14 | selesai | 4.9 | `npm run check` + 6 shots | `datapath.js`, `datapath-view.js`, 6 stage single-cycle, `m14.spec.mjs` |
 | M15 | selesai | 4.9 | `npm run check` + 6 shots | `pipeline.js` (7/7 golden), `pipeline-grid.js`, 5 stage, `m15.spec.mjs` |
-| M16 | belum | – | – | – | |
+| M16 | selesai | 4.9 | `npm run check` + 6 shots | 5 stage hazard/forwarding/reorder/prediktor & `m16.spec.mjs` |
 | M17 | belum | – | – | – | |
 | M18 | belum | – | – | – | |
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M16 selesai — Fase 6 rampung (score 4.9)
+- Membangun `site/modul/16-hazard.html` (S1–S5, 1 checkpoint, kuis 8 soal, ringkasan, miskonsepsi), `m16/*`, dan `tests/e2e/m16.spec.mjs`.
+- Menambahkan dukungan sel `flush` pada `ui/pipeline-grid.js` serta 3 entri glosarium (`data-hazard`, `control-hazard`, `branch-prediction`).
+- Menyiapkan `core/cache.js` dan `tests/unit/cache.test.mjs` (lulus 10/10 skenario golden `cache.json`) untuk Fase 7.
+- Memverifikasi `npm run check` lulus (20 halaman `check:static`, 61/61 unit, `lint:html`, 158/158 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M15 selesai (score 4.9)
 - Membangun `core/pipeline.js` (+ `tests/unit/pipeline.test.mjs` lulus 7/7 program `pipeline.json`), `core/predictor.js` (+ `tests/unit/predictor.test.mjs` lulus 4/4 `predictor.json`), dan `ui/pipeline-grid.js`.
 - Membangun `site/modul/15-pipeline.html` (S1–S5, 1 checkpoint, kuis 7 soal, ringkasan, miskonsepsi), `m15/*`, dan `tests/e2e/m15.spec.mjs`.

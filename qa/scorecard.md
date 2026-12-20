@@ -274,3 +274,19 @@ Catatan verifikasi: `npm run check` lulus (140/140 E2E termasuk `m14.spec.mjs`, 
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (148/148 E2E termasuk `m15.spec.mjs`, 59/59 unit test termasuk `pipeline.test.mjs` & `predictor.test.mjs`, `lint:html`, `check:static` 19 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M16 — Hazard, Forwarding & Prediksi Cabang
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Ketergantungan RAW, grid stall/forwarding/flush, dan skor prediktor 1-bit vs 2-bit langsung jelas |
+| 2. Visual-first (≤120 kata/section) | 5 | 5 stage interaktif padat dengan narator `aria-live` |
+| 3. Interaktivitas bermakna | 5 | Toggle Forwarding ON/OFF, PL2/PL3/PL4, game reorder PL5→PL6 bervalidasi `cpu.js`, dan simulator prediktor BP1–BP3 |
+| 4. Akurasi teknis (golden) | 5 | PL2–PL6 cocok `pipeline.json`, BP1–BP3 cocok `predictor.json`, validasi `cpu.js` memastikan hasil identik |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px & 1280px, tema terang & gelap, tanpa overflow |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah glosarium (`data-hazard`, `control-hazard`, `branch-prediction`) tertaut |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (158/158 E2E termasuk `m16.spec.mjs`, 61/61 unit test termasuk `cache.test.mjs`, `lint:html`, `check:static` 20 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
