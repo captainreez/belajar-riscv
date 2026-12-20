@@ -167,7 +167,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 35,
     prereq: ['m01', 'm08'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menghitung alamat efektif base + offset.',
       'Memilih lb/lbu/lh/lhu/lw dan sb/sh/sw secara tepat.',

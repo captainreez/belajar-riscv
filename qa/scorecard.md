@@ -162,3 +162,19 @@ Catatan verifikasi: `npm run check` lulus (80/80 E2E, 50/50 unit test termasuk `
 
 **Rata-rata:** 4.8 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (90/90 E2E, 52/52 unit test termasuk `m08-mext.test.mjs`, `lint:html`, `check:static` 11 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M09 — Load, Store & Peta Memori
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Tabel byte/word `memory-view`, peta segmen, dan stepper alamat efektif langsung jelas |
+| 2. Visual-first (≤120 kata/section) | 5 | 7 stage interaktif padat dengan narator `aria-live` |
+| 3. Interaktivitas bermakna | 5 | 5 varian load (sign/zero-extend), store parsial (`sb`/`sh`/`sw`), alignment, stack Push/Pop, array stride ×4 |
+| 4. Akurasi teknis (golden) | 5 | Memakai `assemble` + `createCPU` + `memory-view` nyata; little-endian & alignment akurat |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px & 1280px, tema terang & gelap, tanpa overflow |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah glosarium tertaut (`effective-address`, `alignment`, `stack`, `heap`) |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (98/98 E2E termasuk `m09.spec.mjs`, 52/52 unit test, `lint:html`, `check:static` 12 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.

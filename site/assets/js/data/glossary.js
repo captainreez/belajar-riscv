@@ -586,6 +586,38 @@ export const GLOSSARY = [
     modules: ['m05', 'm08'],
     see: ['ekstensi-isa'],
   },
+  {
+    id: 'effective-address',
+    term: 'Alamat efektif',
+    en: 'Effective address',
+    def: 'Alamat memori akhir hasil penjumlahan register basis (rs1) dengan offset bertanda 12-bit pada load dan store.',
+    modules: ['m09'],
+    see: ['load-store', 'alignment'],
+  },
+  {
+    id: 'alignment',
+    term: 'Alignment',
+    en: 'Memory alignment',
+    def: 'Aturan perataan alamat: word 4-byte pada alamat kelipatan 4 dan halfword 2-byte pada alamat kelipatan 2.',
+    modules: ['m09'],
+    see: ['effective-address', 'word'],
+  },
+  {
+    id: 'stack',
+    term: 'Stack',
+    en: 'Call stack',
+    def: 'Wilayah memori LIFO yang tumbuh ke alamat lebih kecil dari sp = 0x7FFFEFFC untuk menyimpan ra, register tersimpan, dan variabel lokal.',
+    modules: ['m09', 'm11'],
+    see: ['sp', 'heap'],
+  },
+  {
+    id: 'heap',
+    term: 'Heap',
+    en: 'Dynamic heap',
+    def: 'Wilayah memori di atas segmen .data yang tumbuh ke arah alamat lebih besar untuk alokasi data dinamis.',
+    modules: ['m09'],
+    see: ['stack'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

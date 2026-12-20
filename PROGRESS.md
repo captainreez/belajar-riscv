@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M09 · Load, Store & Peta Memori)**
+- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M10 · Percabangan, Loop & Lompatan)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 11 halaman + checksum golden valid; `test:unit` 52/52 lulus; `lint:html` lulus; `test:e2e` 90/90 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 12 halaman + checksum golden valid; `test:unit` 52/52 lulus; `lint:html` lulus; `test:e2e` 98/98 lulus)
 
 ## Sedang dikerjakan
-- Membangun modul **M09 (`site/modul/09-memori.html`)** dan melanjutkan Bab 2 hingga **M13 + Lab Simulator**.
+- Membangun modul **M10 (`site/modul/10-kontrol.html`)** dan melanjutkan Bab 2 hingga **M13 + Lab Simulator**.
 
 ## Langkah berikutnya
-1. Selesaikan **M09 (`site/modul/09-memori.html`)**, tes `m09.spec.mjs`, screenshot, scorecard, dan commit.
-2. Lanjutkan secara berurutan M10–M13 dan Lab Simulator.
+1. Selesaikan **M10 (`site/modul/10-kontrol.html`)**, tes `m10.spec.mjs`, screenshot, scorecard, dan commit.
+2. Lanjutkan secara berurutan M11–M13 dan Lab Simulator.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -39,7 +39,7 @@
 | M06 | selesai | 4.8 | 5 | 3/3 | Lolos 70/70 E2E, axe-core, & audit screenshot 360/1280 |
 | M07 | selesai | 5.0 | 5 | 4/4 | Lab Encoder/Decoder, kurva `IMM_MAP`, & `m07-quiz-verify` lolos 80/80 E2E |
 | M08 | selesai | 4.8 | 5 | 4/4 | Ekspansi `lui+addi`, kalkulator M 64-bit, & latihan rakit lolos 90/90 E2E |
-| M09 | belum | – | – | – | |
+| M09 | selesai | 4.9 | `npm run check` + 6 shots | `memory-view.js` + 7 stage interaktif & `m09.spec.mjs` |
 | M10 | belum | – | – | – | |
 | M11 | belum | – | – | – | |
 | M12 | belum | – | – | – | |
@@ -52,6 +52,12 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M09 selesai (score 4.9)
+- Membuat komponen bersama `site/assets/js/ui/memory-view.js` (mode byte & word LE, highlight alamat tertulis, `data-testid` per byte).
+- Membangun `site/modul/09-memori.html` (S1–S7, 2 checkpoint, kuis 7 soal, ringkasan, miskonsepsi), `m09.css`, `m09.js`, `m09/*`, dan `tests/e2e/m09.spec.mjs`.
+- Menambahkan 4 entri glosarium (`effective-address`, `alignment`, `stack`, `heap`) di `site/assets/js/data/glossary.js`.
+- Memverifikasi `npm run check` lulus (12 halaman `check:static`, 52/52 unit, `lint:html`, 98/98 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M08 selesai (score 4.8)
 - Dikerjakan: Membangun `site/modul/08-aritmetika.html`, `m08.css`, `m08.js`, `m08/s1-rtype.js`..`s8-puzzle.js`, `m08/quiz-data.js`, entri glosarium di `data/glossary.js`, serta tes `tests/unit/m08-mext.test.mjs` dan `tests/e2e/m08.spec.mjs`.
 - Hasil `npm run check`: `check:static` lulus (11 halaman, checksum golden valid), `test:unit` 52/52 lulus, `lint:html` lulus, `test:e2e` 90/90 lulus; 6 screenshot 360/768/1280px light/dark diperiksa.
