@@ -1,0 +1,1021 @@
+{
+ "valid": [
+  {
+   "asm": "add x3, x1, x2",
+   "asmAbi": "add gp, ra, sp",
+   "hex": "0x002081B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 3,
+    "funct3": 0,
+    "rs1": 1,
+    "rs2": 2,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "sub x3, x1, x2",
+   "asmAbi": "sub gp, ra, sp",
+   "hex": "0x402081B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 3,
+    "funct3": 0,
+    "rs1": 1,
+    "rs2": 2,
+    "funct7": 32
+   },
+   "imm": null
+  },
+  {
+   "asm": "add x7, x5, x6",
+   "asmAbi": "add t2, t0, t1",
+   "hex": "0x006283B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 7,
+    "funct3": 0,
+    "rs1": 5,
+    "rs2": 6,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "sll x10, x11, x12",
+   "asmAbi": "sll a0, a1, a2",
+   "hex": "0x00C59533",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 10,
+    "funct3": 1,
+    "rs1": 11,
+    "rs2": 12,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "slt x5, x6, x7",
+   "asmAbi": "slt t0, t1, t2",
+   "hex": "0x007322B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 5,
+    "funct3": 2,
+    "rs1": 6,
+    "rs2": 7,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "sltu x5, x6, x7",
+   "asmAbi": "sltu t0, t1, t2",
+   "hex": "0x007332B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 5,
+    "funct3": 3,
+    "rs1": 6,
+    "rs2": 7,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "xor x28, x29, x30",
+   "asmAbi": "xor t3, t4, t5",
+   "hex": "0x01EECE33",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 28,
+    "funct3": 4,
+    "rs1": 29,
+    "rs2": 30,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "srl x10, x10, x11",
+   "asmAbi": "srl a0, a0, a1",
+   "hex": "0x00B55533",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 10,
+    "funct3": 5,
+    "rs1": 10,
+    "rs2": 11,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "sra x10, x10, x11",
+   "asmAbi": "sra a0, a0, a1",
+   "hex": "0x40B55533",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 10,
+    "funct3": 5,
+    "rs1": 10,
+    "rs2": 11,
+    "funct7": 32
+   },
+   "imm": null
+  },
+  {
+   "asm": "or x18, x19, x20",
+   "asmAbi": "or s2, s3, s4",
+   "hex": "0x0149E933",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 18,
+    "funct3": 6,
+    "rs1": 19,
+    "rs2": 20,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "and x31, x0, x1",
+   "asmAbi": "and t6, zero, ra",
+   "hex": "0x00107FB3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 31,
+    "funct3": 7,
+    "rs1": 0,
+    "rs2": 1,
+    "funct7": 0
+   },
+   "imm": null
+  },
+  {
+   "asm": "mul x10, x11, x12",
+   "asmAbi": "mul a0, a1, a2",
+   "hex": "0x02C58533",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 10,
+    "funct3": 0,
+    "rs1": 11,
+    "rs2": 12,
+    "funct7": 1
+   },
+   "imm": null
+  },
+  {
+   "asm": "mulh x10, x11, x12",
+   "asmAbi": "mulh a0, a1, a2",
+   "hex": "0x02C59533",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 10,
+    "funct3": 1,
+    "rs1": 11,
+    "rs2": 12,
+    "funct7": 1
+   },
+   "imm": null
+  },
+  {
+   "asm": "mulhsu x10, x11, x12",
+   "asmAbi": "mulhsu a0, a1, a2",
+   "hex": "0x02C5A533",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 10,
+    "funct3": 2,
+    "rs1": 11,
+    "rs2": 12,
+    "funct7": 1
+   },
+   "imm": null
+  },
+  {
+   "asm": "mulhu x10, x11, x12",
+   "asmAbi": "mulhu a0, a1, a2",
+   "hex": "0x02C5B533",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 10,
+    "funct3": 3,
+    "rs1": 11,
+    "rs2": 12,
+    "funct7": 1
+   },
+   "imm": null
+  },
+  {
+   "asm": "div x5, x6, x7",
+   "asmAbi": "div t0, t1, t2",
+   "hex": "0x027342B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 5,
+    "funct3": 4,
+    "rs1": 6,
+    "rs2": 7,
+    "funct7": 1
+   },
+   "imm": null
+  },
+  {
+   "asm": "divu x5, x6, x7",
+   "asmAbi": "divu t0, t1, t2",
+   "hex": "0x027352B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 5,
+    "funct3": 5,
+    "rs1": 6,
+    "rs2": 7,
+    "funct7": 1
+   },
+   "imm": null
+  },
+  {
+   "asm": "rem x5, x6, x7",
+   "asmAbi": "rem t0, t1, t2",
+   "hex": "0x027362B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 5,
+    "funct3": 6,
+    "rs1": 6,
+    "rs2": 7,
+    "funct7": 1
+   },
+   "imm": null
+  },
+  {
+   "asm": "remu x5, x6, x7",
+   "asmAbi": "remu t0, t1, t2",
+   "hex": "0x027372B3",
+   "fmt": "R",
+   "fields": {
+    "opcode": 51,
+    "rd": 5,
+    "funct3": 7,
+    "rs1": 6,
+    "rs2": 7,
+    "funct7": 1
+   },
+   "imm": null
+  },
+  {
+   "asm": "addi x1, x0, 5",
+   "asmAbi": "addi ra, zero, 5",
+   "hex": "0x00500093",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 1,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 5,
+    "funct7": 0
+   },
+   "imm": 5
+  },
+  {
+   "asm": "addi x10, x10, -1",
+   "asmAbi": "addi a0, a0, -1",
+   "hex": "0xFFF50513",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 10,
+    "funct3": 0,
+    "rs1": 10,
+    "rs2": 31,
+    "funct7": 127
+   },
+   "imm": -1
+  },
+  {
+   "asm": "addi x2, x2, -16",
+   "asmAbi": "addi sp, sp, -16",
+   "hex": "0xFF010113",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 2,
+    "funct3": 0,
+    "rs1": 2,
+    "rs2": 16,
+    "funct7": 127
+   },
+   "imm": -16
+  },
+  {
+   "asm": "addi x5, x5, 2047",
+   "asmAbi": "addi t0, t0, 2047",
+   "hex": "0x7FF28293",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 5,
+    "funct3": 0,
+    "rs1": 5,
+    "rs2": 31,
+    "funct7": 63
+   },
+   "imm": 2047
+  },
+  {
+   "asm": "addi x5, x5, -2048",
+   "asmAbi": "addi t0, t0, -2048",
+   "hex": "0x80028293",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 5,
+    "funct3": 0,
+    "rs1": 5,
+    "rs2": 0,
+    "funct7": 64
+   },
+   "imm": -2048
+  },
+  {
+   "asm": "addi x0, x0, 0",
+   "asmAbi": "addi zero, zero, 0",
+   "hex": "0x00000013",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 0,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 0,
+    "funct7": 0
+   },
+   "imm": 0
+  },
+  {
+   "asm": "slti x6, x7, -5",
+   "asmAbi": "slti t1, t2, -5",
+   "hex": "0xFFB3A313",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 6,
+    "funct3": 2,
+    "rs1": 7,
+    "rs2": 27,
+    "funct7": 127
+   },
+   "imm": -5
+  },
+  {
+   "asm": "sltiu x10, x11, 1",
+   "asmAbi": "sltiu a0, a1, 1",
+   "hex": "0x0015B513",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 10,
+    "funct3": 3,
+    "rs1": 11,
+    "rs2": 1,
+    "funct7": 0
+   },
+   "imm": 1
+  },
+  {
+   "asm": "xori x10, x10, -1",
+   "asmAbi": "xori a0, a0, -1",
+   "hex": "0xFFF54513",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 10,
+    "funct3": 4,
+    "rs1": 10,
+    "rs2": 31,
+    "funct7": 127
+   },
+   "imm": -1
+  },
+  {
+   "asm": "ori x12, x13, 240",
+   "asmAbi": "ori a2, a3, 240",
+   "hex": "0x0F06E613",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 12,
+    "funct3": 6,
+    "rs1": 13,
+    "rs2": 16,
+    "funct7": 7
+   },
+   "imm": 240
+  },
+  {
+   "asm": "andi x14, x15, 255",
+   "asmAbi": "andi a4, a5, 255",
+   "hex": "0x0FF7F713",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 14,
+    "funct3": 7,
+    "rs1": 15,
+    "rs2": 31,
+    "funct7": 7
+   },
+   "imm": 255
+  },
+  {
+   "asm": "slli x10, x10, 3",
+   "asmAbi": "slli a0, a0, 3",
+   "hex": "0x00351513",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 10,
+    "funct3": 1,
+    "rs1": 10,
+    "rs2": 3,
+    "funct7": 0
+   },
+   "imm": 3
+  },
+  {
+   "asm": "srli x11, x12, 31",
+   "asmAbi": "srli a1, a2, 31",
+   "hex": "0x01F65593",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 11,
+    "funct3": 5,
+    "rs1": 12,
+    "rs2": 31,
+    "funct7": 0
+   },
+   "imm": 31
+  },
+  {
+   "asm": "srai x10, x10, 31",
+   "asmAbi": "srai a0, a0, 31",
+   "hex": "0x41F55513",
+   "fmt": "I",
+   "fields": {
+    "opcode": 19,
+    "rd": 10,
+    "funct3": 5,
+    "rs1": 10,
+    "rs2": 31,
+    "funct7": 32
+   },
+   "imm": 31
+  },
+  {
+   "asm": "lb x10, -1(x11)",
+   "asmAbi": "lb a0, -1(a1)",
+   "hex": "0xFFF58503",
+   "fmt": "I",
+   "fields": {
+    "opcode": 3,
+    "rd": 10,
+    "funct3": 0,
+    "rs1": 11,
+    "rs2": 31,
+    "funct7": 127
+   },
+   "imm": -1
+  },
+  {
+   "asm": "lh x6, 6(x2)",
+   "asmAbi": "lh t1, 6(sp)",
+   "hex": "0x00611303",
+   "fmt": "I",
+   "fields": {
+    "opcode": 3,
+    "rd": 6,
+    "funct3": 1,
+    "rs1": 2,
+    "rs2": 6,
+    "funct7": 0
+   },
+   "imm": 6
+  },
+  {
+   "asm": "lw x5, 8(x2)",
+   "asmAbi": "lw t0, 8(sp)",
+   "hex": "0x00812283",
+   "fmt": "I",
+   "fields": {
+    "opcode": 3,
+    "rd": 5,
+    "funct3": 2,
+    "rs1": 2,
+    "rs2": 8,
+    "funct7": 0
+   },
+   "imm": 8
+  },
+  {
+   "asm": "lbu x7, 0(x8)",
+   "asmAbi": "lbu t2, 0(s0)",
+   "hex": "0x00044383",
+   "fmt": "I",
+   "fields": {
+    "opcode": 3,
+    "rd": 7,
+    "funct3": 4,
+    "rs1": 8,
+    "rs2": 0,
+    "funct7": 0
+   },
+   "imm": 0
+  },
+  {
+   "asm": "lhu x9, -2048(x3)",
+   "asmAbi": "lhu s1, -2048(gp)",
+   "hex": "0x8001D483",
+   "fmt": "I",
+   "fields": {
+    "opcode": 3,
+    "rd": 9,
+    "funct3": 5,
+    "rs1": 3,
+    "rs2": 0,
+    "funct7": 64
+   },
+   "imm": -2048
+  },
+  {
+   "asm": "jalr x0, 0(x1)",
+   "asmAbi": "jalr zero, 0(ra)",
+   "hex": "0x00008067",
+   "fmt": "I",
+   "fields": {
+    "opcode": 103,
+    "rd": 0,
+    "funct3": 0,
+    "rs1": 1,
+    "rs2": 0,
+    "funct7": 0
+   },
+   "imm": 0
+  },
+  {
+   "asm": "jalr x1, 4(x5)",
+   "asmAbi": "jalr ra, 4(t0)",
+   "hex": "0x004280E7",
+   "fmt": "I",
+   "fields": {
+    "opcode": 103,
+    "rd": 1,
+    "funct3": 0,
+    "rs1": 5,
+    "rs2": 4,
+    "funct7": 0
+   },
+   "imm": 4
+  },
+  {
+   "asm": "sb x10, -1(x11)",
+   "asmAbi": "sb a0, -1(a1)",
+   "hex": "0xFEA58FA3",
+   "fmt": "S",
+   "fields": {
+    "opcode": 35,
+    "rd": 31,
+    "funct3": 0,
+    "rs1": 11,
+    "rs2": 10,
+    "funct7": 127
+   },
+   "imm": -1
+  },
+  {
+   "asm": "sh x6, 2(x2)",
+   "asmAbi": "sh t1, 2(sp)",
+   "hex": "0x00611123",
+   "fmt": "S",
+   "fields": {
+    "opcode": 35,
+    "rd": 2,
+    "funct3": 1,
+    "rs1": 2,
+    "rs2": 6,
+    "funct7": 0
+   },
+   "imm": 2
+  },
+  {
+   "asm": "sw x1, 12(x2)",
+   "asmAbi": "sw ra, 12(sp)",
+   "hex": "0x00112623",
+   "fmt": "S",
+   "fields": {
+    "opcode": 35,
+    "rd": 12,
+    "funct3": 2,
+    "rs1": 2,
+    "rs2": 1,
+    "funct7": 0
+   },
+   "imm": 12
+  },
+  {
+   "asm": "sw x5, 8(x2)",
+   "asmAbi": "sw t0, 8(sp)",
+   "hex": "0x00512423",
+   "fmt": "S",
+   "fields": {
+    "opcode": 35,
+    "rd": 8,
+    "funct3": 2,
+    "rs1": 2,
+    "rs2": 5,
+    "funct7": 0
+   },
+   "imm": 8
+  },
+  {
+   "asm": "sw x10, -4(x8)",
+   "asmAbi": "sw a0, -4(s0)",
+   "hex": "0xFEA42E23",
+   "fmt": "S",
+   "fields": {
+    "opcode": 35,
+    "rd": 28,
+    "funct3": 2,
+    "rs1": 8,
+    "rs2": 10,
+    "funct7": 127
+   },
+   "imm": -4
+  },
+  {
+   "asm": "beq x1, x2, 8",
+   "asmAbi": "beq ra, sp, 8",
+   "hex": "0x00208463",
+   "fmt": "B",
+   "fields": {
+    "opcode": 99,
+    "rd": 8,
+    "funct3": 0,
+    "rs1": 1,
+    "rs2": 2,
+    "funct7": 0
+   },
+   "imm": 8
+  },
+  {
+   "asm": "bne x10, x0, -8",
+   "asmAbi": "bne a0, zero, -8",
+   "hex": "0xFE051CE3",
+   "fmt": "B",
+   "fields": {
+    "opcode": 99,
+    "rd": 25,
+    "funct3": 1,
+    "rs1": 10,
+    "rs2": 0,
+    "funct7": 127
+   },
+   "imm": -8
+  },
+  {
+   "asm": "blt x5, x6, 16",
+   "asmAbi": "blt t0, t1, 16",
+   "hex": "0x0062C863",
+   "fmt": "B",
+   "fields": {
+    "opcode": 99,
+    "rd": 16,
+    "funct3": 4,
+    "rs1": 5,
+    "rs2": 6,
+    "funct7": 0
+   },
+   "imm": 16
+  },
+  {
+   "asm": "bge x0, x0, -4096",
+   "asmAbi": "bge zero, zero, -4096",
+   "hex": "0x80005063",
+   "fmt": "B",
+   "fields": {
+    "opcode": 99,
+    "rd": 0,
+    "funct3": 5,
+    "rs1": 0,
+    "rs2": 0,
+    "funct7": 64
+   },
+   "imm": -4096
+  },
+  {
+   "asm": "bltu x7, x8, 4094",
+   "asmAbi": "bltu t2, s0, 4094",
+   "hex": "0x7E83EFE3",
+   "fmt": "B",
+   "fields": {
+    "opcode": 99,
+    "rd": 31,
+    "funct3": 6,
+    "rs1": 7,
+    "rs2": 8,
+    "funct7": 63
+   },
+   "imm": 4094
+  },
+  {
+   "asm": "bgeu x9, x3, 2048",
+   "asmAbi": "bgeu s1, gp, 2048",
+   "hex": "0x0034F0E3",
+   "fmt": "B",
+   "fields": {
+    "opcode": 99,
+    "rd": 1,
+    "funct3": 7,
+    "rs1": 9,
+    "rs2": 3,
+    "funct7": 0
+   },
+   "imm": 2048
+  },
+  {
+   "asm": "beq x0, x0, 0",
+   "asmAbi": "beq zero, zero, 0",
+   "hex": "0x00000063",
+   "fmt": "B",
+   "fields": {
+    "opcode": 99,
+    "rd": 0,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 0,
+    "funct7": 0
+   },
+   "imm": 0
+  },
+  {
+   "asm": "lui x5, 0x12345",
+   "asmAbi": "lui t0, 0x12345",
+   "hex": "0x123452B7",
+   "fmt": "U",
+   "fields": {
+    "opcode": 55,
+    "rd": 5,
+    "funct3": 5,
+    "rs1": 8,
+    "rs2": 3,
+    "funct7": 9
+   },
+   "imm": 74565
+  },
+  {
+   "asm": "lui x10, 0xfffff",
+   "asmAbi": "lui a0, 0xfffff",
+   "hex": "0xFFFFF537",
+   "fmt": "U",
+   "fields": {
+    "opcode": 55,
+    "rd": 10,
+    "funct3": 7,
+    "rs1": 31,
+    "rs2": 31,
+    "funct7": 127
+   },
+   "imm": 1048575
+  },
+  {
+   "asm": "lui x1, 0x0",
+   "asmAbi": "lui ra, 0x0",
+   "hex": "0x000000B7",
+   "fmt": "U",
+   "fields": {
+    "opcode": 55,
+    "rd": 1,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 0,
+    "funct7": 0
+   },
+   "imm": 0
+  },
+  {
+   "asm": "auipc x5, 0x0",
+   "asmAbi": "auipc t0, 0x0",
+   "hex": "0x00000297",
+   "fmt": "U",
+   "fields": {
+    "opcode": 23,
+    "rd": 5,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 0,
+    "funct7": 0
+   },
+   "imm": 0
+  },
+  {
+   "asm": "auipc x1, 0x1",
+   "asmAbi": "auipc ra, 0x1",
+   "hex": "0x00001097",
+   "fmt": "U",
+   "fields": {
+    "opcode": 23,
+    "rd": 1,
+    "funct3": 1,
+    "rs1": 0,
+    "rs2": 0,
+    "funct7": 0
+   },
+   "imm": 1
+  },
+  {
+   "asm": "jal x1, 16",
+   "asmAbi": "jal ra, 16",
+   "hex": "0x010000EF",
+   "fmt": "J",
+   "fields": {
+    "opcode": 111,
+    "rd": 1,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 16,
+    "funct7": 0
+   },
+   "imm": 16
+  },
+  {
+   "asm": "jal x0, -4",
+   "asmAbi": "jal zero, -4",
+   "hex": "0xFFDFF06F",
+   "fmt": "J",
+   "fields": {
+    "opcode": 111,
+    "rd": 0,
+    "funct3": 7,
+    "rs1": 31,
+    "rs2": 29,
+    "funct7": 127
+   },
+   "imm": -4
+  },
+  {
+   "asm": "jal x1, 2048",
+   "asmAbi": "jal ra, 2048",
+   "hex": "0x001000EF",
+   "fmt": "J",
+   "fields": {
+    "opcode": 111,
+    "rd": 1,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 1,
+    "funct7": 0
+   },
+   "imm": 2048
+  },
+  {
+   "asm": "jal x0, -1048576",
+   "asmAbi": "jal zero, -1048576",
+   "hex": "0x8000006F",
+   "fmt": "J",
+   "fields": {
+    "opcode": 111,
+    "rd": 0,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 0,
+    "funct7": 64
+   },
+   "imm": -1048576
+  },
+  {
+   "asm": "jal x0, 1048574",
+   "asmAbi": "jal zero, 1048574",
+   "hex": "0x7FFFF06F",
+   "fmt": "J",
+   "fields": {
+    "opcode": 111,
+    "rd": 0,
+    "funct3": 7,
+    "rs1": 31,
+    "rs2": 31,
+    "funct7": 63
+   },
+   "imm": 1048574
+  },
+  {
+   "asm": "ecall",
+   "asmAbi": "ecall",
+   "hex": "0x00000073",
+   "fmt": "I",
+   "fields": {
+    "opcode": 115,
+    "rd": 0,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 0,
+    "funct7": 0
+   },
+   "imm": 0
+  },
+  {
+   "asm": "ebreak",
+   "asmAbi": "ebreak",
+   "hex": "0x00100073",
+   "fmt": "I",
+   "fields": {
+    "opcode": 115,
+    "rd": 0,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 1,
+    "funct7": 0
+   },
+   "imm": 1
+  },
+  {
+   "asm": "fence",
+   "asmAbi": "fence",
+   "hex": "0x0FF0000F",
+   "fmt": "I",
+   "fields": {
+    "opcode": 15,
+    "rd": 0,
+    "funct3": 0,
+    "rs1": 0,
+    "rs2": 31,
+    "funct7": 7
+   },
+   "imm": 0
+  }
+ ],
+ "invalid": [
+  {
+   "hex": "0x00000000",
+   "error": "not-32bit"
+  },
+  {
+   "hex": "0xFFFFFFFF",
+   "error": "unknown-opcode"
+  },
+  {
+   "hex": "0x0000700B",
+   "error": "unknown-opcode"
+  },
+  {
+   "hex": "0x00003003",
+   "error": "illegal"
+  },
+  {
+   "hex": "0x00002063",
+   "error": "illegal"
+  },
+  {
+   "hex": "0x40001033",
+   "error": "illegal"
+  },
+  {
+   "hex": "0x02001013",
+   "error": "illegal"
+  },
+  {
+   "hex": "0x0000100F",
+   "error": "unsupported"
+  },
+  {
+   "hex": "0x30200073",
+   "error": "unsupported"
+  },
+  {
+   "hex": "0x34001073",
+   "error": "unsupported"
+  }
+ ]
+}

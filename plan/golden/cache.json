@@ -1,0 +1,1323 @@
+{
+ "note": "kind (3C) hanya diisi untuk skenario LRU baca-saja (null selain itu); tie-break: way invalid terkecil dulu",
+ "scenarios": [
+  {
+   "id": "C1-direct",
+   "config": {
+    "sizeBytes": 64,
+    "blockBytes": 16,
+    "ways": 1,
+    "policy": "LRU",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x4",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x44",
+     "op": "R"
+    },
+    {
+     "addr": "0x80",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 2,
+   "sets": 4,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 1,
+     "tag": "0x0",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "compulsory",
+     "evictedTag": "0x0"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "conflict",
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "conflict",
+     "evictedTag": "0x0"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x2",
+     "kind": "compulsory",
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": true,
+     "set": 1,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    }
+   ],
+   "stats": {
+    "accesses": 8,
+    "hits": 2,
+    "misses": 6,
+    "memReads": 6,
+    "memWrites": 0
+   }
+  },
+  {
+   "id": "C2-2way",
+   "config": {
+    "sizeBytes": 64,
+    "blockBytes": 16,
+    "ways": 2,
+    "policy": "LRU",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x4",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x44",
+     "op": "R"
+    },
+    {
+     "addr": "0x80",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 1,
+   "sets": 2,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 1,
+     "tag": "0x0",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x2",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x2",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x4",
+     "kind": "compulsory",
+     "evictedTag": "0x0"
+    },
+    {
+     "hit": true,
+     "set": 1,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    }
+   ],
+   "stats": {
+    "accesses": 8,
+    "hits": 4,
+    "misses": 4,
+    "memReads": 4,
+    "memWrites": 0
+   }
+  },
+  {
+   "id": "C3-fully",
+   "config": {
+    "sizeBytes": 64,
+    "blockBytes": 16,
+    "ways": 4,
+    "policy": "LRU",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x4",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x44",
+     "op": "R"
+    },
+    {
+     "addr": "0x80",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 0,
+   "sets": 1,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x4",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x4",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x8",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x1",
+     "kind": null,
+     "evictedTag": null
+    }
+   ],
+   "stats": {
+    "accesses": 8,
+    "hits": 4,
+    "misses": 4,
+    "memReads": 4,
+    "memWrites": 0
+   }
+  },
+  {
+   "id": "C4-sequential",
+   "config": {
+    "sizeBytes": 64,
+    "blockBytes": 16,
+    "ways": 1,
+    "policy": "LRU",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x1000",
+     "op": "R"
+    },
+    {
+     "addr": "0x1004",
+     "op": "R"
+    },
+    {
+     "addr": "0x1008",
+     "op": "R"
+    },
+    {
+     "addr": "0x100C",
+     "op": "R"
+    },
+    {
+     "addr": "0x1010",
+     "op": "R"
+    },
+    {
+     "addr": "0x1014",
+     "op": "R"
+    },
+    {
+     "addr": "0x1018",
+     "op": "R"
+    },
+    {
+     "addr": "0x101C",
+     "op": "R"
+    },
+    {
+     "addr": "0x1020",
+     "op": "R"
+    },
+    {
+     "addr": "0x1024",
+     "op": "R"
+    },
+    {
+     "addr": "0x1028",
+     "op": "R"
+    },
+    {
+     "addr": "0x102C",
+     "op": "R"
+    },
+    {
+     "addr": "0x1030",
+     "op": "R"
+    },
+    {
+     "addr": "0x1034",
+     "op": "R"
+    },
+    {
+     "addr": "0x1038",
+     "op": "R"
+    },
+    {
+     "addr": "0x103C",
+     "op": "R"
+    },
+    {
+     "addr": "0x1040",
+     "op": "R"
+    },
+    {
+     "addr": "0x1044",
+     "op": "R"
+    },
+    {
+     "addr": "0x1048",
+     "op": "R"
+    },
+    {
+     "addr": "0x104C",
+     "op": "R"
+    },
+    {
+     "addr": "0x1050",
+     "op": "R"
+    },
+    {
+     "addr": "0x1054",
+     "op": "R"
+    },
+    {
+     "addr": "0x1058",
+     "op": "R"
+    },
+    {
+     "addr": "0x105C",
+     "op": "R"
+    },
+    {
+     "addr": "0x1060",
+     "op": "R"
+    },
+    {
+     "addr": "0x1064",
+     "op": "R"
+    },
+    {
+     "addr": "0x1068",
+     "op": "R"
+    },
+    {
+     "addr": "0x106C",
+     "op": "R"
+    },
+    {
+     "addr": "0x1070",
+     "op": "R"
+    },
+    {
+     "addr": "0x1074",
+     "op": "R"
+    },
+    {
+     "addr": "0x1078",
+     "op": "R"
+    },
+    {
+     "addr": "0x107C",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 2,
+   "sets": 4,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x40",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 1,
+     "tag": "0x40",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 1,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 1,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 1,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 2,
+     "tag": "0x40",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 2,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 2,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 2,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 3,
+     "tag": "0x40",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 3,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 3,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 3,
+     "tag": "0x40",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x41",
+     "kind": "compulsory",
+     "evictedTag": "0x40"
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 1,
+     "tag": "0x41",
+     "kind": "compulsory",
+     "evictedTag": "0x40"
+    },
+    {
+     "hit": true,
+     "set": 1,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 1,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 1,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 2,
+     "tag": "0x41",
+     "kind": "compulsory",
+     "evictedTag": "0x40"
+    },
+    {
+     "hit": true,
+     "set": 2,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 2,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 2,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 3,
+     "tag": "0x41",
+     "kind": "compulsory",
+     "evictedTag": "0x40"
+    },
+    {
+     "hit": true,
+     "set": 3,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 3,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 3,
+     "tag": "0x41",
+     "kind": null,
+     "evictedTag": null
+    }
+   ],
+   "stats": {
+    "accesses": 32,
+    "hits": 24,
+    "misses": 8,
+    "memReads": 8,
+    "memWrites": 0
+   }
+  },
+  {
+   "id": "C5-thrash-dm",
+   "config": {
+    "sizeBytes": 64,
+    "blockBytes": 16,
+    "ways": 1,
+    "policy": "LRU",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 2,
+   "sets": 4,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "compulsory",
+     "evictedTag": "0x0"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "conflict",
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "conflict",
+     "evictedTag": "0x0"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "conflict",
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "conflict",
+     "evictedTag": "0x0"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "conflict",
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "conflict",
+     "evictedTag": "0x0"
+    }
+   ],
+   "stats": {
+    "accesses": 8,
+    "hits": 0,
+    "misses": 8,
+    "memReads": 8,
+    "memWrites": 0
+   }
+  },
+  {
+   "id": "C6-thrash-2way",
+   "config": {
+    "sizeBytes": 64,
+    "blockBytes": 16,
+    "ways": 2,
+    "policy": "LRU",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x40",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 1,
+   "sets": 2,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x2",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x2",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x2",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x2",
+     "kind": null,
+     "evictedTag": null
+    }
+   ],
+   "stats": {
+    "accesses": 8,
+    "hits": 6,
+    "misses": 2,
+    "memReads": 2,
+    "memWrites": 0
+   }
+  },
+  {
+   "id": "C7-lru",
+   "config": {
+    "sizeBytes": 48,
+    "blockBytes": 16,
+    "ways": 3,
+    "policy": "LRU",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    },
+    {
+     "addr": "0x20",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x30",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 0,
+   "sets": 1,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x2",
+     "kind": "compulsory",
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x3",
+     "kind": "compulsory",
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": "capacity",
+     "evictedTag": "0x2"
+    }
+   ],
+   "stats": {
+    "accesses": 7,
+    "hits": 2,
+    "misses": 5,
+    "memReads": 5,
+    "memWrites": 0
+   }
+  },
+  {
+   "id": "C8-fifo",
+   "config": {
+    "sizeBytes": 48,
+    "blockBytes": 16,
+    "ways": 3,
+    "policy": "FIFO",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    },
+    {
+     "addr": "0x20",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x30",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 0,
+   "sets": 1,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x2",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x3",
+     "kind": null,
+     "evictedTag": "0x0"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": null,
+     "evictedTag": "0x2"
+    }
+   ],
+   "stats": {
+    "accesses": 7,
+    "hits": 1,
+    "misses": 6,
+    "memReads": 6,
+    "memWrites": 0
+   }
+  },
+  {
+   "id": "C9-write-back",
+   "config": {
+    "sizeBytes": 32,
+    "blockBytes": 16,
+    "ways": 1,
+    "policy": "LRU",
+    "write": "WB-WA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "W"
+    },
+    {
+     "addr": "0x4",
+     "op": "W"
+    },
+    {
+     "addr": "0x20",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "W"
+    },
+    {
+     "addr": "0x30",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 1,
+   "sets": 2,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": true,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": null,
+     "evictedTag": "0x0"
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": false,
+     "set": 1,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 1,
+     "tag": "0x1",
+     "kind": null,
+     "evictedTag": "0x0"
+    }
+   ],
+   "stats": {
+    "accesses": 6,
+    "hits": 1,
+    "misses": 5,
+    "memReads": 5,
+    "memWrites": 2
+   }
+  },
+  {
+   "id": "C10-write-through",
+   "config": {
+    "sizeBytes": 32,
+    "blockBytes": 16,
+    "ways": 1,
+    "policy": "LRU",
+    "write": "WT-NWA"
+   },
+   "accesses": [
+    {
+     "addr": "0x0",
+     "op": "W"
+    },
+    {
+     "addr": "0x4",
+     "op": "W"
+    },
+    {
+     "addr": "0x20",
+     "op": "R"
+    },
+    {
+     "addr": "0x0",
+     "op": "R"
+    },
+    {
+     "addr": "0x10",
+     "op": "W"
+    },
+    {
+     "addr": "0x30",
+     "op": "R"
+    }
+   ],
+   "offsetBits": 4,
+   "indexBits": 1,
+   "sets": 2,
+   "expected": [
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x1",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 0,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": "0x1"
+    },
+    {
+     "hit": false,
+     "set": 1,
+     "tag": "0x0",
+     "kind": null,
+     "evictedTag": null
+    },
+    {
+     "hit": false,
+     "set": 1,
+     "tag": "0x1",
+     "kind": null,
+     "evictedTag": null
+    }
+   ],
+   "stats": {
+    "accesses": 6,
+    "hits": 0,
+    "misses": 6,
+    "memReads": 3,
+    "memWrites": 3
+   }
+  }
+ ]
+}

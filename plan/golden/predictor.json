@@ -1,0 +1,202 @@
+{
+ "rules": {
+  "oneBit": "init N; prediksi = state; state = hasil aktual",
+  "twoBit": "state 0=SNT,1=WNT,2=WT,3=ST; init 0; prediksi T jika state>=2; T: +1 (maks 3), N: -1 (min 0)"
+ },
+ "cases": [
+  {
+   "id": "BP1-loop10x3",
+   "pattern": "TTTTTTTTTNTTTTTTTTTNTTTTTTTTTN",
+   "oneBit": {
+    "predictions": "NTTTTTTTTTNTTTTTTTTTNTTTTTTTTT",
+    "statesAfter": [
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "N",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "N",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "N"
+    ],
+    "mispredicts": 6
+   },
+   "twoBit": {
+    "predictions": "NNTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "statesAfter": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2
+    ],
+    "mispredicts": 5
+   }
+  },
+  {
+   "id": "BP2-alternate",
+   "pattern": "TNTNTNTNTNTNTNTN",
+   "oneBit": {
+    "predictions": "NTNTNTNTNTNTNTNT",
+    "statesAfter": [
+     "T",
+     "N",
+     "T",
+     "N",
+     "T",
+     "N",
+     "T",
+     "N",
+     "T",
+     "N",
+     "T",
+     "N",
+     "T",
+     "N",
+     "T",
+     "N"
+    ],
+    "mispredicts": 16
+   },
+   "twoBit": {
+    "predictions": "NNNNNNNNNNNNNNNN",
+    "statesAfter": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "mispredicts": 8
+   }
+  },
+  {
+   "id": "BP3-always",
+   "pattern": "TTTTTTTTTT",
+   "oneBit": {
+    "predictions": "NTTTTTTTTT",
+    "statesAfter": [
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T",
+     "T"
+    ],
+    "mispredicts": 1
+   },
+   "twoBit": {
+    "predictions": "NNTTTTTTTT",
+    "statesAfter": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "mispredicts": 2
+   }
+  },
+  {
+   "id": "BP4-mixed",
+   "pattern": "TTNTTNTTN",
+   "oneBit": {
+    "predictions": "NTTNTTNTT",
+    "statesAfter": [
+     "T",
+     "T",
+     "N",
+     "T",
+     "T",
+     "N",
+     "T",
+     "T",
+     "N"
+    ],
+    "mispredicts": 6
+   },
+   "twoBit": {
+    "predictions": "NNTNTTTTT",
+    "statesAfter": [
+     1,
+     2,
+     1,
+     2,
+     3,
+     2,
+     3,
+     3,
+     2
+    ],
+    "mispredicts": 6
+   }
+  }
+ ]
+}

@@ -1,0 +1,1673 @@
+{
+ "programs": [
+  {
+   "id": "PL1-independent",
+   "source": ".text\nmain:\n    addi t0, zero, 1\n    addi t1, zero, 2\n    addi t2, zero, 3\n    addi t3, zero, 4\n    addi t4, zero, 5",
+   "model": "5-stage, branch resolved in EX, predict-not-taken, flush 2",
+   "forwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "addi t0, zero, 1",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi t1, zero, 2",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "addi t2, zero, 3",
+      "IF": 3,
+      "ID": 4,
+      "EX": 5,
+      "MEM": 6,
+      "WB": 7,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "addi t3, zero, 4",
+      "IF": 4,
+      "ID": 5,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "addi t4, zero, 5",
+      "IF": 5,
+      "ID": 6,
+      "EX": 7,
+      "MEM": 8,
+      "WB": 9,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 9,
+    "instructions": 5,
+    "stallCycles": 0,
+    "flushCycles": 0,
+    "cpi": 1.8
+   },
+   "noForwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "addi t0, zero, 1",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi t1, zero, 2",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "addi t2, zero, 3",
+      "IF": 3,
+      "ID": 4,
+      "EX": 5,
+      "MEM": 6,
+      "WB": 7,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "addi t3, zero, 4",
+      "IF": 4,
+      "ID": 5,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "addi t4, zero, 5",
+      "IF": 5,
+      "ID": 6,
+      "EX": 7,
+      "MEM": 8,
+      "WB": 9,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 9,
+    "instructions": 5,
+    "stallCycles": 0,
+    "flushCycles": 0,
+    "cpi": 1.8
+   }
+  },
+  {
+   "id": "PL2-raw-chain",
+   "source": ".text\nmain:\n    addi t0, zero, 5\n    add t1, t0, t0\n    sub t2, t1, t0\n    and t3, t2, t1\n    or t4, t3, t2",
+   "model": "5-stage, branch resolved in EX, predict-not-taken, flush 2",
+   "forwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "addi t0, zero, 5",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "add t1, t0, t0",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "sub t2, t1, t0",
+      "IF": 3,
+      "ID": 4,
+      "EX": 5,
+      "MEM": 6,
+      "WB": 7,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "and t3, t2, t1",
+      "IF": 4,
+      "ID": 5,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "or t4, t3, t2",
+      "IF": 5,
+      "ID": 6,
+      "EX": 7,
+      "MEM": 8,
+      "WB": 9,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 9,
+    "instructions": 5,
+    "stallCycles": 0,
+    "flushCycles": 0,
+    "cpi": 1.8
+   },
+   "noForwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "addi t0, zero, 5",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "add t1, t0, t0",
+      "IF": 2,
+      "ID": 3,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t0",
+       "producer": 0
+      }
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "sub t2, t1, t0",
+      "IF": 3,
+      "ID": 6,
+      "EX": 9,
+      "MEM": 10,
+      "WB": 11,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t1",
+       "producer": 1
+      }
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "and t3, t2, t1",
+      "IF": 6,
+      "ID": 9,
+      "EX": 12,
+      "MEM": 13,
+      "WB": 14,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t2",
+       "producer": 2
+      }
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "or t4, t3, t2",
+      "IF": 9,
+      "ID": 12,
+      "EX": 15,
+      "MEM": 16,
+      "WB": 17,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t3",
+       "producer": 3
+      }
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 17,
+    "instructions": 5,
+    "stallCycles": 8,
+    "flushCycles": 0,
+    "cpi": 3.4
+   }
+  },
+  {
+   "id": "PL3-load-use",
+   "source": ".data\nd: .word 10, 20, 0\n.text\nmain:\n    la s0, d\n    lw t0, 0(s0)\n    add t1, t0, t0\n    lw t2, 4(s0)\n    addi t3, t2, 1\n    sw t3, 8(s0)",
+   "model": "5-stage, branch resolved in EX, predict-not-taken, flush 2",
+   "forwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "auipc s0, 0xfc10",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi s0, s0, 0",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "lw t0, 0(s0)",
+      "IF": 3,
+      "ID": 4,
+      "EX": 5,
+      "MEM": 6,
+      "WB": 7,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "add t1, t0, t0",
+      "IF": 4,
+      "ID": 5,
+      "EX": 7,
+      "MEM": 8,
+      "WB": 9,
+      "stall": 1,
+      "taken": false,
+      "stallReason": {
+       "kind": "load-use",
+       "reg": "t0",
+       "producer": 2
+      }
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "lw t2, 4(s0)",
+      "IF": 5,
+      "ID": 7,
+      "EX": 8,
+      "MEM": 9,
+      "WB": 10,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 5,
+      "pc": 4194324,
+      "asm": "addi t3, t2, 1",
+      "IF": 7,
+      "ID": 8,
+      "EX": 10,
+      "MEM": 11,
+      "WB": 12,
+      "stall": 1,
+      "taken": false,
+      "stallReason": {
+       "kind": "load-use",
+       "reg": "t2",
+       "producer": 4
+      }
+     },
+     {
+      "idx": 6,
+      "pc": 4194328,
+      "asm": "sw t3, 8(s0)",
+      "IF": 8,
+      "ID": 10,
+      "EX": 11,
+      "MEM": 12,
+      "WB": 13,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 13,
+    "instructions": 7,
+    "stallCycles": 2,
+    "flushCycles": 0,
+    "cpi": 1.857
+   },
+   "noForwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "auipc s0, 0xfc10",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi s0, s0, 0",
+      "IF": 2,
+      "ID": 3,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "s0",
+       "producer": 0
+      }
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "lw t0, 0(s0)",
+      "IF": 3,
+      "ID": 6,
+      "EX": 9,
+      "MEM": 10,
+      "WB": 11,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "s0",
+       "producer": 1
+      }
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "add t1, t0, t0",
+      "IF": 6,
+      "ID": 9,
+      "EX": 12,
+      "MEM": 13,
+      "WB": 14,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t0",
+       "producer": 2
+      }
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "lw t2, 4(s0)",
+      "IF": 9,
+      "ID": 12,
+      "EX": 13,
+      "MEM": 14,
+      "WB": 15,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 5,
+      "pc": 4194324,
+      "asm": "addi t3, t2, 1",
+      "IF": 12,
+      "ID": 13,
+      "EX": 16,
+      "MEM": 17,
+      "WB": 18,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t2",
+       "producer": 4
+      }
+     },
+     {
+      "idx": 6,
+      "pc": 4194328,
+      "asm": "sw t3, 8(s0)",
+      "IF": 13,
+      "ID": 16,
+      "EX": 19,
+      "MEM": 20,
+      "WB": 21,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t3",
+       "producer": 5
+      }
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 21,
+    "instructions": 7,
+    "stallCycles": 10,
+    "flushCycles": 0,
+    "cpi": 3.0
+   }
+  },
+  {
+   "id": "PL4-loop-branch",
+   "source": ".text\nmain:\n    li t0, 0\n    li t1, 3\nloop:\n    addi t0, t0, 1\n    bne t0, t1, loop\n    addi t2, t0, 10",
+   "model": "5-stage, branch resolved in EX, predict-not-taken, flush 2",
+   "forwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "addi t0, zero, 0",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi t1, zero, 3",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "addi t0, t0, 1",
+      "IF": 3,
+      "ID": 4,
+      "EX": 5,
+      "MEM": 6,
+      "WB": 7,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "bne t0, t1, -4",
+      "IF": 4,
+      "ID": 5,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 0,
+      "taken": true,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194312,
+      "asm": "addi t0, t0, 1",
+      "IF": 7,
+      "ID": 8,
+      "EX": 9,
+      "MEM": 10,
+      "WB": 11,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 5,
+      "pc": 4194316,
+      "asm": "bne t0, t1, -4",
+      "IF": 8,
+      "ID": 9,
+      "EX": 10,
+      "MEM": 11,
+      "WB": 12,
+      "stall": 0,
+      "taken": true,
+      "stallReason": null
+     },
+     {
+      "idx": 6,
+      "pc": 4194312,
+      "asm": "addi t0, t0, 1",
+      "IF": 11,
+      "ID": 12,
+      "EX": 13,
+      "MEM": 14,
+      "WB": 15,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 7,
+      "pc": 4194316,
+      "asm": "bne t0, t1, -4",
+      "IF": 12,
+      "ID": 13,
+      "EX": 14,
+      "MEM": 15,
+      "WB": 16,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 8,
+      "pc": 4194320,
+      "asm": "addi t2, t0, 10",
+      "IF": 13,
+      "ID": 14,
+      "EX": 15,
+      "MEM": 16,
+      "WB": 17,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [
+     {
+      "afterIdx": 3,
+      "pc": 4194320,
+      "asm": "addi t2, t0, 10",
+      "IF": 5,
+      "ID": 6,
+      "flushAt": 6
+     },
+     {
+      "afterIdx": 5,
+      "pc": 4194320,
+      "asm": "addi t2, t0, 10",
+      "IF": 9,
+      "ID": 10,
+      "flushAt": 10
+     }
+    ],
+    "totalCycles": 17,
+    "instructions": 9,
+    "stallCycles": 0,
+    "flushCycles": 4,
+    "cpi": 1.889
+   },
+   "noForwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "addi t0, zero, 0",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi t1, zero, 3",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "addi t0, t0, 1",
+      "IF": 3,
+      "ID": 4,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 1,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t0",
+       "producer": 0
+      }
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "bne t0, t1, -4",
+      "IF": 4,
+      "ID": 6,
+      "EX": 9,
+      "MEM": 10,
+      "WB": 11,
+      "stall": 2,
+      "taken": true,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t0",
+       "producer": 2
+      }
+     },
+     {
+      "idx": 4,
+      "pc": 4194312,
+      "asm": "addi t0, t0, 1",
+      "IF": 10,
+      "ID": 11,
+      "EX": 12,
+      "MEM": 13,
+      "WB": 14,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 5,
+      "pc": 4194316,
+      "asm": "bne t0, t1, -4",
+      "IF": 11,
+      "ID": 12,
+      "EX": 15,
+      "MEM": 16,
+      "WB": 17,
+      "stall": 2,
+      "taken": true,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t0",
+       "producer": 4
+      }
+     },
+     {
+      "idx": 6,
+      "pc": 4194312,
+      "asm": "addi t0, t0, 1",
+      "IF": 16,
+      "ID": 17,
+      "EX": 18,
+      "MEM": 19,
+      "WB": 20,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 7,
+      "pc": 4194316,
+      "asm": "bne t0, t1, -4",
+      "IF": 17,
+      "ID": 18,
+      "EX": 21,
+      "MEM": 22,
+      "WB": 23,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t0",
+       "producer": 6
+      }
+     },
+     {
+      "idx": 8,
+      "pc": 4194320,
+      "asm": "addi t2, t0, 10",
+      "IF": 18,
+      "ID": 21,
+      "EX": 22,
+      "MEM": 23,
+      "WB": 24,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [
+     {
+      "afterIdx": 3,
+      "pc": 4194320,
+      "asm": "addi t2, t0, 10",
+      "IF": 6,
+      "ID": 9,
+      "flushAt": 9
+     },
+     {
+      "afterIdx": 5,
+      "pc": 4194320,
+      "asm": "addi t2, t0, 10",
+      "IF": 12,
+      "ID": 15,
+      "flushAt": 15
+     }
+    ],
+    "totalCycles": 24,
+    "instructions": 9,
+    "stallCycles": 7,
+    "flushCycles": 4,
+    "cpi": 2.667
+   }
+  },
+  {
+   "id": "PL5-schedule-before",
+   "source": ".data\nd: .word 1, 2, 0, 4\n.text\nmain:\n    la s0, d\n    lw t0, 0(s0)\n    lw t1, 4(s0)\n    add t2, t0, t1\n    sw t2, 8(s0)\n    lw t3, 12(s0)\n    add t4, t3, t2",
+   "model": "5-stage, branch resolved in EX, predict-not-taken, flush 2",
+   "forwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "auipc s0, 0xfc10",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi s0, s0, 0",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "lw t0, 0(s0)",
+      "IF": 3,
+      "ID": 4,
+      "EX": 5,
+      "MEM": 6,
+      "WB": 7,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "lw t1, 4(s0)",
+      "IF": 4,
+      "ID": 5,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "add t2, t0, t1",
+      "IF": 5,
+      "ID": 6,
+      "EX": 8,
+      "MEM": 9,
+      "WB": 10,
+      "stall": 1,
+      "taken": false,
+      "stallReason": {
+       "kind": "load-use",
+       "reg": "t1",
+       "producer": 3
+      }
+     },
+     {
+      "idx": 5,
+      "pc": 4194324,
+      "asm": "sw t2, 8(s0)",
+      "IF": 6,
+      "ID": 8,
+      "EX": 9,
+      "MEM": 10,
+      "WB": 11,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 6,
+      "pc": 4194328,
+      "asm": "lw t3, 12(s0)",
+      "IF": 8,
+      "ID": 9,
+      "EX": 10,
+      "MEM": 11,
+      "WB": 12,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 7,
+      "pc": 4194332,
+      "asm": "add t4, t3, t2",
+      "IF": 9,
+      "ID": 10,
+      "EX": 12,
+      "MEM": 13,
+      "WB": 14,
+      "stall": 1,
+      "taken": false,
+      "stallReason": {
+       "kind": "load-use",
+       "reg": "t3",
+       "producer": 6
+      }
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 14,
+    "instructions": 8,
+    "stallCycles": 2,
+    "flushCycles": 0,
+    "cpi": 1.75
+   },
+   "noForwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "auipc s0, 0xfc10",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi s0, s0, 0",
+      "IF": 2,
+      "ID": 3,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "s0",
+       "producer": 0
+      }
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "lw t0, 0(s0)",
+      "IF": 3,
+      "ID": 6,
+      "EX": 9,
+      "MEM": 10,
+      "WB": 11,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "s0",
+       "producer": 1
+      }
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "lw t1, 4(s0)",
+      "IF": 6,
+      "ID": 9,
+      "EX": 10,
+      "MEM": 11,
+      "WB": 12,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "add t2, t0, t1",
+      "IF": 9,
+      "ID": 10,
+      "EX": 13,
+      "MEM": 14,
+      "WB": 15,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t1",
+       "producer": 3
+      }
+     },
+     {
+      "idx": 5,
+      "pc": 4194324,
+      "asm": "sw t2, 8(s0)",
+      "IF": 10,
+      "ID": 13,
+      "EX": 16,
+      "MEM": 17,
+      "WB": 18,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t2",
+       "producer": 4
+      }
+     },
+     {
+      "idx": 6,
+      "pc": 4194328,
+      "asm": "lw t3, 12(s0)",
+      "IF": 13,
+      "ID": 16,
+      "EX": 17,
+      "MEM": 18,
+      "WB": 19,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 7,
+      "pc": 4194332,
+      "asm": "add t4, t3, t2",
+      "IF": 16,
+      "ID": 17,
+      "EX": 20,
+      "MEM": 21,
+      "WB": 22,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t3",
+       "producer": 6
+      }
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 22,
+    "instructions": 8,
+    "stallCycles": 10,
+    "flushCycles": 0,
+    "cpi": 2.75
+   }
+  },
+  {
+   "id": "PL6-schedule-after",
+   "source": ".data\nd: .word 1, 2, 0, 4\n.text\nmain:\n    la s0, d\n    lw t0, 0(s0)\n    lw t1, 4(s0)\n    lw t3, 12(s0)\n    add t2, t0, t1\n    sw t2, 8(s0)\n    add t4, t3, t2",
+   "model": "5-stage, branch resolved in EX, predict-not-taken, flush 2",
+   "forwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "auipc s0, 0xfc10",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi s0, s0, 0",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "lw t0, 0(s0)",
+      "IF": 3,
+      "ID": 4,
+      "EX": 5,
+      "MEM": 6,
+      "WB": 7,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "lw t1, 4(s0)",
+      "IF": 4,
+      "ID": 5,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "lw t3, 12(s0)",
+      "IF": 5,
+      "ID": 6,
+      "EX": 7,
+      "MEM": 8,
+      "WB": 9,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 5,
+      "pc": 4194324,
+      "asm": "add t2, t0, t1",
+      "IF": 6,
+      "ID": 7,
+      "EX": 8,
+      "MEM": 9,
+      "WB": 10,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 6,
+      "pc": 4194328,
+      "asm": "sw t2, 8(s0)",
+      "IF": 7,
+      "ID": 8,
+      "EX": 9,
+      "MEM": 10,
+      "WB": 11,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 7,
+      "pc": 4194332,
+      "asm": "add t4, t3, t2",
+      "IF": 8,
+      "ID": 9,
+      "EX": 10,
+      "MEM": 11,
+      "WB": 12,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 12,
+    "instructions": 8,
+    "stallCycles": 0,
+    "flushCycles": 0,
+    "cpi": 1.5
+   },
+   "noForwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "auipc s0, 0xfc10",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "addi s0, s0, 0",
+      "IF": 2,
+      "ID": 3,
+      "EX": 6,
+      "MEM": 7,
+      "WB": 8,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "s0",
+       "producer": 0
+      }
+     },
+     {
+      "idx": 2,
+      "pc": 4194312,
+      "asm": "lw t0, 0(s0)",
+      "IF": 3,
+      "ID": 6,
+      "EX": 9,
+      "MEM": 10,
+      "WB": 11,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "s0",
+       "producer": 1
+      }
+     },
+     {
+      "idx": 3,
+      "pc": 4194316,
+      "asm": "lw t1, 4(s0)",
+      "IF": 6,
+      "ID": 9,
+      "EX": 10,
+      "MEM": 11,
+      "WB": 12,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194320,
+      "asm": "lw t3, 12(s0)",
+      "IF": 9,
+      "ID": 10,
+      "EX": 11,
+      "MEM": 12,
+      "WB": 13,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 5,
+      "pc": 4194324,
+      "asm": "add t2, t0, t1",
+      "IF": 10,
+      "ID": 11,
+      "EX": 13,
+      "MEM": 14,
+      "WB": 15,
+      "stall": 1,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t1",
+       "producer": 3
+      }
+     },
+     {
+      "idx": 6,
+      "pc": 4194328,
+      "asm": "sw t2, 8(s0)",
+      "IF": 11,
+      "ID": 13,
+      "EX": 16,
+      "MEM": 17,
+      "WB": 18,
+      "stall": 2,
+      "taken": false,
+      "stallReason": {
+       "kind": "raw",
+       "reg": "t2",
+       "producer": 5
+      }
+     },
+     {
+      "idx": 7,
+      "pc": 4194332,
+      "asm": "add t4, t3, t2",
+      "IF": 13,
+      "ID": 16,
+      "EX": 17,
+      "MEM": 18,
+      "WB": 19,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [],
+    "totalCycles": 19,
+    "instructions": 8,
+    "stallCycles": 7,
+    "flushCycles": 0,
+    "cpi": 2.375
+   }
+  },
+  {
+   "id": "PL7-call-return",
+   "source": ".text\nmain:\n    li a0, 3\n    jal ra, f\n    addi a1, a0, 1\n    j end\nf:\n    addi a0, a0, 2\n    ret\nend:\n    nop",
+   "model": "5-stage, branch resolved in EX, predict-not-taken, flush 2",
+   "forwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "addi a0, zero, 3",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "jal ra, 12",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": true,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194320,
+      "asm": "addi a0, a0, 2",
+      "IF": 5,
+      "ID": 6,
+      "EX": 7,
+      "MEM": 8,
+      "WB": 9,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194324,
+      "asm": "jalr zero, 0(ra)",
+      "IF": 6,
+      "ID": 7,
+      "EX": 8,
+      "MEM": 9,
+      "WB": 10,
+      "stall": 0,
+      "taken": true,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194312,
+      "asm": "addi a1, a0, 1",
+      "IF": 9,
+      "ID": 10,
+      "EX": 11,
+      "MEM": 12,
+      "WB": 13,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 5,
+      "pc": 4194316,
+      "asm": "jal zero, 12",
+      "IF": 10,
+      "ID": 11,
+      "EX": 12,
+      "MEM": 13,
+      "WB": 14,
+      "stall": 0,
+      "taken": true,
+      "stallReason": null
+     },
+     {
+      "idx": 6,
+      "pc": 4194328,
+      "asm": "addi zero, zero, 0",
+      "IF": 13,
+      "ID": 14,
+      "EX": 15,
+      "MEM": 16,
+      "WB": 17,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [
+     {
+      "afterIdx": 1,
+      "pc": 4194312,
+      "asm": "addi a1, a0, 1",
+      "IF": 3,
+      "ID": 4,
+      "flushAt": 4
+     },
+     {
+      "afterIdx": 1,
+      "pc": 4194316,
+      "asm": "jal zero, 12",
+      "IF": 4,
+      "ID": null,
+      "flushAt": 4
+     },
+     {
+      "afterIdx": 3,
+      "pc": 4194328,
+      "asm": "addi zero, zero, 0",
+      "IF": 7,
+      "ID": 8,
+      "flushAt": 8
+     },
+     {
+      "afterIdx": 5,
+      "pc": 4194320,
+      "asm": "addi a0, a0, 2",
+      "IF": 11,
+      "ID": 12,
+      "flushAt": 12
+     },
+     {
+      "afterIdx": 5,
+      "pc": 4194324,
+      "asm": "jalr zero, 0(ra)",
+      "IF": 12,
+      "ID": null,
+      "flushAt": 12
+     }
+    ],
+    "totalCycles": 17,
+    "instructions": 7,
+    "stallCycles": 0,
+    "flushCycles": 6,
+    "cpi": 2.429
+   },
+   "noForwarding": {
+    "rows": [
+     {
+      "idx": 0,
+      "pc": 4194304,
+      "asm": "addi a0, zero, 3",
+      "IF": 1,
+      "ID": 2,
+      "EX": 3,
+      "MEM": 4,
+      "WB": 5,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 1,
+      "pc": 4194308,
+      "asm": "jal ra, 12",
+      "IF": 2,
+      "ID": 3,
+      "EX": 4,
+      "MEM": 5,
+      "WB": 6,
+      "stall": 0,
+      "taken": true,
+      "stallReason": null
+     },
+     {
+      "idx": 2,
+      "pc": 4194320,
+      "asm": "addi a0, a0, 2",
+      "IF": 5,
+      "ID": 6,
+      "EX": 7,
+      "MEM": 8,
+      "WB": 9,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 3,
+      "pc": 4194324,
+      "asm": "jalr zero, 0(ra)",
+      "IF": 6,
+      "ID": 7,
+      "EX": 8,
+      "MEM": 9,
+      "WB": 10,
+      "stall": 0,
+      "taken": true,
+      "stallReason": null
+     },
+     {
+      "idx": 4,
+      "pc": 4194312,
+      "asm": "addi a1, a0, 1",
+      "IF": 9,
+      "ID": 10,
+      "EX": 11,
+      "MEM": 12,
+      "WB": 13,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     },
+     {
+      "idx": 5,
+      "pc": 4194316,
+      "asm": "jal zero, 12",
+      "IF": 10,
+      "ID": 11,
+      "EX": 12,
+      "MEM": 13,
+      "WB": 14,
+      "stall": 0,
+      "taken": true,
+      "stallReason": null
+     },
+     {
+      "idx": 6,
+      "pc": 4194328,
+      "asm": "addi zero, zero, 0",
+      "IF": 13,
+      "ID": 14,
+      "EX": 15,
+      "MEM": 16,
+      "WB": 17,
+      "stall": 0,
+      "taken": false,
+      "stallReason": null
+     }
+    ],
+    "flushed": [
+     {
+      "afterIdx": 1,
+      "pc": 4194312,
+      "asm": "addi a1, a0, 1",
+      "IF": 3,
+      "ID": 4,
+      "flushAt": 4
+     },
+     {
+      "afterIdx": 1,
+      "pc": 4194316,
+      "asm": "jal zero, 12",
+      "IF": 4,
+      "ID": null,
+      "flushAt": 4
+     },
+     {
+      "afterIdx": 3,
+      "pc": 4194328,
+      "asm": "addi zero, zero, 0",
+      "IF": 7,
+      "ID": 8,
+      "flushAt": 8
+     },
+     {
+      "afterIdx": 5,
+      "pc": 4194320,
+      "asm": "addi a0, a0, 2",
+      "IF": 11,
+      "ID": 12,
+      "flushAt": 12
+     },
+     {
+      "afterIdx": 5,
+      "pc": 4194324,
+      "asm": "jalr zero, 0(ra)",
+      "IF": 12,
+      "ID": null,
+      "flushAt": 12
+     }
+    ],
+    "totalCycles": 17,
+    "instructions": 7,
+    "stallCycles": 0,
+    "flushCycles": 6,
+    "cpi": 2.429
+   }
+  }
+ ]
+}

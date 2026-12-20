@@ -1,0 +1,22 @@
+{
+  "name": "riscv-visual-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "lint:html": "html-validate \"site/**/*.html\"",
+    "check:static": "node scripts/check-static.mjs",
+    "check": "npm run check:static && npm run test:unit && npm run lint:html && npm run test:e2e",
+    "shots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.50.0",
+    "html-validate": "^9.0.0"
+  }
+}

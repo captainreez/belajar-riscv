@@ -1,0 +1,959 @@
+{
+ "layout": {
+  "textBase": "0x00400000",
+  "dataBase": "0x10010000",
+  "sp": "0x7FFFEFFC",
+  "gp": "0x10008000"
+ },
+ "programs": [
+  {
+   "id": "P01-hello",
+   "source": ".data\nmsg: .asciz \"Halo, RISC-V!\\n\"\n.text\nmain:\n    la a0, msg          # alamat string\n    li a7, 4            # PrintString\n    ecall\n    li a7, 10           # Exit\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "Halo, RISC-V!\n",
+    "steps": 6,
+    "pc": "0x00400018",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x00000000",
+     "x6": "0x00000000",
+     "x7": "0x00000000",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x10010000",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 6,
+    "symbols": {
+     "msg": "0x10010000",
+     "main": "0x00400000"
+    }
+   },
+   "listing": [
+    {
+     "addr": "0x00400000",
+     "hex": "0x0FC10517",
+     "line": 5,
+     "asm": "auipc x10, 0xfc10"
+    },
+    {
+     "addr": "0x00400004",
+     "hex": "0x00050513",
+     "line": 5,
+     "asm": "addi x10, x10, 0"
+    },
+    {
+     "addr": "0x00400008",
+     "hex": "0x00400893",
+     "line": 6,
+     "asm": "addi x17, x0, 4"
+    },
+    {
+     "addr": "0x0040000C",
+     "hex": "0x00000073",
+     "line": 7,
+     "asm": "ecall"
+    },
+    {
+     "addr": "0x00400010",
+     "hex": "0x00A00893",
+     "line": 8,
+     "asm": "addi x17, x0, 10"
+    },
+    {
+     "addr": "0x00400014",
+     "hex": "0x00000073",
+     "line": 9,
+     "asm": "ecall"
+    }
+   ]
+  },
+  {
+   "id": "P02-sum",
+   "source": ".text\nmain:\n    li t0, 1            # i\n    li t1, 10           # n\n    li a0, 0            # sum\nloop:\n    add a0, a0, t0\n    addi t0, t0, 1\n    ble t0, t1, loop\n    li a7, 1\n    ecall\n    li a7, 10\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "55",
+    "steps": 37,
+    "pc": "0x00400028",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x0000000B",
+     "x6": "0x0000000A",
+     "x7": "0x00000000",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x00000037",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 10,
+    "symbols": {
+     "main": "0x00400000",
+     "loop": "0x0040000C"
+    }
+   },
+   "listing": [
+    {
+     "addr": "0x00400000",
+     "hex": "0x00100293",
+     "line": 3,
+     "asm": "addi x5, x0, 1"
+    },
+    {
+     "addr": "0x00400004",
+     "hex": "0x00A00313",
+     "line": 4,
+     "asm": "addi x6, x0, 10"
+    },
+    {
+     "addr": "0x00400008",
+     "hex": "0x00000513",
+     "line": 5,
+     "asm": "addi x10, x0, 0"
+    },
+    {
+     "addr": "0x0040000C",
+     "hex": "0x00550533",
+     "line": 7,
+     "asm": "add x10, x10, x5"
+    },
+    {
+     "addr": "0x00400010",
+     "hex": "0x00128293",
+     "line": 8,
+     "asm": "addi x5, x5, 1"
+    },
+    {
+     "addr": "0x00400014",
+     "hex": "0xFE535CE3",
+     "line": 9,
+     "asm": "bge x6, x5, -8"
+    },
+    {
+     "addr": "0x00400018",
+     "hex": "0x00100893",
+     "line": 10,
+     "asm": "addi x17, x0, 1"
+    },
+    {
+     "addr": "0x0040001C",
+     "hex": "0x00000073",
+     "line": 11,
+     "asm": "ecall"
+    },
+    {
+     "addr": "0x00400020",
+     "hex": "0x00A00893",
+     "line": 12,
+     "asm": "addi x17, x0, 10"
+    },
+    {
+     "addr": "0x00400024",
+     "hex": "0x00000073",
+     "line": 13,
+     "asm": "ecall"
+    }
+   ]
+  },
+  {
+   "id": "P03-array-max",
+   "source": ".data\narr: .word 7, -3, 42, 15, 0, 42, -100, 8\nlen: .word 8\n.text\nmain:\n    la t0, arr\n    la t1, len\n    lw t1, 0(t1)\n    lw a0, 0(t0)        # max = arr[0]\n    li t2, 1            # i = 1\nloop:\n    bge t2, t1, done\n    slli t3, t2, 2\n    add t3, t0, t3\n    lw t4, 0(t3)\n    ble t4, a0, skip\n    mv a0, t4\nskip:\n    addi t2, t2, 1\n    j loop\ndone:\n    li a7, 1\n    ecall\n    li a7, 10\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "42",
+    "steps": 62,
+    "pc": "0x0040004C",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x10010000",
+     "x6": "0x00000008",
+     "x7": "0x00000008",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x0000002A",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x1001001C",
+     "x29": "0x00000008",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 19,
+    "symbols": {
+     "arr": "0x10010000",
+     "len": "0x10010020",
+     "main": "0x00400000",
+     "loop": "0x0040001C",
+     "skip": "0x00400034",
+     "done": "0x0040003C"
+    }
+   }
+  },
+  {
+   "id": "P04-factorial",
+   "source": ".text\nmain:\n    li a0, 5\n    call fact\n    li a7, 1\n    ecall\n    li a7, 10\n    ecall\nfact:\n    addi sp, sp, -16\n    sw ra, 12(sp)\n    sw a0, 8(sp)\n    li t0, 1\n    ble a0, t0, base\n    addi a0, a0, -1\n    call fact\n    lw t1, 8(sp)\n    mul a0, a0, t1\n    j end\nbase:\n    li a0, 1\nend:\n    lw ra, 12(sp)\n    addi sp, sp, 16\n    ret",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "120",
+    "steps": 67,
+    "pc": "0x00400018",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00400008",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x00000001",
+     "x6": "0x00000005",
+     "x7": "0x00000000",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x00000078",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 20,
+    "symbols": {
+     "main": "0x00400000",
+     "fact": "0x00400018",
+     "base": "0x00400040",
+     "end": "0x00400044"
+    }
+   },
+   "listing": [
+    {
+     "addr": "0x00400000",
+     "hex": "0x00500513",
+     "line": 3,
+     "asm": "addi x10, x0, 5"
+    },
+    {
+     "addr": "0x00400004",
+     "hex": "0x014000EF",
+     "line": 4,
+     "asm": "jal x1, 20"
+    },
+    {
+     "addr": "0x00400008",
+     "hex": "0x00100893",
+     "line": 5,
+     "asm": "addi x17, x0, 1"
+    },
+    {
+     "addr": "0x0040000C",
+     "hex": "0x00000073",
+     "line": 6,
+     "asm": "ecall"
+    },
+    {
+     "addr": "0x00400010",
+     "hex": "0x00A00893",
+     "line": 7,
+     "asm": "addi x17, x0, 10"
+    },
+    {
+     "addr": "0x00400014",
+     "hex": "0x00000073",
+     "line": 8,
+     "asm": "ecall"
+    },
+    {
+     "addr": "0x00400018",
+     "hex": "0xFF010113",
+     "line": 10,
+     "asm": "addi x2, x2, -16"
+    },
+    {
+     "addr": "0x0040001C",
+     "hex": "0x00112623",
+     "line": 11,
+     "asm": "sw x1, 12(x2)"
+    },
+    {
+     "addr": "0x00400020",
+     "hex": "0x00A12423",
+     "line": 12,
+     "asm": "sw x10, 8(x2)"
+    },
+    {
+     "addr": "0x00400024",
+     "hex": "0x00100293",
+     "line": 13,
+     "asm": "addi x5, x0, 1"
+    },
+    {
+     "addr": "0x00400028",
+     "hex": "0x00A2DC63",
+     "line": 14,
+     "asm": "bge x5, x10, 24"
+    },
+    {
+     "addr": "0x0040002C",
+     "hex": "0xFFF50513",
+     "line": 15,
+     "asm": "addi x10, x10, -1"
+    },
+    {
+     "addr": "0x00400030",
+     "hex": "0xFE9FF0EF",
+     "line": 16,
+     "asm": "jal x1, -24"
+    },
+    {
+     "addr": "0x00400034",
+     "hex": "0x00812303",
+     "line": 17,
+     "asm": "lw x6, 8(x2)"
+    },
+    {
+     "addr": "0x00400038",
+     "hex": "0x02650533",
+     "line": 18,
+     "asm": "mul x10, x10, x6"
+    },
+    {
+     "addr": "0x0040003C",
+     "hex": "0x0080006F",
+     "line": 19,
+     "asm": "jal x0, 8"
+    },
+    {
+     "addr": "0x00400040",
+     "hex": "0x00100513",
+     "line": 21,
+     "asm": "addi x10, x0, 1"
+    },
+    {
+     "addr": "0x00400044",
+     "hex": "0x00C12083",
+     "line": 23,
+     "asm": "lw x1, 12(x2)"
+    },
+    {
+     "addr": "0x00400048",
+     "hex": "0x01010113",
+     "line": 24,
+     "asm": "addi x2, x2, 16"
+    },
+    {
+     "addr": "0x0040004C",
+     "hex": "0x00008067",
+     "line": 25,
+     "asm": "jalr x0, 0(x1)"
+    }
+   ]
+  },
+  {
+   "id": "P05-fibonacci",
+   "source": ".data\nspace: .asciz \" \"\n.text\nmain:\n    li s0, 0            # a\n    li s1, 1            # b\n    li s2, 13           # jumlah suku\nloop:\n    beqz s2, done\n    mv a0, s0\n    li a7, 1\n    ecall\n    la a0, space\n    li a7, 4\n    ecall\n    add t0, s0, s1\n    mv s0, s1\n    mv s1, t0\n    addi s2, s2, -1\n    j loop\ndone:\n    li a7, 10\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "0 1 1 2 3 5 8 13 21 34 55 89 144 ",
+    "steps": 175,
+    "pc": "0x00400048",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x00000179",
+     "x6": "0x00000000",
+     "x7": "0x00000000",
+     "x8": "0x000000E9",
+     "x9": "0x00000179",
+     "x10": "0x10010000",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 18,
+    "symbols": {
+     "space": "0x10010000",
+     "main": "0x00400000",
+     "loop": "0x0040000C",
+     "done": "0x00400040"
+    }
+   }
+  },
+  {
+   "id": "P06-bubble-sort",
+   "source": ".data\narr: .word 5, 2, 9, 1, 5, 6, -3, 0\nn:   .word 8\nsep: .asciz \",\"\n.text\nmain:\n    la s0, arr\n    la t0, n\n    lw s1, 0(t0)\n    addi s2, s1, -1\nouter:\n    blez s2, print\n    li t1, 0\ninner:\n    bge t1, s2, next_outer\n    slli t2, t1, 2\n    add t2, s0, t2\n    lw t3, 0(t2)\n    lw t4, 4(t2)\n    ble t3, t4, no_swap\n    sw t4, 0(t2)\n    sw t3, 4(t2)\nno_swap:\n    addi t1, t1, 1\n    j inner\nnext_outer:\n    addi s2, s2, -1\n    j outer\nprint:\n    li t1, 0\nploop:\n    bge t1, s1, exit\n    slli t2, t1, 2\n    add t2, s0, t2\n    lw a0, 0(t2)\n    li a7, 1\n    ecall\n    addi t5, s1, -1\n    bge t1, t5, skip_sep\n    la a0, sep\n    li a7, 4\n    ecall\nskip_sep:\n    addi t1, t1, 1\n    j ploop\nexit:\n    li a7, 10\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "-3,0,1,2,5,5,6,9",
+    "steps": 414,
+    "pc": "0x00400094",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x10010020",
+     "x6": "0x00000008",
+     "x7": "0x1001001C",
+     "x8": "0x10010000",
+     "x9": "0x00000008",
+     "x10": "0x00000009",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0xFFFFFFFD",
+     "x29": "0x00000000",
+     "x30": "0x00000007",
+     "x31": "0x00000000"
+    },
+    "textWords": 37,
+    "symbols": {
+     "arr": "0x10010000",
+     "n": "0x10010020",
+     "sep": "0x10010024",
+     "main": "0x00400000",
+     "outer": "0x00400018",
+     "inner": "0x00400020",
+     "no_swap": "0x00400040",
+     "next_outer": "0x00400048",
+     "print": "0x00400050",
+     "ploop": "0x00400054",
+     "skip_sep": "0x00400084",
+     "exit": "0x0040008C"
+    },
+    "memWords": {
+     "0x10010000": "0xFFFFFFFD",
+     "0x10010004": "0x00000000",
+     "0x10010008": "0x00000001",
+     "0x1001000C": "0x00000002",
+     "0x10010010": "0x00000005",
+     "0x10010014": "0x00000005",
+     "0x10010018": "0x00000006",
+     "0x1001001C": "0x00000009"
+    }
+   }
+  },
+  {
+   "id": "P07-strlen",
+   "source": ".data\nstr: .asciz \"RISC-V\"\n.text\nmain:\n    la t0, str\n    li a0, 0\nloop:\n    lbu t1, 0(t0)\n    beqz t1, done\n    addi a0, a0, 1\n    addi t0, t0, 1\n    j loop\ndone:\n    li a7, 1\n    ecall\n    li a7, 10\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "6",
+    "steps": 39,
+    "pc": "0x00400030",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x10010006",
+     "x6": "0x00000000",
+     "x7": "0x00000000",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x00000006",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 12,
+    "symbols": {
+     "str": "0x10010000",
+     "main": "0x00400000",
+     "loop": "0x0040000C",
+     "done": "0x00400020"
+    }
+   }
+  },
+  {
+   "id": "P08-gcd",
+   "source": ".text\nmain:\n    li a0, 48\n    li a1, 18\nloop:\n    beqz a1, done\n    rem t0, a0, a1\n    mv a0, a1\n    mv a1, t0\n    j loop\ndone:\n    li a7, 1\n    ecall\n    li a7, 10\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "6",
+    "steps": 22,
+    "pc": "0x0040002C",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x00000000",
+     "x6": "0x00000000",
+     "x7": "0x00000000",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x00000006",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 11,
+    "symbols": {
+     "main": "0x00400000",
+     "loop": "0x00400008",
+     "done": "0x0040001C"
+    }
+   }
+  },
+  {
+   "id": "P09-shift-add-mul",
+   "source": ".text\nmain:\n    li a0, 13           # yang dikali\n    li a1, 11           # pengali\n    li a2, 0            # hasil\nloop:\n    beqz a1, done\n    andi t0, a1, 1\n    beqz t0, skip\n    add a2, a2, a0\nskip:\n    slli a0, a0, 1\n    srli a1, a1, 1\n    j loop\ndone:\n    mv a0, a2\n    li a7, 1\n    ecall\n    li a7, 10\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "143",
+    "steps": 36,
+    "pc": "0x0040003C",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x00000001",
+     "x6": "0x00000000",
+     "x7": "0x00000000",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x0000008F",
+     "x11": "0x00000000",
+     "x12": "0x0000008F",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 15,
+    "symbols": {
+     "main": "0x00400000",
+     "loop": "0x0040000C",
+     "skip": "0x0040001C",
+     "done": "0x00400028"
+    }
+   }
+  },
+  {
+   "id": "P10-edge-cases",
+   "source": ".data\nbytes: .byte 0x80, 0x7F, 0xFF, 0x01\n.text\nmain:\n    la t0, bytes\n    lb s0, 0(t0)\n    lbu s1, 0(t0)\n    lh s2, 2(t0)\n    lw s3, 0(t0)\n    li t1, -16\n    srai s4, t1, 2\n    srli s5, t1, 2\n    li t2, -1\n    li t3, 1\n    slt s6, t2, t3\n    sltu s7, t2, t3\n    li t4, 7\n    div s8, t4, zero\n    rem s9, t4, zero\n    li t5, 0x80000000\n    li t6, -1\n    div s10, t5, t6\n    rem s11, t5, t6\n    addi zero, zero, 5\n    li a0, 0x12345FFF\n    lui a1, 0xFFFFF\n    mulh a2, t6, t6\n    mulhu a3, t6, t6\n    mulhsu a4, t6, t6\n    auipc a5, 0\n    li a7, 10\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "",
+    "steps": 30,
+    "pc": "0x00400078",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x10010000",
+     "x6": "0xFFFFFFF0",
+     "x7": "0xFFFFFFFF",
+     "x8": "0xFFFFFF80",
+     "x9": "0x00000080",
+     "x10": "0x12345FFF",
+     "x11": "0xFFFFF000",
+     "x12": "0x00000000",
+     "x13": "0xFFFFFFFE",
+     "x14": "0xFFFFFFFF",
+     "x15": "0x0040006C",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x000001FF",
+     "x19": "0x01FF7F80",
+     "x20": "0xFFFFFFFC",
+     "x21": "0x3FFFFFFC",
+     "x22": "0x00000001",
+     "x23": "0x00000000",
+     "x24": "0xFFFFFFFF",
+     "x25": "0x00000007",
+     "x26": "0x80000000",
+     "x27": "0x00000000",
+     "x28": "0x00000001",
+     "x29": "0x00000007",
+     "x30": "0x80000000",
+     "x31": "0xFFFFFFFF"
+    },
+    "textWords": 30,
+    "symbols": {
+     "bytes": "0x10010000",
+     "main": "0x00400000"
+    }
+   }
+  },
+  {
+   "id": "P11-strcpy",
+   "source": ".data\nsrc: .asciz \"Arsitektur\"\ndst: .space 16\n.text\nmain:\n    la a0, dst\n    la a1, src\n    call strcpy\n    la a0, dst\n    li a7, 4\n    ecall\n    li a7, 10\n    ecall\nstrcpy:\n    mv t0, a0\ncopy:\n    lbu t1, 0(a1)\n    sb t1, 0(t0)\n    addi a1, a1, 1\n    addi t0, t0, 1\n    bnez t1, copy\n    ret",
+   "expect": {
+    "status": "exit",
+    "exitCode": 0,
+    "output": "Arsitektur",
+    "steps": 68,
+    "pc": "0x0040002C",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00400014",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x10010016",
+     "x6": "0x00000000",
+     "x7": "0x00000000",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x1001000B",
+     "x11": "0x1001000B",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000000A",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 18,
+    "symbols": {
+     "src": "0x10010000",
+     "dst": "0x1001000B",
+     "main": "0x00400000",
+     "strcpy": "0x0040002C",
+     "copy": "0x00400030"
+    }
+   }
+  },
+  {
+   "id": "P12-print-formats",
+   "source": ".text\nmain:\n    li a0, 0xCAFE\n    li a7, 34\n    ecall\n    li a0, 10\n    li a7, 11\n    ecall\n    li a0, -1\n    li a7, 36\n    ecall\n    li a0, 10\n    li a7, 11\n    ecall\n    li a0, 5\n    li a7, 35\n    ecall\n    li a0, 3\n    li a7, 93\n    ecall",
+   "expect": {
+    "status": "exit",
+    "exitCode": 3,
+    "output": "0x0000cafe\n4294967295\n00000000000000000000000000000101",
+    "steps": 19,
+    "pc": "0x0040004C",
+    "regs": {
+     "x0": "0x00000000",
+     "x1": "0x00000000",
+     "x2": "0x7FFFEFFC",
+     "x3": "0x10008000",
+     "x4": "0x00000000",
+     "x5": "0x00000000",
+     "x6": "0x00000000",
+     "x7": "0x00000000",
+     "x8": "0x00000000",
+     "x9": "0x00000000",
+     "x10": "0x00000003",
+     "x11": "0x00000000",
+     "x12": "0x00000000",
+     "x13": "0x00000000",
+     "x14": "0x00000000",
+     "x15": "0x00000000",
+     "x16": "0x00000000",
+     "x17": "0x0000005D",
+     "x18": "0x00000000",
+     "x19": "0x00000000",
+     "x20": "0x00000000",
+     "x21": "0x00000000",
+     "x22": "0x00000000",
+     "x23": "0x00000000",
+     "x24": "0x00000000",
+     "x25": "0x00000000",
+     "x26": "0x00000000",
+     "x27": "0x00000000",
+     "x28": "0x00000000",
+     "x29": "0x00000000",
+     "x30": "0x00000000",
+     "x31": "0x00000000"
+    },
+    "textWords": 19,
+    "symbols": {
+     "main": "0x00400000"
+    }
+   }
+  }
+ ],
+ "errors": [
+  {
+   "id": "E01-imm-range",
+   "source": ".text\nmain:\n    addi t0, t0, 5000",
+   "expect": {
+    "phase": "assemble",
+    "code": "imm-range",
+    "line": 3
+   }
+  },
+  {
+   "id": "E02-unknown",
+   "source": ".text\nmain:\n    li t1, 1\n    ad t0, t1, t1",
+   "expect": {
+    "phase": "assemble",
+    "code": "unknown-mnemonic",
+    "line": 4
+   }
+  },
+  {
+   "id": "E03-undef-label",
+   "source": ".text\nmain:\n    j nowhere",
+   "expect": {
+    "phase": "assemble",
+    "code": "undefined-label",
+    "line": 3
+   }
+  },
+  {
+   "id": "E04-bad-reg",
+   "source": ".text\nmain:\n    add t0, t1, x32",
+   "expect": {
+    "phase": "assemble",
+    "code": "bad-register",
+    "line": 3
+   }
+  },
+  {
+   "id": "E05-dup-label",
+   "source": ".text\nmain:\nloop:\nloop:\n    nop",
+   "expect": {
+    "phase": "assemble",
+    "code": "duplicate-label",
+    "line": 4
+   }
+  },
+  {
+   "id": "E06-label-required",
+   "source": ".text\nmain:\n    beq t0, t1, 8",
+   "expect": {
+    "phase": "assemble",
+    "code": "label-required",
+    "line": 3
+   }
+  },
+  {
+   "id": "E07-operand-count",
+   "source": ".text\nmain:\n    add t0, t1",
+   "expect": {
+    "phase": "assemble",
+    "code": "operand-count",
+    "line": 3
+   }
+  },
+  {
+   "id": "E08-misaligned",
+   "source": ".text\nmain:\n    li t0, 0x10010001\n    lw t1, 0(t0)",
+   "expect": {
+    "phase": "run",
+    "code": "misaligned-load",
+    "line": 4
+   }
+  },
+  {
+   "id": "E09-store-text",
+   "source": ".text\nmain:\n    la t0, main\n    sw zero, 0(t0)",
+   "expect": {
+    "phase": "run",
+    "code": "store-to-text",
+    "line": 4
+   }
+  },
+  {
+   "id": "E10-unknown-ecall",
+   "source": ".text\nmain:\n    li a7, 999\n    ecall",
+   "expect": {
+    "phase": "run",
+    "code": "unknown-ecall",
+    "line": 4
+   }
+  }
+ ]
+}
