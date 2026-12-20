@@ -642,6 +642,30 @@ export const GLOSSARY = [
     modules: ['m10'],
     see: ['branch', 'jump'],
   },
+  {
+    id: 'stack-frame',
+    term: 'Stack frame (bingkai stack)',
+    en: 'Stack frame',
+    def: 'Blok memori di stack (kelipatan 16 byte di ABI RV32) yang dialokasikan fungsi lewat prolog untuk menyimpan ra, register s*, dan variabel lokal.',
+    modules: ['m11'],
+    see: ['stack', 'calling-convention'],
+  },
+  {
+    id: 'calling-convention',
+    term: 'Konvensi pemanggilan',
+    en: 'Calling convention (ABI)',
+    def: 'Aturan standar RISC-V tentang penggunaan register saat memanggil fungsi: a0–a7 untuk argumen, a0–a1 hasil, t* caller-saved, s* dan sp callee-saved.',
+    modules: ['m06', 'm11'],
+    see: ['stack-frame'],
+  },
+  {
+    id: 'recursion',
+    term: 'Rekursi',
+    en: 'Recursion',
+    def: 'Fungsi yang memanggil dirinya sendiri hingga mencapai kasus dasar; setiap pemanggilan membuat stack frame baru untuk menyimpan ra dan argumennya.',
+    modules: ['m11'],
+    see: ['stack-frame'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

@@ -199,7 +199,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 40,
     prereq: ['m06', 'm09', 'm10'],
-    ready: false,
+    ready: true,
     objectives: [
       'Memanggil dan kembali dari fungsi dengan call/jal dan ret.',
       'Menerapkan konvensi argumen dan nilai kembali a0–a7.',
