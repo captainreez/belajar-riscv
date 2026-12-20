@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M06 · Register & Konvensi ABI)**
+- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M07 · Format Instruksi & Encoding)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 8 halaman + checksum golden valid; `test:unit` 49/49 lulus; `lint:html` lulus; `test:e2e` 62/62 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 9 halaman + checksum golden valid; `test:unit` 49/49 lulus; `lint:html` lulus; `test:e2e` 70/70 lulus)
 
 ## Sedang dikerjakan
-- Membangun modul **M06 (`site/modul/06-register.html`)** dan melanjutkan Bab 2 hingga **M13 + Lab Simulator**.
+- Membangun modul **M07 (`site/modul/07-format.html`)** (Lab Encoder/Decoder RV32IM) dan melanjutkan M08–M13.
 
 ## Langkah berikutnya
-1. Selesaikan **M06 (`site/modul/06-register.html`)**, tes E2E `m06.spec.mjs`, audit screenshot, review independen, scorecard, dan commit.
-2. Lanjutkan secara berurutan M07–M13 dan Lab Simulator.
+1. Selesaikan **M07 (`site/modul/07-format.html`)**, tes kuis encoder terhadap `encoding.json`, `m07.spec.mjs`, screenshot, scorecard, dan commit.
+2. Lanjutkan secara berurutan M08–M13 dan Lab Simulator.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -36,7 +36,7 @@
 | M03 | selesai | 4.8 | 5 | 3/3 | Review independen putaran 1 (1 P0, 4 P1, 5 P2) diperbaiki & lolos putaran 2 |
 | M04 | selesai | 4.7 | 5 | 3/3 | Review independen putaran 1 (3 P0, 6 P1, audit Bab 0–1) diperbaiki & lolos putaran 2 |
 | M05 | selesai | 4.9 | 5 | 3/3 | Review independen (`f3ed3778`, 0 P0) + perbaikan P1/P2 & mode gelap lolos |
-| M06 | belum | – | – | – | |
+| M06 | selesai | 4.8 | 5 | 3/3 | Lolos 70/70 E2E, axe-core, & audit screenshot 360/1280 |
 | M07 | belum | – | – | – | |
 | M08 | belum | – | – | – | |
 | M09 | belum | – | – | – | |
@@ -52,6 +52,11 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M06 selesai (score 4.8)
+- Dikerjakan: Membangun `site/modul/06-register.html`, `m06.css`, `m06.js`, `m06/s1-workbench.js`..`s6-regfile.js`, `m06/quiz-data.js`, komponen bersama `ui/register-view.js`, `ui/code-view.js`, `ui/mini-sim.js`, entri glosarium di `data/glossary.js`, dan `tests/e2e/m06.spec.mjs`.
+- Hasil `npm run check`: `check:static` lulus (9 halaman, checksum golden valid), `test:unit` 49/49 lulus, `lint:html` lulus, `test:e2e` 70/70 lulus (termasuk `label-content-name-mismatch` pada `register-view.js` & `cpu.state` di `mini-sim.js`).
+- Commit: (commit lokal M06)
+
 ### 2026-12-21 — Modul M05 selesai (score 4.9)
 - Dikerjakan: Membangun `site/modul/05-isa.html`, `m05.css`, `m05.js`, `m05/s1-contract.js`..`s5-map.js`, `m05/quiz-data.js`, menambah `buildRiscvVariant` di `core/isa.js`, entri glosarium di `data/glossary.js`, serta tes `tests/unit/isa-variant.test.mjs` dan `tests/e2e/m05.spec.mjs`. Juga menyiapkan komponen bersama Bab 2: `ui/register-view.js`, `ui/code-view.js`, dan `ui/mini-sim.js`.
 - Review & perbaikan: Subagent reviewer independen (`f3ed3778`) memberi skor 4.9 (0 P0); memperbaiki P1 tautan sementara kartu referensi & screenshot, P2 wording & `overflow-wrap`, serta kontras warna tombol mode gelap & `<pre>` di 360px.

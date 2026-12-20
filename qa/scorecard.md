@@ -111,3 +111,20 @@ Review independen: Putaran 1 oleh subagent reviewer (`294e6fab`) menemukan 3 P0 
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Review independen: Subagent reviewer (`f3ed3778`) memberi skor 4.9 (0 P0, P1 tautan sementara kartu referensi & generasi screenshot, P2 wording & wrapping banner); seluruh temuan P1/P2 diperbaiki, warna tombol mode gelap & `<pre>` 360px disempurnakan, lalu diverifikasi ulang via `npm run check` (62/62 E2E) & screenshot.
+
+## M06 — Register & Konvensi ABI · putaran 1 · 2026-12-21
+
+| Kriteria | Nilai | Bukti / catatan |
+|---|---|---|
+| 1. Akurasi teknis | 5 | Data 32 register `x0`–`x31` & ABI bersumber dari `core/isa.js`, simulasi nyata `x0` hardwired-0 & `t0=7` lewat `assemble()` + `createCPU()`, aturan caller/callee-saved, dan 2-read/1-write 5-bit register file. |
+| 2. Visualisasi & interaktivitas | 5 | 6 stage interaktif: analogi meja kerja vs gudang, grid 32 chip berwarna ABI, mini-sim `x0`, pelacak `PC` & `auipc`, game ember keyboard+seret `caller`/`callee` + cerita 4 langkah, dan bitrow 5-bit register file. |
+| 3. Kejelasan bahasa & pedagogi | 5 | Teks ringkas (≤ 38 kata/section), tabel pemanfaatan `x0` untuk pseudo-instruksi, 1 cek pemahaman `match` + 7 kuis akhir + 2 flipcard miskonsepsi. |
+| 4. Konsistensi desain & tata letak | 5 | `m06.css` 0 hex literal; komponen bersama baru `register-view.js`, `code-view.js`, `mini-sim.js` memakai token CSS. |
+| 5. Keterbacaan & tipografi | 5 | Chip register monospace + strip warna peran ABI jelas di mode terang dan gelap. |
+| 6. Responsivitas (mobile & tablet) | 4 | Grid 32 register, panel mini-sim, dan ember caller/callee tersusun rapi di 360/768/1280px. |
+| 7. Aksesibilitas & animasi | 5 | Game ember dapat dimainkan penuh dengan keyboard (`m06-chip-*` + tombol taruh), `register-view` bebas `label-content-name-mismatch`, lulus axe-core & `reduced-motion`. |
+| 8. Kualitas teknis kode | 5 | Komponen UI baru (`register-view.js`, `code-view.js`, `mini-sim.js`) ber-JSDoc lengkap dan membersihkan timer/komponen di `destroy()`. |
+| 9. Kegunaan & pengalaman belajar | 4 | Menjembatani konsep register fisik ke konvensi ABI fungsi (M11) & datapath (M14). |
+
+**Rata-rata:** 4.8 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (70/70 E2E, 49/49 unit test, `lint:html`, `check:static` 9 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa; kotak cerita S5 diinisialisasi via `stepperApi.goto(0)`.

@@ -119,7 +119,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 25,
     prereq: ['m05'],
-    ready: false,
+    ready: true,
     objectives: [
       'Mengenali 32 register x0–x31 beserta nama ABI dan perannya.',
       'Menjelaskan x0 yang selalu bernilai nol dan peran PC.',
