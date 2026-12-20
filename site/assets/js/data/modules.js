@@ -327,7 +327,7 @@ export const MODULES = [
     chapter: 4,
     minutes: 20,
     prereq: ['m14'],
-    ready: false,
+    ready: true,
     objectives: [
       'Mengenali ekstensi RISC-V lanjutan seperti C, F/D, A, dan V.',
       'Menjelaskan mode privilege M/S/U, alur trap, dan virtual memory.',

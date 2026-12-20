@@ -322,3 +322,19 @@ Catatan verifikasi: `npm run check` lulus (164/164 E2E termasuk `m17.spec.mjs`, 
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (168/168 E2E termasuk `m18.spec.mjs`, 61/61 unit test, `lint:html`, `check:static` 22 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M19 — Ke Mana Selanjutnya?
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Pita kompresi ekstensi C, cincin privilege M/S/U, dan terjemahan VA→PA langsung jelas |
+| 2. Visual-first (≤120 kata/section) | 5 | 5 stage interaktif ringkas dengan narator `aria-live` |
+| 3. Interaktivitas bermakna | 5 | Toggle C 4B↔2B, kartu F/D/A/V, stepper trap 6 langkah (`mret`), pemecah VA→PA, dan peta jalan belajar |
+| 4. Akurasi teknis (golden) | 5 | Nama CSR resmi (`mepc`, `mcause`, `mtvec`, `mret`), offset 12-bit halaman 4 KiB, dan batas fitur simulator jujur |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px & 1280px, tema terang & gelap, tanpa overflow |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah glosarium (`privilege-mode`, `trap`, `virtual-memory`) tertaut |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (174/174 E2E termasuk `m19.spec.mjs`, 61/61 unit test, `lint:html`, `check:static` 23 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.

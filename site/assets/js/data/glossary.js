@@ -802,6 +802,30 @@ export const GLOSSARY = [
     modules: ['m15', 'm18'],
     see: ['amdahl', 'cpi'],
   },
+  {
+    id: 'privilege-mode',
+    term: 'Mode privilege (M/S/U)',
+    en: 'Privilege modes',
+    def: 'Tingkat hak akses hardware RISC-V: Machine (M) untuk firmware, Supervisor (S) untuk OS, dan User (U) untuk aplikasi biasa.',
+    modules: ['m19'],
+    see: ['trap', 'virtual-memory'],
+  },
+  {
+    id: 'trap',
+    term: 'Trap',
+    en: 'Trap (exception / interrupt)',
+    def: 'Pengalihan eksekusi ke handler di mtvec saat terjadi ecall atau kesalahan; alamat disimpan di mepc dan sebab di mcause, lalu kembali lewat mret.',
+    modules: ['m19'],
+    see: ['privilege-mode'],
+  },
+  {
+    id: 'virtual-memory',
+    term: 'Virtual memory',
+    en: 'Virtual memory',
+    def: 'Mekanisme menerjemahkan alamat virtual program (VPN + offset) ke alamat fisik RAM (PPN + offset) lewat tabel halaman dan TLB.',
+    modules: ['m19'],
+    see: ['privilege-mode', 'cache'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

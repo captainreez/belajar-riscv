@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 7 — Bab 4 Memori & Performa (berikutnya: M19 · Ke Mana Selanjutnya?)**
+- Fase aktif: **Fase 8 — Halaman Pendukung & Polish (`kartu-rv32i.html`, `glosarium.html`, `tentang.html`, `404.html`, beranda)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 22 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 168/168 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 23 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 174/174 lulus)
 
 ## Sedang dikerjakan
-- Membangun **M19 (`site/modul/19-lanjutan.html`)** (menutup Fase 7).
+- Membangun halaman pendukung **Fase 8** (`referensi/kartu-rv32i.html`, `referensi/glosarium.html`, `tentang.html`, `404.html`, melengkapi `index.html`).
 
 ## Langkah berikutnya
-1. Selesaikan **M19 (`site/modul/19-lanjutan.html`)**, `m19.spec.mjs`, screenshot, scorecard, dan commit (menutup Fase 7).
-2. Lanjutkan ke Fase 8 (halaman pendukung: beranda metro map, `kartu-rv32i.html`, `glosarium.html`, `tentang.html`, `404.html`).
+1. Bangun `referensi/kartu-rv32i.html`, `referensi/glosarium.html`, `tentang.html`, dan `404.html` + tes E2E `pendukung.spec.mjs`.
+2. Jalankan audit **Fase 9**: hapus banner Beta, `npm run check` penuh + `qa/FINAL_REPORT.md` + tag `v1.0.0`.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -23,7 +23,7 @@
 - [x] F4 Bab 0–1: M00–M04
 - [x] F5 Bab 2: M05–M13 + Lab simulator
 - [x] F6 Bab 3: pipeline/predictor core + M14–M16
-- [ ] F7 Bab 4: cache/perf core + M17–M19
+- [x] F7 Bab 4: cache/perf core + M17–M19
 - [ ] F8 Halaman pendukung & polish
 - [ ] F9 Audit akhir, rilis v1.0.0
 
@@ -49,9 +49,14 @@
 | M16 | selesai | 4.9 | `npm run check` + 6 shots | 5 stage hazard/forwarding/reorder/prediktor & `m16.spec.mjs` |
 | M17 | selesai | 4.9 | `npm run check` + 6 shots | `cache-view.js`, `cache-scenarios.js`, 5 stage cache C1–C10 & `m17.spec.mjs` |
 | M18 | selesai | 4.9 | `npm run check` + 6 shots | 5 stage performa/Amdahl/duel desain & `m18.spec.mjs` |
-| M19 | belum | – | – | – | |
+| M19 | selesai | 4.9 | `npm run check` + 6 shots | 5 stage ekstensi lanjutan, trap, VM, roadmap & `m19.spec.mjs` |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M19 selesai — Fase 7 rampung (score 4.9)
+- Membangun `site/modul/19-lanjutan.html` (S1–S5, 1 checkpoint, kuis 6 soal, ringkasan, miskonsepsi), `m19/*`, dan `tests/e2e/m19.spec.mjs`.
+- Menambahkan 3 entri glosarium (`privilege-mode`, `trap`, `virtual-memory`; total 103 entri glosarium) di `site/assets/js/data/glossary.js`.
+- Memverifikasi `npm run check` lulus (23 halaman `check:static`, 61/61 unit, `lint:html`, 174/174 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M18 selesai (score 4.9)
 - Membangun `site/modul/18-performa.html` (S1–S5, 1 checkpoint, kuis 6 soal, ringkasan, miskonsepsi), `m18/*`, dan `tests/e2e/m18.spec.mjs`.
 - Menambahkan 3 entri glosarium (`cpi`, `amdahl`, `speedup`) di `site/assets/js/data/glossary.js`.

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M19 · Ke Mana Selanjutnya? — RISC-V Visual Lab</title>
+  <meta name="description" content="Kenali ekstensi RISC-V C, F/D, A, dan V, mode privilege M/S/U dan alur trap, pengantar virtual memory, serta peta jalan belajar lanjutan.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M19 · Ke Mana Selanjutnya? — RISC-V Visual Lab">
+  <meta property="og:description" content="Pengenalan konsep arsitektur komputer lanjutan: C/F/D/A/V, privilege & trap, virtual memory, dan sumber belajar RISC-V.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m19.css">
+  <script type="module" src="../assets/js/pages/m19.js"></script>
+</head>
+<body data-page="module" data-module-id="m19">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 4 · Modul 19 (Penutup) · ± 20 menit</p>
+      <h1>Ke Mana Selanjutnya?</h1>
+      <p class="module-hero__lead">Sekilas tentang ekstensi RISC-V lain (<code>C</code>, <code>F/D</code>, <code>A</code>, <code>V</code>), <span class="term" data-term="privilege-mode">mode privilege</span>, <span class="term" data-term="trap">trap</span>, dan <span class="term" data-term="virtual-memory">virtual memory</span>.</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="14-single-cycle.html">M14 (Datapath Single-Cycle)</a></p>
+      <ul data-objectives>
+        <li>Mengenali ekstensi RISC-V lain (<code>C</code>, <code>F/D</code>, <code>A</code>, <code>V</code>) dan kegunaannya.</li>
+        <li>Menjelaskan mode <em>privilege</em> <code>M/S/U</code> dan alur <em>trap</em> (<code>mepc</code>, <code>mcause</code>, <code>mtvec</code>, <code>mret</code>).</li>
+        <li>Menjelaskan ide <em>virtual memory</em> (alamat virtual → fisik).</li>
+        <li>Mengetahui alat dan bacaan untuk pendalaman lebih lanjut.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">Ekstensi C: kode lebih padat</h2>
+      <div class="scene-text">
+        <p>Ekstensi <code>C</code> (<em>Compressed</em>) memadatkan instruksi umum menjadi 16 bit (2 byte) sehingga ukuran kode turun 25–30% (contoh ilustratif; simulator situs tetap RV32IM 32-bit).</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m19-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">Ekstensi F/D, A, dan V</h2>
+      <div class="scene-text">
+        <p>Selain integer dasar, RISC-V punya ekstensi <code>F/D</code> (<em>floating-point</em>), <code>A</code> (atomik multicore), dan <code>V</code> (vektor SIMD <em>vector-length agnostic</em>).</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m19-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Mode privilege &amp; alur trap</h2>
+      <div class="scene-text">
+        <p>RISC-V memisahkan hak akses menjadi <em>User</em> (U), <em>Supervisor</em> (S), dan <em>Machine</em> (M). Saat <code>ecall</code> atau gangguan terjadi, kontrol dialihkan ke <em>handler trap</em>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m19-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m19-s3-check" aria-label="Cek pemahaman trap"></section>
+
+    <section class="scene" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Virtual memory (pengantar)</h2>
+      <div class="scene-text">
+        <p>Dua program dapat memakai alamat virtual yang sama (mis. <code>0x00400000</code>) karena tabel halaman menerjemahkannya ke halaman fisik RAM yang berbeda.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m19-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Peta jalan belajar lanjutan</h2>
+      <div class="scene-text">
+        <p>Teruskan eksplorasi RISC-V menggunakan simulator grafis, inti prosesor <em>open-source</em>, serta buku teks dan spesifikasi resmi.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m19-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m19-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m19-summary-grid">
+        <div class="card">
+          <h3>Ekstensi C, F/D, A, V</h3>
+          <p>Kompresi 16-bit, floating-point, atomik multicore, dan vektor paralel.</p>
+        </div>
+        <div class="card">
+          <h3>Privilege &amp; Trap</h3>
+          <p>U → S → M; mepc, mcause, mtvec melayani trap lalu kembali lewat mret.</p>
+        </div>
+        <div class="card">
+          <h3>Virtual Memory</h3>
+          <p>VPN + offset (12 bit untuk halaman 4 KiB) → PPN + offset via Page Table &amp; TLB.</p>
+        </div>
+        <div class="card">
+          <h3>Peta Jalan</h3>
+          <p>RARS, Ripes, QEMU, PicoRV32, VexRiscv, dan spesifikasi resmi RISC-V.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m19-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>
