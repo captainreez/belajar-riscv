@@ -3,22 +3,21 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 1 — Fondasi desain & komponen UI**
+- Fase aktif: **Fase 3 — Mesin inti ISA** (Fase 1 selesai; Fase 2 push GitHub dilewati sesuai arahan pengguna)
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 1 halaman + checksum golden valid; `test:unit` 8/8 lulus; `lint:html` lulus; `test:e2e` 2/2 lulus desktop+mobile)
+- `npm run check` terakhir: LULUS (`check:static` 2 halaman + checksum golden valid; `test:unit` 14/14 lulus; `lint:html` lulus; `test:e2e` 8/8 lulus desktop+mobile)
 
 ## Sedang dikerjakan
-- Memulai Fase 1: `tokens.css`, `base.css`, `components.css`, `print.css`, utilitas `ui/` & `app/`, `data/modules.js`, `data/glossary.js`, komponen UI generik, dan galeri `site/dev/komponen.html`.
+- Siap memulai Fase 3 (`core/bits.js`, `core/isa.js`, `core/encoder.js`, `core/memory.js`, `core/assembler.js`, `core/cpu.js`, `core/explain.js`, `core/logic.js`, `core/alu.js` + tes golden).
 
 ## Langkah berikutnya
-1. Kerjakan Fase 1 (`plan/07-roadmap-fase.md`): CSS fondasi, `ui/dom.js`, `ui/icons.js`, `app/*`, `data/modules.js`, `data/glossary.js`, `core/quiz-logic.js`, `core/rng.js`, komponen UI generik, `site/dev/komponen.html`, beranda kerangka, `scripts/screenshots.mjs`, dan smoke E2E.
-2. Lewati langkah push GitHub pada Fase 2 (sesuai instruksi pengguna untuk fokus membangun website terlebih dahulu).
+1. Kerjakan Fase 3 di `plan/07-roadmap-fase.md`: implementasi seluruh mesin inti (`core/*.js`) dan verifikasi 100% tes golden (`numbers.json`, `encoding.json`, `programs.json`).
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
-- [ ] F1 Fondasi desain, shell, komponen UI, beranda kerangka
-- [ ] F2 Repo GitHub + CI + deploy Pages (beta)
+- [x] F1 Fondasi desain, shell, komponen UI, beranda kerangka
+- [ ] F2 Repo GitHub + CI + deploy Pages (beta) *(dilewati — pengguna akan push manual via Git Bash)*
 - [ ] F3 Mesin inti (bits, isa, encoder, assembler, memori, cpu) + tes golden
 - [ ] F4 Bab 0–1: M00–M04
 - [ ] F5 Bab 2: M05–M13 + Lab simulator
@@ -52,6 +51,12 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-20 — Fase 1 selesai (desain sistem, shell, komponen UI bersama, galeri, beranda kerangka)
+- Dikerjakan: Membuat `tokens.css`, `base.css`, `components.css`, `print.css`, `home.css`, `komponen.css`; `core/rng.js`, `core/quiz-logic.js`; `data/modules.js` (20 modul), `data/glossary.js` (20 entri awal); `app/settings.js`, `app/progress.js`, `app/section-tracker.js`, `app/glossary.js`, `app/shell.js`; komponen UI `dom.js`, `icons.js`, `tooltip.js`, `narrator.js`, `bitrow.js`, `number-input.js`, `stepper.js`, `tabs.js`, `controls.js`, `flipcard.js`, `quiz.js`; `site/dev/komponen.html`, `site/index.html`, `favicon.svg`, `mascot.svg`, `scripts/screenshots.mjs`, dan tes `quiz-rng.test.mjs`, `fase1-komponen.spec.mjs`.
+- Audit visual & perbaikan: Memperbaiki `label-content-name-mismatch` axe-core pada tombol tema & `number-input`, `replaceChildren(...array)` pada `quiz.js` dan `shell.js`, `[hidden]` CSS agar ringkasan kuis tidak tampil sebelum selesai, serta warna field pada `bitrow` ketika bit bernilai 1.
+- Hasil `npm run check`: `check:static` lulus (2 halaman, 8 checksum golden valid), `test:unit` 14/14 lulus, `lint:html` lulus, `test:e2e` 8/8 lulus (desktop & mobile); `npm run shots` menghasilkan 12 screenshot (3 lebar × 2 tema × 2 halaman).
+- Commit: (commit lokal Fase 1)
+
 ### 2026-12-20 — Fase 0 selesai (scaffolding, konfigurasi, server, check-static, golden integrity)
 - Dikerjakan: Memverifikasi alat (`node` v26.15.1, `npm` 11.21.3, `git` 2.55.0), membuat struktur folder `site/`, `tests/`, `scripts/`, `qa/`, menulis `package.json`, `playwright.config.mjs`, `.htmlvalidate.json`, `.gitignore`, `LICENSE`, `scripts/serve.mjs`, `scripts/check-static.mjs`, placeholder `site/index.html`, `tests/unit/golden-integrity.test.mjs`, dan `tests/e2e/smoke.spec.mjs`; memasang dependensi npm & Playwright Chromium.
 - Hasil `npm run check`: `check:static` lulus (1 halaman, 8 checksum golden valid), `test:unit` 8/8 lulus, `lint:html` lulus, `test:e2e` 2/2 lulus (desktop & mobile).

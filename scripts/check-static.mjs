@@ -207,23 +207,26 @@ async function checkModulesSync() {
     return;
   }
 
-  const registeredFiles = new Set();
+  const registeredFiles = new Map();
   for (const item of list) {
     if (!item.file) {
       addError('site/assets/js/data/modules.js', `entri modul ${item.id || '?'} tidak punya properti file`);
       continue;
     }
     const target = path.join(SITE_DIR, item.file);
-    registeredFiles.add(path.resolve(target));
-    if (!fs.existsSync(target)) {
-      addError('site/assets/js/data/modules.js', `file modul tidak ditemukan: ${item.file}`);
+    registeredFiles.set(path.resolve(target), item);
+    if (item.ready !== false && !fs.existsSync(target)) {
+      addError('site/assets/js/data/modules.js', `file modul ready tidak ditemukan: ${item.file}`);
     }
   }
 
   for (const f of modulHtmlFiles) {
     const abs = path.resolve(path.join(modulDir, f));
-    if (!registeredFiles.has(abs)) {
+    const entry = registeredFiles.get(abs);
+    if (!entry) {
       addError(`site/modul/${f}`, 'file modul HTML tidak terdaftar di data/modules.js');
+    } else if (entry.ready === false) {
+      addError(`site/modul/${f}`, 'file modul sudah ada tetapi masih ditandai ready: false di data/modules.js');
     }
   }
 }

@@ -1,0 +1,124 @@
+:root {
+  /* permukaan & teks — tema terang */
+  --bg: #F7F8FA;
+  --bg-grid: #E6E9EF;
+  --surface: #FFFFFF;
+  --surface-2: #F0F2F6;
+  --text: #141821;
+  --text-muted: #5A6372;
+  --border: #D5DAE3;
+  --primary: #3B5BDB;
+  --primary-contrast: #FFFFFF;
+  --focus: #3B5BDB;
+  --success: #2B8A3E;
+  --danger: #C92A2A;
+  --warning: #B35C00;
+  --info: #1971C2;
+
+  /* sinyal & kabel */
+  --wire-off: #ADB5BD;
+  --wire-on: #F59F00;
+  --wire-glow: rgba(245, 159, 0, .35);
+  --control: #4C6EF5;
+  --bit-on: #F59F00;
+  --bit-off: transparent;
+
+  /* field instruksi (isi terang, teks selalu --field-text) */
+  --f-opcode: #CED4DA;
+  --f-rd: #74C0FC;
+  --f-funct3: #B197FC;
+  --f-rs1: #8CE99A;
+  --f-rs2: #63E6BE;
+  --f-funct7: #FAA2C1;
+  --f-imm: #FFD43B;
+  --field-text: #141821;
+
+  /* tahap pipeline */
+  --st-if: #A5D8FF;
+  --st-id: #D0BFFF;
+  --st-ex: #FFC078;
+  --st-mem: #B2F2BB;
+  --st-wb: #FCC2D7;
+  --st-stall: repeating-linear-gradient(45deg, #DEE2E6 0 6px, #F1F3F5 6px 12px);
+  --st-flush: repeating-linear-gradient(45deg, #FFC9C9 0 6px, #FFF5F5 6px 12px);
+
+  /* bab (peta belajar) */
+  --ch0: #495057;
+  --ch1: #1C7ED6;
+  --ch2: #2F9E44;
+  --ch3: #E8590C;
+  --ch4: #7048E8;
+
+  /* tipografi */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: .78rem;
+  --fs-sm: .875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.15rem;
+  --fs-xl: 1.4rem;
+  --fs-2xl: 1.8rem;
+  --fs-3xl: 2.3rem;
+  --lh: 1.6;
+
+  /* ruang, radius, bayangan */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --shadow-1: 0 1px 2px rgba(20, 24, 33, .06), 0 1px 3px rgba(20, 24, 33, .08);
+  --shadow-2: 0 4px 12px rgba(20, 24, 33, .10);
+
+  /* gerak */
+  --dur-fast: 120ms;
+  --dur: 240ms;
+  --dur-slow: 480ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0F1420;
+  --bg-grid: #1A2130;
+  --surface: #161D2B;
+  --surface-2: #1E2738;
+  --text: #E9ECF2;
+  --text-muted: #A3ADBD;
+  --border: #2C3648;
+  --primary: #7C96FF;
+  --primary-contrast: #0F1420;
+  --focus: #9FB2FF;
+  --success: #69DB7C;
+  --danger: #FF8787;
+  --warning: #FFA94D;
+  --info: #74C0FC;
+  --wire-off: #4A5468;
+  --control: #91A7FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --bg: #0F1420;
+    --bg-grid: #1A2130;
+    --surface: #161D2B;
+    --surface-2: #1E2738;
+    --text: #E9ECF2;
+    --text-muted: #A3ADBD;
+    --border: #2C3648;
+    --primary: #7C96FF;
+    --primary-contrast: #0F1420;
+    --focus: #9FB2FF;
+    --success: #69DB7C;
+    --danger: #FF8787;
+    --warning: #FFA94D;
+    --info: #74C0FC;
+    --wire-off: #4A5468;
+    --control: #91A7FF;
+  }
+}

@@ -1,16 +1,78 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RISC-V Visual Lab</title>
-  <meta name="description" content="Belajar arsitektur komputer dan RISC-V secara visual dan interaktif.">
+  <title>RISC-V Visual Lab — Belajar Arsitektur Komputer Secara Visual</title>
+  <meta name="description" content="Belajar arsitektur komputer dan RISC-V dengan melihat, mengklik, dan mencoba — bukan menghafal.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="RISC-V Visual Lab">
+  <meta property="og:description" content="Belajar arsitektur komputer dan RISC-V secara visual dan interaktif.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+  <script type="module" src="assets/js/pages/home.js"></script>
 </head>
-<body>
-  <main id="konten">
-    <h1>RISC-V Visual Lab</h1>
-    <p>Belajar arsitektur komputer dengan melihat, mengklik, dan mencoba — bukan menghafal.</p>
+<body data-page="home">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="home-grid">
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">RISC-V Visual Lab</h1>
+        <p class="module-hero__lead">Belajar arsitektur komputer dengan melihat, mengklik, dan mencoba — bukan menghafal.</p>
+        <div class="home-hero__actions">
+          <a class="btn" href="#peta-belajar">Lihat peta belajar</a>
+        </div>
+      </div>
+      <div class="home-hero__visual">
+        <svg class="home-chip-svg" viewBox="0 0 240 160" role="img" aria-label="Ilustrasi chip RISC-V lima tahap">
+          <title>Aliran tahap prosesor RISC-V</title>
+          <rect x="20" y="20" width="200" height="120" rx="14" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
+          <path class="home-chip-pulse" d="M36 80H204" fill="none" stroke="var(--wire-on)" stroke-width="4" stroke-linecap="round"/>
+          <rect x="34" y="56" width="28" height="48" rx="6" fill="var(--st-if)" stroke="var(--border)"/>
+          <rect x="69" y="56" width="28" height="48" rx="6" fill="var(--st-id)" stroke="var(--border)"/>
+          <rect x="104" y="56" width="28" height="48" rx="6" fill="var(--st-ex)" stroke="var(--border)"/>
+          <rect x="139" y="56" width="28" height="48" rx="6" fill="var(--st-mem)" stroke="var(--border)"/>
+          <rect x="174" y="56" width="28" height="48" rx="6" fill="var(--st-wb)" stroke="var(--border)"/>
+          <text x="48" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="var(--field-text)">IF</text>
+          <text x="83" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="var(--field-text)">ID</text>
+          <text x="118" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="var(--field-text)">EX</text>
+          <text x="153" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="var(--field-text)">MEM</text>
+          <text x="188" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="var(--field-text)">WB</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="home-steps" aria-label="Cara belajar">
+      <article class="card">
+        <h2>1. Lihat</h2>
+        <p>Amati bit, sinyal, dan aliran data langsung bergerak di depan mata.</p>
+      </article>
+      <article class="card">
+        <h2>2. Coba</h2>
+        <p>Ubah input, balik bit, atau jalankan instruksi langkah demi langkah.</p>
+      </article>
+      <article class="card">
+        <h2>3. Cek</h2>
+        <p>Prediksi hasilnya, baca narasi langsung, lalu uji pemahaman dengan kuis.</p>
+      </article>
+    </section>
+
+    <section id="peta-belajar" aria-labelledby="peta-title">
+      <div class="card" style="margin-bottom: var(--sp-4);">
+        <h2 id="peta-title">Peta Belajar (M00–M19)</h2>
+        <p id="home-progress-summary" style="margin: 0;">0 dari 20 modul selesai.</p>
+      </div>
+      <div id="home-roadmap" class="home-chapters" data-interactive="home-roadmap"></div>
+    </section>
   </main>
-  <noscript><p>Situs ini interaktif dan membutuhkan JavaScript.</p></noscript>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
 </body>
 </html>

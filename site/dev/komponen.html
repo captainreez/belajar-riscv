@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Galeri Komponen UI — RISC-V Visual Lab</title>
+  <meta name="description" content="Galeri komponen antarmuka RISC-V Visual Lab untuk verifikasi QA.">
+  <meta name="theme-color" content="#3B5BDB">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/komponen.css">
+  <script type="module" src="../assets/js/pages/komponen.js"></script>
+</head>
+<body data-page="dev">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="gallery-grid">
+    <section class="card gallery-block">
+      <h1>Galeri Komponen UI</h1>
+      <p class="prose">Halaman internal QA untuk menguji seluruh komponen bersama di berbagai ukuran layar dan tema.</p>
+      <div class="gallery-row">
+        <button type="button" class="btn">Tombol Primer</button>
+        <button type="button" class="btn btn--ghost">Tombol Sekunder</button>
+        <button type="button" class="btn" disabled>Nonaktif</button>
+        <button type="button" class="btn btn--ghost" id="gal-tip-btn">Arahkan / Fokus untuk Tooltip</button>
+      </div>
+      <div class="gallery-row">
+        <span class="reg"><span>a0</span><span>0x0000002A</span></span>
+        <span class="reg is-changed"><span>t0</span><span>0x00000007</span></span>
+        <span class="token">0x00000007</span>
+        <span class="term" data-term="isa">ISA</span>
+      </div>
+    </section>
+
+    <section class="card gallery-block">
+      <h2>BitRow &amp; Number Input</h2>
+      <div id="gal-bitrow-edit" data-interactive="bitrow-edit"></div>
+      <div id="gal-bitrow-fields" data-interactive="bitrow-fields"></div>
+      <div id="gal-numinput" data-interactive="numinput"></div>
+    </section>
+
+    <section class="card gallery-block">
+      <h2>Stepper &amp; Narator</h2>
+      <div id="gal-stepper" data-interactive="stepper"></div>
+      <div id="gal-narrator"></div>
+    </section>
+
+    <section class="card gallery-block">
+      <h2>Tabs &amp; Kontrol</h2>
+      <div id="gal-tabs" data-interactive="tabs"></div>
+      <div class="gallery-row">
+        <div id="gal-seg" data-interactive="seg"></div>
+        <div id="gal-toggle" data-interactive="toggle"></div>
+      </div>
+      <div id="gal-slider" data-interactive="slider"></div>
+    </section>
+
+    <section class="card gallery-block">
+      <h2>Callout &amp; Flipcard</h2>
+      <div class="callout callout--info">
+        <div>
+          <div class="callout__title">Info</div>
+          <p>Panel callout menyorot catatan penting dengan batas kiri berwarna.</p>
+        </div>
+      </div>
+      <div class="callout callout--warn">
+        <div>
+          <div class="callout__title">Awas!</div>
+          <p>Perhatikan batas nilai immediate 12-bit bertanda (−2048 sampai 2047).</p>
+        </div>
+      </div>
+      <div id="gal-flipcards" data-interactive="flipcards"></div>
+    </section>
+
+    <section class="card gallery-block">
+      <h2>Kuis Interaktif</h2>
+      <div id="gal-quiz" data-interactive="quiz"></div>
+    </section>
+
+    <section class="card gallery-block">
+      <h2>Ikon SVG</h2>
+      <div id="gal-icons" class="gallery-row"></div>
+    </section>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript.</p></noscript>
+</body>
+</html>

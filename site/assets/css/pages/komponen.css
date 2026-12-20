@@ -1,0 +1,18 @@
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+}
+
+.gallery-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}

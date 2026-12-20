@@ -1,0 +1,38 @@
+@media print {
+  .beta-banner,
+  .shell-header,
+  .shell-footer,
+  [data-toc],
+  .module-nav,
+  .stepper,
+  .zoom-pan__toolbar,
+  .skip-link,
+  .btn,
+  .quiz {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  .module {
+    display: block !important;
+  }
+
+  .scene,
+  .card,
+  .module-hero,
+  .summary,
+  .misconceptions {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .scene:not(.scene--wide) {
+    display: block !important;
+  }
+}
