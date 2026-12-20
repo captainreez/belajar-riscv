@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M01 · Bilangan & Representasi Data)**
+- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M02 · Gerbang Logika & Rangkaian Kombinasional)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 3 halaman + checksum golden valid; `test:unit` 28/28 lulus; `lint:html` lulus; `test:e2e` 16/16 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 5 halaman + checksum golden valid; `test:unit` 30/30 lulus; `lint:html` lulus; `test:e2e` 38/38 lulus)
 
 ## Sedang dikerjakan
-- Melanjutkan Fase 4 ke modul **M01 (`site/modul/01-bilangan.html`)**.
+- Menyelesaikan review independen & commit modul **M02 (`site/modul/02-logika.html`)**, lalu lanjut ke **M03 (`site/modul/03-sekuensial.html`)**.
 
 ## Langkah berikutnya
-1. Selesaikan modul **M01 (`site/modul/01-bilangan.html`)**, tes E2E `m01.spec.mjs`, audit screenshot, review independen, scorecard, dan commit.
-2. Lanjutkan M02–M04 pada Fase 4.
+1. Selesaikan review & commit **M02 (`site/modul/02-logika.html`)**.
+2. Bangun **M03 (`site/modul/03-sekuensial.html`)** dan **M04 (`site/modul/04-alu.html`)** beserta audit Fase 4.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -31,7 +31,7 @@
 | Modul | Status | Skor rata² | Akurasi | Tes E2E | Catatan |
 |---|---|---|---|---|---|
 | M00 | selesai | 4.9 | 5 | 6/6 | Review independen putaran 1 diperbaiki & lolos putaran 2 |
-| M01 | belum | – | – | – | |
+| M01 | selesai | 4.7 | 5 | 5/5 | Review independen putaran 1 diperbaiki & lolos putaran 2 |
 | M02 | belum | – | – | – | |
 | M03 | belum | – | – | – | |
 | M04 | belum | – | – | – | |
@@ -52,6 +52,12 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-20 — Modul M01 selesai (score 4.7)
+- Dikerjakan: Membangun `site/modul/01-bilangan.html`, `m01.css`, `m01.js`, `m01/s1-bits.js`..`s7-ascii.js`, `m01/quiz-data.js`, beserta tes E2E `tests/e2e/m01.spec.mjs` & `tests/e2e/quiz.spec.mjs`.
+- Review & perbaikan: Subagent reviewer independen (`a793879a`) menemukan 1 P0 (slider S3 kehilangan fokus saat input) & 4 P1 (label roda two's complement, perataan nibble/kolom carry, ukuran kotak byte 360px); seluruhnya diperbaiki dan diverifikasi ulang via screenshot putaran 2 & `npm run check`.
+- Hasil `npm run check`: `check:static` lulus (5 halaman, checksum golden valid), `test:unit` 30/30 lulus, `lint:html` lulus, `test:e2e` 38/38 lulus.
+- Commit: (commit lokal M01)
+
 ### 2026-12-20 — Modul M00 selesai (score 4.9)
 - Dikerjakan: Membangun `site/modul/00-pengantar.html`, `m00.css`, `m00.js`, `m00/s1-abstraction.js`..`s5-journey.js`, `m00/quiz-data.js`, `ui/svg.js`, memperbarui `ui/dom.js` (`beforeprint`) dan `scripts/screenshots.mjs` (scroll stage sebelum screenshot), serta tes `tests/e2e/m00.spec.mjs`.
 - Review & perbaikan: Subagent reviewer independen menemukan 2 P0 (hilang fokus keyboard di S1, tombol modul pertama bab di S5) dan 5 P1 — seluruhnya diperbaiki dan diverifikasi ulang.

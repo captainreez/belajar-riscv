@@ -26,3 +26,20 @@ Temuan & tindakan:
 - [P2] `og:image` (`og-image.png`) ditangguhkan ke Fase 8 (`qa/issues.md`); animasi token terbang S3 opsional.
 
 Review independen: Putaran 1 oleh subagent reviewer (`06665990`) menemukan 2 P0 & 5 P1 (skor awal 4.2); seluruh P0 & P1 telah diperbaiki dan diverifikasi ulang lewat `npm run check` (16/16 E2E) & screenshot putaran 2.
+
+## M01 — Bilangan & Representasi Data · putaran 2 · 2026-12-20
+
+| Kriteria | Nilai | Bukti / catatan |
+|---|---|---|
+| 1. Akurasi teknis | 5 | Biner, heks, *two's complement* 4-bit/8-bit, carry (C) vs overflow (V), *sign/zero extension* 12→32 bit, *little-endian* 32-bit, & ASCII diverifikasi terhadap `plan/golden/numbers.json`. |
+| 2. Visualisasi & interaktivitas | 5 | 7 stage interaktif: 8 saklar bobot bit, nibbles 32-bit dengan sorotan per-4-bit, jam modular two's complement + 2-langkah negasi, penjumlahan 8-bit dengan *ripple* carry & flag C/V, ekstensi 12→32 bit, memori byte-addressed little-endian, & papan ketik ASCII. |
+| 3. Kejelasan bahasa & pedagogi | 5 | Kalimat singkat "kamu", panjang teks ≤ 31 kata/section, 3 cek pemahaman inline + 8 kuis akhir + 3 kartu *miskonsepsi*. |
+| 4. Konsistensi desain & tata letak | 4 | Seluruh token dari `tokens.css`, tanpa hex literal di `m01.css`, rapih di 360/768/1280px light & dark; perataan bit & byte box diperbaiki di putaran 2. |
+| 5. Keterbacaan & tipografi | 5 | Font monospace & `tabular-nums` konsisten, pengelompokan biner per 4 bit, prefix `0x` uppercase. |
+| 6. Responsivitas (mobile & tablet) | 4 | Layout stack rapi di 360px tanpa horizontal overflow setelah perbaikan kotak byte S6 dan kolom nibble S2. |
+| 7. Aksesibilitas & animasi | 5 | Fokus slider S3 terjaga saat digeser keyboard, seluruh kontrol keyboardable & lulus axe-core + `prefers-reduced-motion`. |
+| 8. Kualitas teknis kode | 4 | Seluruh logika konversi/ekstensi murni di `core/bits.js`; JS bersih dengan cleanup `destroy()` dan `data-testid` sesuai kontrak. |
+| 9. Kegunaan & pengalaman belajar | 5 | Kuis 8 soal lengkap dengan pembahasan per item; status selesai modul langsung memperbarui peta belajar di beranda. |
+
+**Rata-rata:** 4.7 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Review independen: Putaran 1 oleh subagent reviewer (`a793879a`) menemukan 1 P0 (slider S3 menghancurkan fokus) & 4 P1 (perataan nibble/kolom carry/kotak byte 360px/label roda two's complement); seluruhnya diperbaiki dan diverifikasi ulang via `npm run check` (38/38 E2E) & screenshot putaran 2.
