@@ -135,7 +135,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 40,
     prereq: ['m01', 'm06'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menyebutkan field dan posisi bit pada format R, I, S, B, U, J.',
       'Meng-encode instruksi RV32IM menjadi 32 bit dan heks.',

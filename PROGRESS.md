@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M07 · Format Instruksi & Encoding)**
+- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M08 · Instruksi Aritmetika, Logika & Shift)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 9 halaman + checksum golden valid; `test:unit` 49/49 lulus; `lint:html` lulus; `test:e2e` 70/70 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 10 halaman + checksum golden valid; `test:unit` 50/50 lulus; `lint:html` lulus; `test:e2e` 80/80 lulus)
 
 ## Sedang dikerjakan
-- Membangun modul **M07 (`site/modul/07-format.html`)** (Lab Encoder/Decoder RV32IM) dan melanjutkan M08–M13.
+- Membangun modul **M08 (`site/modul/08-aritmetika.html`)** dan melanjutkan Bab 2 hingga **M13 + Lab Simulator**.
 
 ## Langkah berikutnya
-1. Selesaikan **M07 (`site/modul/07-format.html`)**, tes kuis encoder terhadap `encoding.json`, `m07.spec.mjs`, screenshot, scorecard, dan commit.
-2. Lanjutkan secara berurutan M08–M13 dan Lab Simulator.
+1. Selesaikan **M08 (`site/modul/08-aritmetika.html`)**, tes `m08.spec.mjs`, screenshot, scorecard, dan commit.
+2. Lanjutkan secara berurutan M09–M13 dan Lab Simulator.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -37,7 +37,7 @@
 | M04 | selesai | 4.7 | 5 | 3/3 | Review independen putaran 1 (3 P0, 6 P1, audit Bab 0–1) diperbaiki & lolos putaran 2 |
 | M05 | selesai | 4.9 | 5 | 3/3 | Review independen (`f3ed3778`, 0 P0) + perbaikan P1/P2 & mode gelap lolos |
 | M06 | selesai | 4.8 | 5 | 3/3 | Lolos 70/70 E2E, axe-core, & audit screenshot 360/1280 |
-| M07 | belum | – | – | – | |
+| M07 | selesai | 5.0 | 5 | 4/4 | Lab Encoder/Decoder, kurva `IMM_MAP`, & `m07-quiz-verify` lolos 80/80 E2E |
 | M08 | belum | – | – | – | |
 | M09 | belum | – | – | – | |
 | M10 | belum | – | – | – | |
@@ -52,6 +52,11 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M07 selesai (score 5.0)
+- Dikerjakan: Membangun `site/modul/07-format.html`, `m07.css`, `m07.js`, `m07/s1-anatomy.js`..`s6-bitflip.js`, `m07/quiz-data.js`, entri glosarium di `data/glossary.js`, serta tes `tests/unit/m07-quiz-verify.test.mjs` dan `tests/e2e/m07.spec.mjs`.
+- Hasil `npm run check`: `check:static` lulus (10 halaman, checksum golden valid), `test:unit` 50/50 lulus, `lint:html` lulus, `test:e2e` 80/80 lulus; 6 screenshot 360/768/1280px light/dark diperiksa.
+- Commit: (commit lokal M07)
+
 ### 2026-12-21 — Modul M06 selesai (score 4.8)
 - Dikerjakan: Membangun `site/modul/06-register.html`, `m06.css`, `m06.js`, `m06/s1-workbench.js`..`s6-regfile.js`, `m06/quiz-data.js`, komponen bersama `ui/register-view.js`, `ui/code-view.js`, `ui/mini-sim.js`, entri glosarium di `data/glossary.js`, dan `tests/e2e/m06.spec.mjs`.
 - Hasil `npm run check`: `check:static` lulus (9 halaman, checksum golden valid), `test:unit` 49/49 lulus, `lint:html` lulus, `test:e2e` 70/70 lulus (termasuk `label-content-name-mismatch` pada `register-view.js` & `cpu.state` di `mini-sim.js`).

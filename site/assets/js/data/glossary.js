@@ -514,6 +514,46 @@ export const GLOSSARY = [
     modules: ['m06', 'm11'],
     see: ['caller-saved', 'abi'],
   },
+  {
+    id: 'rd',
+    term: 'rd',
+    en: 'Destination register field',
+    def: 'Field 5-bit pada bit [11:7] instruksi yang memilih register tujuan penulisan hasil.',
+    modules: ['m07'],
+    see: ['rs1', 'rs2', 'opcode'],
+  },
+  {
+    id: 'rs1',
+    term: 'rs1',
+    en: 'Source register 1 field',
+    def: 'Field 5-bit pada bit [19:15] instruksi yang memilih register sumber pertama.',
+    modules: ['m07'],
+    see: ['rd', 'rs2'],
+  },
+  {
+    id: 'rs2',
+    term: 'rs2',
+    en: 'Source register 2 field',
+    def: 'Field 5-bit pada bit [24:20] instruksi yang memilih register sumber kedua (atau data store).',
+    modules: ['m07'],
+    see: ['rd', 'rs1'],
+  },
+  {
+    id: 'funct3',
+    term: 'funct3',
+    en: '3-bit function code',
+    def: 'Field 3-bit pada bit [14:12] yang memperinci sub-operasi di dalam sebuah opcode.',
+    modules: ['m07'],
+    see: ['funct7', 'opcode'],
+  },
+  {
+    id: 'funct7',
+    term: 'funct7',
+    en: '7-bit function code',
+    def: 'Field 7-bit pada bit [31:25] pada format R dan shift untuk membedakan varian seperti add vs sub atau srl vs sra.',
+    modules: ['m07'],
+    see: ['funct3', 'opcode'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

@@ -128,3 +128,20 @@ Review independen: Subagent reviewer (`f3ed3778`) memberi skor 4.9 (0 P0, P1 tau
 
 **Rata-rata:** 4.8 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (70/70 E2E, 49/49 unit test, `lint:html`, `check:static` 9 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa; kotak cerita S5 diinisialisasi via `stepperApi.goto(0)`.
+
+## M07 — Format Instruksi & Encoding · putaran 1 · 2026-12-21
+
+| Kriteria | Nilai | Bukti / catatan |
+|---|---|---|
+| 1. Akurasi teknis | 5 | Encoding/decoding memakai `core/encoder.js` + `FIELD_LAYOUT` + `IMM_MAP` (lulus 100% `encoding.json` 65+10), plus unit test khusus `m07-quiz-verify.test.mjs` memverifikasi seluruh heks jawaban kuis. |
+| 2. Visualisasi & interaktivitas | 5 | 6 stage unggulan: anatomi pita warna 32-bit, tab 6 format + mode tumpuk vertikal, diagram kurva `IMM_MAP` B/J, Lab Encoder 48 instruksi klik-penuh, Lab Decoder + tantangan misteri, dan pembalikan 1 bit via `decode()`. |
+| 3. Kejelasan bahasa & pedagogi | 5 | Teks ringkas (≤ 36 kata/section), 1 cek pemahaman + 8 kuis akhir (`mcq` + `match` 6 format) + 3 flipcard miskonsepsi. |
+| 4. Konsistensi desain & tata letak | 5 | `m07.css` 0 hex literal; warna field `--f-opcode`, `--f-rd`, `--f-funct3`, `--f-rs1`, `--f-rs2`, `--f-funct7`, `--f-imm` konsisten di light & dark mode. |
+| 5. Keterbacaan & tipografi | 5 | Heks uppercase `0x...`, biner per 4 bit, tabel field monospace `tabular-nums`. |
+| 6. Responsivitas (mobile & tablet) | 5 | Seluruh kontrol, grid 48 mnemonic, bitrow 32-bit, dan SVG `IMM_MAP` tampil rapi di 360/768/1280px tanpa overflow. |
+| 7. Aksesibilitas & animasi | 5 | Seluruh kontrol keyboard-accessible, tabel bertumpuk memiliki `tabindex="0"` + `role="region"`, lulus axe-core & `reduced-motion`. |
+| 8. Kualitas teknis kode | 5 | Logika encoder/decoder murni di `core/encoder.js` & `core/isa.js`; pemetaan immediate memakai `IMM_MAP` tanpa hardcode; `destroy()` lengkap. |
+| 9. Kegunaan & pengalaman belajar | 5 | Lab Encoder/Decoder sekaligus menjadi alat bantu langsung saat mempelajari M08–M14. |
+
+**Rata-rata:** 5.0 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (80/80 E2E, 50/50 unit test termasuk `m07-quiz-verify.test.mjs`, `lint:html`, `check:static` 10 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.

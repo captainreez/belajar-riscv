@@ -1,0 +1,75 @@
+export const QUIZ_M07 = {
+  'm07-s3-check': [
+    {
+      type: 'mcq',
+      prompt: 'Mengapa bit ke-0 dari offset cabang (branch) tidak disimpan di dalam instruksi 32-bit?',
+      options: ['Karena alamat target instruksi selalu kelipatan 2', 'Karena tidak ada tempat lagi di opcode', 'Karena bit 0 dipakai sebagai bit tanda'],
+      answer: 0,
+      explain: 'Semua instruksi RISC-V (termasuk ekstensi C 16-bit) beralamat kelipatan 2 byte, sehingga bit ke-0 offset selalu bernilai 0 dan tidak perlu disimpan.',
+    },
+  ],
+  'm07-final': [
+    {
+      type: 'mcq',
+      prompt: 'Field pada posisi bit [6:0] sebuah instruksi RV32IM selalu berisi…',
+      options: ['rd', 'opcode', 'funct3'],
+      answer: 1,
+      explain: 'Bit [6:0] adalah opcode yang menentukan kelompok instruksi dan format (R, I, S, B, U, atau J).',
+    },
+    {
+      type: 'mcq',
+      prompt: 'Apa hasil encoding heksadesimal dari instruksi `addi x1, x0, 5`?',
+      options: ['0x00508093', '0x00500093', '0x00100513', '0x05000093'],
+      answer: 1,
+      explain: 'addi (opcode 0x13, funct3 0) dengan rd=1, rs1=0, imm=5 menghasilkan 0x00500093.',
+    },
+    {
+      type: 'mcq',
+      prompt: 'Hasil decode dari kata mesin `0x402081B3` adalah…',
+      options: ['add x3, x1, x2', 'sub x3, x1, x2', 'sra x3, x1, x2'],
+      answer: 1,
+      explain: 'funct7 = 0x20 (bit 30 = 1) dengan funct3 = 0 dan opcode = 0x33 mengkodekan sub x3, x1, x2.',
+    },
+    {
+      type: 'match',
+      prompt: 'Pasangkan format instruksi berikut dengan contoh instruksinya:',
+      pairs: [
+        ['R-type', 'add'],
+        ['I-type', 'lw'],
+        ['S-type', 'sw'],
+        ['B-type', 'beq'],
+        ['U-type', 'lui'],
+        ['J-type', 'jal'],
+      ],
+      explain: 'R untuk operasi 3-register (add), I untuk immediate/load (lw), S untuk store (sw), B untuk branch (beq), U untuk upper immediate (lui), dan J untuk jal.',
+    },
+    {
+      type: 'mcq',
+      prompt: 'Berapa rentang immediate bertanda yang dapat ditampung langsung oleh `addi` (12 bit)?',
+      options: ['0…4095', '−2048…2047', '−4096…4095'],
+      answer: 1,
+      explain: 'Immediate 12-bit bertanda (two\'s complement) memiliki rentang −2¹¹ hingga 2¹¹ − 1, yaitu −2048…2047.',
+    },
+    {
+      type: 'mcq',
+      prompt: 'Di format S (seperti `sw rs2, imm(rs1)`), peran field `rs2` adalah…',
+      options: ['Register tujuan penulisan', 'Register yang nilainya disimpan ke memori', 'Register basis alamat memori'],
+      answer: 1,
+      explain: 'Pada store (S-type), rs1 adalah basis alamat, sedangkan rs2 adalah register sumber yang datanya ditulis ke memori.',
+    },
+    {
+      type: 'mcq',
+      prompt: 'Apa hasil encoding heksadesimal dari instruksi `beq x1, x2, 8`?',
+      options: ['0x00208863', '0x00208463', '0x00820463'],
+      answer: 1,
+      explain: 'beq (opcode 0x63, funct3 0) dengan rs1=1, rs2=2, dan offset=8 menempatkan imm[3]=1 di bit 10 → 0x00208463.',
+    },
+    {
+      type: 'mcq',
+      prompt: 'Mengapa bit tanda immediate pada format I, S, B, U, J selalu diletakkan di bit 31?',
+      options: ['Agar sign-extension dapat dimulai segera sebelum format diketahui', 'Sekadar kebetulan penyusunan huruf'],
+      answer: 0,
+      explain: 'Dengan bit tanda selalu berada di bit 31, perangkat keras bisa melakukan sign-extension secara paralel sambil mendekode opcode.',
+    },
+  ],
+};
