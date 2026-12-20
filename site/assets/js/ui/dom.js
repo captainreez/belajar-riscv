@@ -134,5 +134,14 @@ export function lazyMount(selector, mountFn, opts = {}) {
   );
 
   targets.forEach((el) => observer.observe(el));
-  return () => observer.disconnect();
+  const offPrint = on(window, 'beforeprint', () => {
+    targets.forEach((el) => {
+      observer.unobserve(el);
+      safeMount(el, mountFn, opts);
+    });
+  });
+  return () => {
+    observer.disconnect();
+    offPrint();
+  };
 }

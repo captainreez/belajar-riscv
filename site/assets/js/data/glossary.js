@@ -3,6 +3,38 @@
  */
 export const GLOSSARY = [
   {
+    id: 'abstraksi',
+    term: 'Abstraksi',
+    en: 'Abstraction',
+    def: 'Penyembunyian detail rumit lapisan bawah agar pemrogram atau perancang fokus pada satu tingkat sekaligus.',
+    modules: ['m00'],
+    see: ['isa', 'mikroarsitektur'],
+  },
+  {
+    id: 'stored-program',
+    term: 'Stored-program',
+    en: 'Stored-program concept',
+    def: 'Gagasan bahwa instruksi program dan data sama-sama disimpan sebagai bit di memori utama.',
+    modules: ['m00'],
+    see: ['pc', 'siklus-instruksi'],
+  },
+  {
+    id: 'siklus-instruksi',
+    term: 'Siklus instruksi',
+    en: 'Fetch–decode–execute cycle',
+    def: 'Putaran berulang CPU: mengambil instruksi di PC, menerjemahkan bitnya, mengeksekusi, lalu memperbarui PC.',
+    modules: ['m00', 'm14'],
+    see: ['pc', 'stored-program'],
+  },
+  {
+    id: 'gerbang-logika',
+    term: 'Gerbang logika',
+    en: 'Logic gate',
+    def: 'Rangkaian dasar elektronika yang mengolah sinyal biner 0 dan 1 menjadi keluaran sesuai tabel kebenaran.',
+    modules: ['m00', 'm02'],
+    see: ['bit'],
+  },
+  {
     id: 'isa',
     term: 'ISA',
     en: 'Instruction Set Architecture',

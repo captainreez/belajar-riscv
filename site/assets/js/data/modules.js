@@ -23,7 +23,7 @@ export const MODULES = [
     chapter: 0,
     minutes: 20,
     prereq: [],
-    ready: false,
+    ready: true,
     objectives: [
       'Menyebutkan lapisan abstraksi dari program hingga transistor.',
       'Menjelaskan konsep stored-program dan siklus fetch-decode-execute.',

@@ -87,6 +87,12 @@ try {
         await page.evaluate((t) => {
           document.documentElement.dataset.theme = t;
         }, theme);
+        const stageCount = await page.locator('[data-interactive]').count();
+        for (let i = 0; i < stageCount; i++) {
+          await page.locator('[data-interactive]').nth(i).scrollIntoViewIfNeeded();
+        }
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(120);
         const outPath = path.join(dir, `${vp.width}-${theme}.png`);
         await page.screenshot({ path: outPath, fullPage: true });
         await context.close();

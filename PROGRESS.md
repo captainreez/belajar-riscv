@@ -3,16 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M00 · Dari Kode ke Transistor)**
+- Fase aktif: **Fase 4 — Bab 0–1 (berikutnya: M01 · Bilangan & Representasi Data)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 2 halaman + checksum golden valid; `test:unit` 28/28 lulus; `lint:html` lulus; `test:e2e` 8/8 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 3 halaman + checksum golden valid; `test:unit` 28/28 lulus; `lint:html` lulus; `test:e2e` 16/16 lulus)
 
 ## Sedang dikerjakan
-- (kosong — Fase 3 selesai dan di-commit)
+- Melanjutkan Fase 4 ke modul **M01 (`site/modul/01-bilangan.html`)**.
 
 ## Langkah berikutnya
-1. Mulai Fase 4 di `plan/07-roadmap-fase.md`: bangun modul **M00 (`site/modul/00-pengantar.html`)** sesuai `plan/modules/M00-pengantar.md`, lengkap dengan widget SVG, kuis, tes E2E, screenshot, dan scorecard.
+1. Selesaikan modul **M01 (`site/modul/01-bilangan.html`)**, tes E2E `m01.spec.mjs`, audit screenshot, review independen, scorecard, dan commit.
+2. Lanjutkan M02–M04 pada Fase 4.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -29,7 +30,7 @@
 ## Status modul
 | Modul | Status | Skor rata² | Akurasi | Tes E2E | Catatan |
 |---|---|---|---|---|---|
-| M00 | belum | – | – | – | |
+| M00 | selesai | 4.9 | 5 | 6/6 | Review independen putaran 1 diperbaiki & lolos putaran 2 |
 | M01 | belum | – | – | – | |
 | M02 | belum | – | – | – | |
 | M03 | belum | – | – | – | |
@@ -51,6 +52,12 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-20 — Modul M00 selesai (score 4.9)
+- Dikerjakan: Membangun `site/modul/00-pengantar.html`, `m00.css`, `m00.js`, `m00/s1-abstraction.js`..`s5-journey.js`, `m00/quiz-data.js`, `ui/svg.js`, memperbarui `ui/dom.js` (`beforeprint`) dan `scripts/screenshots.mjs` (scroll stage sebelum screenshot), serta tes `tests/e2e/m00.spec.mjs`.
+- Review & perbaikan: Subagent reviewer independen menemukan 2 P0 (hilang fokus keyboard di S1, tombol modul pertama bab di S5) dan 5 P1 — seluruhnya diperbaiki dan diverifikasi ulang.
+- Hasil `npm run check`: `check:static` lulus (3 halaman, checksum golden valid), `test:unit` 28/28 lulus, `lint:html` lulus, `test:e2e` 16/16 lulus.
+- Commit: (commit lokal M00)
+
 ### 2026-12-20 — Fase 3 selesai (mesin inti RV32IM + 100% tes golden)
 - Dikerjakan: Mengimplementasikan `core/bits.js`, `core/logic.js`, `core/alu.js`, `core/isa.js` (48 instruksi RV32IM + 32 register + pseudo + layout/imm map), `core/encoder.js`, `core/memory.js`, `core/assembler.js` (two-pass + pseudo + direktif + 12 jenis error), `core/cpu.js` (step, run, undo, ecall, trace), dan `core/explain.js`, beserta unit test `bits-logic-alu.test.mjs`, `encoder.test.mjs`, dan `programs.test.mjs`.
 - Hasil `npm run check`: `check:static` lulus (2 halaman, checksum golden valid), `test:unit` 28/28 lulus (100% golden `numbers.json`, `encoding.json` 65+10, `programs.json` 12+10), `lint:html` lulus, `test:e2e` 8/8 lulus.
