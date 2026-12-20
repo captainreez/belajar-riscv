@@ -618,6 +618,30 @@ export const GLOSSARY = [
     modules: ['m09'],
     see: ['stack'],
   },
+  {
+    id: 'branch',
+    term: 'Branch (percabangan)',
+    en: 'Conditional branch',
+    def: 'Instruksi yang membandingkan dua register dan melompat ke PC + offset jika kondisi terpenuhi, atau lanjut ke PC + 4.',
+    modules: ['m10'],
+    see: ['pc-relative', 'jump'],
+  },
+  {
+    id: 'jump',
+    term: 'Jump (lompatan)',
+    en: 'Unconditional jump',
+    def: 'Instruksi lompatan tak bersyarat (jal atau jalr) yang mengubah PC sekaligus dapat menyimpan alamat kembali (PC + 4) ke register.',
+    modules: ['m10', 'm11'],
+    see: ['branch', 'pc-relative'],
+  },
+  {
+    id: 'pc-relative',
+    term: 'Pengalamatan PC-relative',
+    en: 'PC-relative addressing',
+    def: 'Cara menghitung alamat target lompatan dengan menjumlahkan alamat instruksi saat ini (PC) dengan offset bertanda.',
+    modules: ['m10'],
+    see: ['branch', 'jump'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

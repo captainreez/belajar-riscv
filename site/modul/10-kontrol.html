@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M10 · Percabangan, Loop &amp; Lompatan — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari cara PC berubah saat eksekusi normal, branch bersyarat, loop, dan lompatan jal/jalr di RISC-V.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M10 · Percabangan, Loop &amp; Lompatan — RISC-V Visual Lab">
+  <meta property="og:description" content="Pelajari PC+4, branch bersyarat, offset PC-relative, if-else, loop P02-sum, serta jal dan jalr.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m10.css">
+  <script type="module" src="../assets/js/pages/m10.js"></script>
+</head>
+<body data-page="module" data-module-id="m10">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 2 · Modul 10 · ± 35 menit</p>
+      <h1>Percabangan, Loop &amp; Lompatan</h1>
+      <p class="module-hero__lead">Bagaimana <em>Program Counter</em> (<code>PC</code>) melompat untuk membentuk logika <code>if</code>, perulangan <code>for</code>/<code>while</code>, dan pemanggilan fungsi.</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="08-aritmetika.html">M08 (Aritmetika &amp; Shift)</a> · <a href="09-memori.html">M09 (Memori)</a></p>
+      <ul data-objectives>
+        <li>Menjelaskan perubahan <code>PC</code> pada eksekusi normal, <span class="term" data-term="branch">branch</span>, dan <span class="term" data-term="jump">jump</span>.</li>
+        <li>Memakai enam instruksi branch dan <em>pseudo-branch</em>.</li>
+        <li>Menerjemahkan pola <code>if</code>, <code>if-else</code>, dan loop ke assembly.</li>
+        <li>Menghitung <em>offset</em> <span class="term" data-term="pc-relative">PC-relative</span> dan membedakan <code>jal</code> vs <code>jalr</code>.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">PC biasanya +4</h2>
+      <div class="scene-text">
+        <p>Setiap instruksi RV32IM berukuran 4 byte. Tanpa lompatan, setiap langkah mengeksekusi instruksi di <code>PC</code> lalu menggeser <code>PC</code> ke <code>PC + 4</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m10-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">Branch bersyarat</h2>
+      <div class="scene-text">
+        <p>Instruksi branch membandingkan <code>rs1</code> dan <code>rs2</code>. Jika kondisi benar, <code>PC</code> melompat ke <code>PC + offset</code>; jika salah, lanjut ke <code>PC + 4</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m10-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Offset PC-relative</h2>
+      <div class="scene-text">
+        <p>Alamat target dihitung relatif terhadap alamat instruksi branch itu sendiri (jangkauan ±4 KiB untuk branch dan ±1 MiB untuk <code>jal</code>).</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m10-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">if dan if-else</h2>
+      <div class="scene-text">
+        <p>Di assembly, kondisi <code>if</code> sering dibalik agar badan <code>if</code> langsung mengikuti dan lompatan hanya terjadi saat kondisi gagal.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m10-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Loop (P02-sum)</h2>
+      <div class="scene-text">
+        <p>Perulangan menjumlahkan 1 sampai <code>n</code> dengan menguji kondisi di akhir badan loop menggunakan <code>ble t0, t1, loop</code>.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m10-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m10-s5-check" aria-label="Cek pemahaman loop P02-sum"></section>
+
+    <section class="scene" id="s6" data-section="s6" aria-labelledby="s6-title">
+      <h2 id="s6-title">jal &amp; jalr</h2>
+      <div class="scene-text">
+        <p><code>jal</code> melompat ke label dan menyimpan <code>PC + 4</code> di <code>rd</code>, sedangkan <code>jalr</code> melompat ke alamat di register (dipakai oleh <code>ret</code>).</p>
+      </div>
+      <div class="scene-stage" data-interactive="s6" data-testid="m10-s6-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m10-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m10-summary-grid">
+        <div class="card">
+          <h3>PC + 4 vs Branch</h3>
+          <p>Normal maju 4 byte; branch melompat ke PC + offset bila kondisi terpenuhi.</p>
+        </div>
+        <div class="card">
+          <h3>6 Branch &amp; Pseudo</h3>
+          <p>beq, bne, blt, bge, bltu, bgeu; pseudo seperti ble/bgt dibalik oleh assembler.</p>
+        </div>
+        <div class="card">
+          <h3>Pola if &amp; Loop</h3>
+          <p>Kondisi if dibalik agar langsung lanjut; loop melompat mundur dengan offset negatif.</p>
+        </div>
+        <div class="card">
+          <h3>jal vs jalr</h3>
+          <p>jal pakai offset tetap (±1 MiB); jalr pakai register + offset untuk kembali (ret).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m10-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

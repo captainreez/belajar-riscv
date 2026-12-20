@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M10 · Percabangan, Loop & Lompatan)**
+- Fase aktif: **Fase 5 — Bab 2 (berikutnya: M11 · Fungsi, Stack & Konvensi Pemanggilan)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 12 halaman + checksum golden valid; `test:unit` 52/52 lulus; `lint:html` lulus; `test:e2e` 98/98 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 13 halaman + checksum golden valid; `test:unit` 53/53 lulus; `lint:html` lulus; `test:e2e` 106/106 lulus)
 
 ## Sedang dikerjakan
-- Membangun modul **M10 (`site/modul/10-kontrol.html`)** dan melanjutkan Bab 2 hingga **M13 + Lab Simulator**.
+- Membangun modul **M11 (`site/modul/11-fungsi.html`)** dan melanjutkan Bab 2 hingga **M13 + Lab Simulator**.
 
 ## Langkah berikutnya
-1. Selesaikan **M10 (`site/modul/10-kontrol.html`)**, tes `m10.spec.mjs`, screenshot, scorecard, dan commit.
-2. Lanjutkan secara berurutan M11–M13 dan Lab Simulator.
+1. Selesaikan **M11 (`site/modul/11-fungsi.html`)**, tes `m11.spec.mjs`, screenshot, scorecard, dan commit.
+2. Lanjutkan secara berurutan M12–M13 dan Lab Simulator.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -40,7 +40,7 @@
 | M07 | selesai | 5.0 | 5 | 4/4 | Lab Encoder/Decoder, kurva `IMM_MAP`, & `m07-quiz-verify` lolos 80/80 E2E |
 | M08 | selesai | 4.8 | 5 | 4/4 | Ekspansi `lui+addi`, kalkulator M 64-bit, & latihan rakit lolos 90/90 E2E |
 | M09 | selesai | 4.9 | `npm run check` + 6 shots | `memory-view.js` + 7 stage interaktif & `m09.spec.mjs` |
-| M10 | belum | – | – | – | |
+| M10 | selesai | 4.9 | `npm run check` + 6 shots | 6 stage kontrol aliran, P02-sum golden, `m10.spec.mjs` |
 | M11 | belum | – | – | – | |
 | M12 | belum | – | – | – | |
 | M13 | belum | – | – | – | |
@@ -52,6 +52,11 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M10 selesai (score 4.9)
+- Membangun `site/modul/10-kontrol.html` (S1–S6, 1 checkpoint, kuis 7 soal, ringkasan, miskonsepsi), `m10.css`, `m10.js`, `m10/*`, dan `tests/e2e/m10.spec.mjs`.
+- Menambahkan 3 entri glosarium (`branch`, `jump`, `pc-relative`) di `site/assets/js/data/glossary.js`.
+- Memverifikasi `npm run check` lulus (13 halaman `check:static`, 53/53 unit, `lint:html`, 106/106 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M09 selesai (score 4.9)
 - Membuat komponen bersama `site/assets/js/ui/memory-view.js` (mode byte & word LE, highlight alamat tertulis, `data-testid` per byte).
 - Membangun `site/modul/09-memori.html` (S1–S7, 2 checkpoint, kuis 7 soal, ringkasan, miskonsepsi), `m09.css`, `m09.js`, `m09/*`, dan `tests/e2e/m09.spec.mjs`.

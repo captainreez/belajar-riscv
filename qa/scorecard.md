@@ -178,3 +178,19 @@ Catatan verifikasi: `npm run check` lulus (90/90 E2E, 52/52 unit test termasuk `
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (98/98 E2E termasuk `m09.spec.mjs`, 52/52 unit test, `lint:html`, `check:static` 12 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M10 — Percabangan, Loop & Lompatan
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Stepper PC +4, lampu DIAMBIL/TIDAK, dan grafik batang loop langsung terbaca |
+| 2. Visual-first (≤120 kata/section) | 5 | 6 stage interaktif ringkas dengan narator `aria-live` |
+| 3. Interaktivitas bermakna | 5 | Pembanding 6 branch (signed vs unsigned), sisip instruksi offset otomatis (-8 → -12), if-else C vs asm, P02-sum slider `n`, `jal` vs `jalr` |
+| 4. Akurasi teknis (golden) | 5 | P02-sum menghasilkan output `55` dalam `37` langkah cocok golden; offset PC-relative dihitung oleh `assembler.js` |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px & 1280px, tema terang & gelap, zero overflow |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah glosarium (`branch`, `jump`, `pc-relative`) tertaut |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (106/106 E2E termasuk `m10.spec.mjs`, 53/53 unit test, `lint:html`, `check:static` 13 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.

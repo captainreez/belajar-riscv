@@ -183,7 +183,7 @@ export const MODULES = [
     chapter: 2,
     minutes: 35,
     prereq: ['m08', 'm09'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menjelaskan perubahan PC pada eksekusi normal, branch, dan jump.',
       'Menerjemahkan if/else dan loop ke assembly RISC-V.',
