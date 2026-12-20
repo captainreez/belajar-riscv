@@ -3,17 +3,16 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 9 — Audit Akhir & Rilis v1.0.0**
+- Fase aktif: **Selesai — Rilis `v1.0.0`**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
 - `npm run check` terakhir: LULUS (`check:static` 27 halaman + checksum golden valid; `test:unit` 61/61 lulus; `lint:html` lulus; `test:e2e` 188/188 lulus)
 
 ## Sedang dikerjakan
-- Audit akhir **Fase 9** (hapus banner Beta, lengkapi tautan footer, `npm run check` + `npm run shots` penuh, `qa/FINAL_REPORT.md`, tag `v1.0.0`).
+- Tidak ada — seluruh fase pembangunan situs selesai (`v1.0.0`).
 
 ## Langkah berikutnya
-1. Hapus banner Beta di `site/assets/js/app/shell.js`, perbarui versi footer ke `v1.0.0`, dan jalankan `npm run check` + `npm run shots` penuh.
-2. Tulis `qa/FINAL_REPORT.md`, perbarui `PROGRESS.md`, commit rilis, dan buat tag lokal `v1.0.0`.
+1. Pengguna melakukan `git push origin main --tags` via Git Bash apabila siap mempublikasikan ke GitHub Pages.
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -25,7 +24,7 @@
 - [x] F6 Bab 3: pipeline/predictor core + M14–M16
 - [x] F7 Bab 4: cache/perf core + M17–M19
 - [x] F8 Halaman pendukung & polish
-- [ ] F9 Audit akhir, rilis v1.0.0
+- [x] F9 Audit akhir, rilis v1.0.0
 
 ## Status modul
 | Modul | Status | Skor rata² | Akurasi | Tes E2E | Catatan |

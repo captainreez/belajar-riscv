@@ -7,37 +7,9 @@ import { initSectionTracker } from './section-tracker.js';
 import { initGlossaryTooltips } from './glossary.js';
 import { mountQuiz } from '../ui/quiz.js';
 
-const BETA_DISMISS_KEY = 'rvlab:beta:dismissed';
-
 function getRootPrefix() {
   const page = document.body?.dataset?.page || '';
   return ['module', 'lab', 'ref', 'dev'].includes(page) ? '../' : '';
-}
-
-function renderBetaBanner(prefix) {
-  let dismissed = false;
-  try {
-    dismissed = window.sessionStorage.getItem(BETA_DISMISS_KEY) === '1';
-  } catch {
-    dismissed = false;
-  }
-  if (dismissed) return null;
-
-  const banner = h('div', { class: 'beta-banner', role: 'region', 'aria-label': 'Status pengembangan' },
-    h('div', { class: 'beta-banner__inner' },
-      h('span', null, 'Versi Beta · RISC-V Visual Lab sedang dibangun bertahap per modul.'),
-      h('button', {
-        type: 'button',
-        class: 'btn btn--ghost btn--sm',
-        'aria-label': 'Tutup banner beta',
-        onClick: () => {
-          banner.remove();
-          try { window.sessionStorage.setItem(BETA_DISMISS_KEY, '1'); } catch { /* abaikan */ }
-        },
-      }, 'Tutup')
-    )
-  );
-  return banner;
 }
 
 function renderHeader(prefix) {
@@ -168,11 +140,6 @@ function renderHeader(prefix) {
     )
   );
 
-  const betaBanner = renderBetaBanner(prefix);
-  if (betaBanner && headerEl.parentElement) {
-    headerEl.parentElement.insertBefore(betaBanner, headerEl);
-  }
-
   return () => {
     unsubProg();
     offs.forEach((off) => off());
@@ -186,9 +153,13 @@ function renderFooter(prefix) {
   footerEl.className = 'shell-footer';
   footerEl.replaceChildren(
     h('div', { class: 'shell-footer__inner' },
-      h('span', null, `© ${new Date().getFullYear()} RISC-V Visual Lab · Lisensi MIT · v0.1-beta`),
+      h('span', null, `© ${new Date().getFullYear()} RISC-V Visual Lab · Lisensi MIT · v1.0.0`),
       h('div', { class: 'shell-footer__links' },
-        h('a', { href: `${prefix}index.html` }, 'Peta belajar')
+        h('a', { href: `${prefix}index.html` }, 'Peta belajar'),
+        h('a', { href: `${prefix}lab/simulator.html` }, 'Simulator'),
+        h('a', { href: `${prefix}referensi/kartu-rv32i.html` }, 'Kartu RV32IM'),
+        h('a', { href: `${prefix}referensi/glosarium.html` }, 'Glosarium'),
+        h('a', { href: `${prefix}tentang.html` }, 'Tentang')
       )
     )
   );
