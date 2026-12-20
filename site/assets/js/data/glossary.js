@@ -690,6 +690,30 @@ export const GLOSSARY = [
     modules: ['m12'],
     see: ['two-pass', 'linker'],
   },
+  {
+    id: 'datapath',
+    term: 'Datapath',
+    en: 'Datapath',
+    def: 'Kumpulan komponen perangkat keras (PC, memori, register file, ALU, mux) tempat data mengalir dan diolah saat instruksi dieksekusi.',
+    modules: ['m14'],
+    see: ['control-unit', 'critical-path'],
+  },
+  {
+    id: 'control-unit',
+    term: 'Control Unit (unit kendali)',
+    en: 'Control unit',
+    def: 'Rangkaian kombinasional yang membaca opcode/funct instruksi dan mengatur sinyal kontrol mux serta write-enable di seluruh datapath.',
+    modules: ['m14'],
+    see: ['datapath'],
+  },
+  {
+    id: 'critical-path',
+    term: 'Jalur kritis',
+    en: 'Critical path',
+    def: 'Jalur terlama di dalam rangkaian datapath (pada single-cycle adalah instruksi lw = 750 ps) yang menentukan periode clock minimum.',
+    modules: ['m03', 'm14', 'm15'],
+    see: ['datapath'],
+  },
 ];
 
 const GLOSSARY_MAP = new Map(GLOSSARY.map((entry) => [entry.id, entry]));

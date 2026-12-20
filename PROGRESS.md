@@ -3,17 +3,17 @@
 > Diperbarui oleh agen eksekutor setelah SETIAP tugas. Sesi baru dimulai dengan membaca file ini.
 
 ## Status ringkas
-- Fase aktif: **Fase 6 — Bab 3 Mikroarsitektur (berikutnya: M14 · Datapath Single-Cycle)**
+- Fase aktif: **Fase 6 — Bab 3 Mikroarsitektur (berikutnya: M15 · Pipelining)**
 - URL repo: (dikelola pengguna — pengguna akan push manual via Git Bash)
 - URL situs live: (belum)
-- `npm run check` terakhir: LULUS (`check:static` 17 halaman + checksum golden valid; `test:unit` 53/53 lulus; `lint:html` lulus; `test:e2e` 134/134 lulus)
+- `npm run check` terakhir: LULUS (`check:static` 18 halaman + checksum golden valid; `test:unit` 57/57 lulus; `lint:html` lulus; `test:e2e` 140/140 lulus)
 
 ## Sedang dikerjakan
-- Memulai **Fase 6**: `data/datapath-layout.js`, `core/datapath.js`, `ui/datapath-view.js`, dan **M14 (`site/modul/14-single-cycle.html`)**.
+- Membangun `core/pipeline.js`, `ui/pipeline-grid.js`, dan **M15 (`site/modul/15-pipeline.html`)**.
 
 ## Langkah berikutnya
-1. Bangun `data/datapath-layout.js`, `core/datapath.js`, `ui/datapath-view.js`, dan **M14 (`site/modul/14-single-cycle.html`)**.
-2. Lanjutkan `core/pipeline.js`, `core/predictor.js`, `ui/pipeline-grid.js`, **M15**, dan **M16**.
+1. Selesaikan `core/pipeline.js` (+ golden unit test `pipeline.json`), `ui/pipeline-grid.js`, dan **M15**.
+2. Lanjutkan `core/predictor.js`, **M16**, lalu Fase 7 (M17–M19).
 
 ## Checklist fase
 - [x] F0 Persiapan & scaffolding
@@ -44,7 +44,7 @@
 | M11 | selesai | 4.9 | `npm run check` + 6 shots | 6 stage fungsi/stack/rekursi P04, 3 bug nyata S5, `m11.spec.mjs` |
 | M12 | selesai | 4.9 | `npm run check` + 6 shots | `code-editor.js` + 5 stage assembler dua pass & `m12.spec.mjs` |
 | M13 | selesai | 4.9 | `npm run check` + 12 shots | `simulator.js`, `examples.js`, `lab/simulator.html`, 6 misi, `m13.spec.mjs` |
-| M14 | belum | – | – | – | |
+| M14 | selesai | 4.9 | `npm run check` + 6 shots | `datapath.js`, `datapath-view.js`, 6 stage single-cycle, `m14.spec.mjs` |
 | M15 | belum | – | – | – | |
 | M16 | belum | – | – | – | |
 | M17 | belum | – | – | – | |
@@ -52,6 +52,12 @@
 | M19 | belum | – | – | – | |
 
 ## Log sesi (terbaru di atas)
+### 2026-12-21 — Modul M14 selesai (score 4.9)
+- Membangun `data/datapath-layout.js`, `data/control-table.js`, `core/datapath.js` (+ `tests/unit/datapath.test.mjs` lulus 37/37 mnemonic `control.json`), dan `ui/datapath-view.js`.
+- Membangun `site/modul/14-single-cycle.html` (S1–S6, 2 checkpoint, kuis 8 soal, ringkasan, miskonsepsi), `m14/*`, dan `tests/e2e/m14.spec.mjs`.
+- Menambahkan 3 entri glosarium (`datapath`, `control-unit`, `critical-path`) di `site/assets/js/data/glossary.js`.
+- Memverifikasi `npm run check` lulus (18 halaman `check:static`, 57/57 unit, `lint:html`, 140/140 E2E) serta 6 screenshot (`360/768/1280` × light/dark).
+
 ### 2026-12-21 — Modul M13 & Lab Simulator selesai — Fase 5 rampung (score 4.9)
 - Membangun `site/assets/js/data/examples.js` (12 program golden), `site/assets/css/pages/simulator.css`, dan `site/assets/js/ui/simulator.js` (editor, register, memori, listing, breakpoint, run asinkron, step/mundur, bagikan `#src=`).
 - Membangun `site/lab/simulator.html` + `pages/lab-simulator.js` serta `site/modul/13-simulator.html` (4 stage termasuk 6 misi pemrograman berpemeriksa otomatis, 1 checkpoint, kuis 6 soal), `m13/*`, dan `tests/e2e/m13.spec.mjs`.

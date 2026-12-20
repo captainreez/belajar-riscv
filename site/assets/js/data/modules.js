@@ -247,7 +247,7 @@ export const MODULES = [
     chapter: 3,
     minutes: 45,
     prereq: ['m04', 'm07', 'm09', 'm10'],
-    ready: false,
+    ready: true,
     objectives: [
       'Menyebutkan komponen datapath single-cycle RISC-V.',
       'Menelusuri jalur aktif untuk R, I, load, store, branch, jal, jalr, lui, auipc.',

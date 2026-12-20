@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M14 · Datapath Single-Cycle — RISC-V Visual Lab</title>
+  <meta name="description" content="Pelajari komponen datapath single-cycle RISC-V, jalur aktif per instruksi, tabel sinyal kontrol, detektif bug hardware, dan jalur kritis 750 ps.">
+  <meta name="theme-color" content="#3B5BDB">
+  <meta property="og:title" content="M14 · Datapath Single-Cycle — RISC-V Visual Lab">
+  <meta property="og:description" content="Diagram datapath single-cycle RISC-V interaktif dari data layout resmi dengan sinyal kontrol dan detektif bug.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  <link rel="stylesheet" href="../assets/css/pages/m14.css">
+  <script type="module" src="../assets/js/pages/m14.js"></script>
+</head>
+<body data-page="module" data-module-id="m14">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-shell="header"></header>
+
+  <main id="konten" class="module">
+    <section class="module-hero" data-hero>
+      <p class="module-hero__eyebrow">Bab 3 · Modul 14 · ± 45 menit</p>
+      <h1>Datapath Single-Cycle</h1>
+      <p class="module-hero__lead">Bagaimana sebuah prosesor mengeksekusi setiap instruksi RV32I dalam satu siklus clock melalui <span class="term" data-term="datapath">datapath</span> dan <span class="term" data-term="control-unit">control unit</span>.</p>
+      <p class="module-hero__prereq">Prasyarat: <a href="04-alu.html">M04</a> · <a href="07-format.html">M07</a> · <a href="09-memori.html">M09</a> · <a href="10-kontrol.html">M10</a></p>
+      <ul data-objectives>
+        <li>Menyebutkan komponen datapath <em>single-cycle</em> RISC-V dan fungsinya.</li>
+        <li>Menelusuri jalur aktif untuk R, I, <em>load</em>, <em>store</em>, <em>branch</em>, <code>jal</code>, <code>jalr</code>, <code>lui</code>, dan <code>auipc</code>.</li>
+        <li>Menentukan nilai sinyal kontrol untuk setiap instruksi.</li>
+        <li>Menjelaskan mengapa periode clock ditentukan oleh <span class="term" data-term="critical-path">jalur kritis</span> <code>lw</code>.</li>
+      </ul>
+    </section>
+
+    <nav data-toc aria-label="Daftar isi modul"></nav>
+
+    <section class="scene scene--wide" id="s1" data-section="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title">Kenalan dengan komponen</h2>
+      <div class="scene-text">
+        <p>Ikuti tur 10 komponen utama atau klik komponen mana saja pada diagram datapath untuk melihat peran dan nilainya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s1" data-testid="m14-s1-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s2" data-section="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title">Jalur per instruksi</h2>
+      <div class="scene-text">
+        <p>Setiap kelas instruksi mengaktifkan kabel dan pemilih <em>mux</em> yang berbeda. Klik instruksi di bawah untuk melihat kabel aktif dan tag kontrolnya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s2" data-testid="m14-s2-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m14-s2-check" aria-label="Cek pemahaman jalur store"></section>
+
+    <section class="scene scene--wide" id="s3" data-section="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title">Aliran data 5 fase</h2>
+      <div class="scene-text">
+        <p>Meski dieksekusi dalam satu siklus, aliran nilai dapat ditelusuri lewat 5 fase logis: Fetch, Decode, Execute, Memory, dan Writeback.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s3" data-testid="m14-s3-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene scene--wide" id="s4" data-section="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title">Tabel kebenaran Control Unit</h2>
+      <div class="scene-text">
+        <p>Control Unit memetakan opcode ke sinyal kontrol (<code>RegWrite</code>, <code>ALUSrcB</code>, <code>MemRead</code>, <code>MemWrite</code>, <code>ResultSrc</code>). Klik baris untuk menerapkannya.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s4" data-testid="m14-s4-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="checkpoint" data-quiz-id="m14-s4-check" aria-label="Cek pemahaman ResultSrc"></section>
+
+    <section class="scene scene--wide" id="s5" data-section="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title">Detektif bug sinyal kontrol</h2>
+      <div class="scene-text">
+        <p>Satu sinyal kontrol yang rusak (<em>stuck</em>) merusak instruksi tertentu saja. Bandingkan hasil CPU rusak vs normal, lalu tebak sinyal yang rusak.</p>
+      </div>
+      <div class="scene-stage" data-interactive="s5" data-testid="m14-s5-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="scene" id="s6" data-section="s6" aria-labelledby="s6-title">
+      <h2 id="s6-title">Berapa lama satu siklus?</h2>
+      <div class="scene-text">
+        <p>Pada <em>single-cycle</em>, semua instruksi dipaksa memakai periode clock yang sama dengan instruksi terlama: jalur kritis <code>lw</code> (750 ps).</p>
+      </div>
+      <div class="scene-stage" data-interactive="s6" data-testid="m14-s6-stage"></div>
+      <div class="narrator" data-narrator aria-live="polite"></div>
+    </section>
+
+    <section class="quiz" data-quiz="final" data-quiz-id="m14-final" aria-labelledby="final-title">
+      <h2 id="final-title">Kuis akhir</h2>
+    </section>
+
+    <section class="summary" data-summary aria-labelledby="summary-title">
+      <h2 id="summary-title">Ringkasan visual</h2>
+      <div class="m14-summary-grid">
+        <div class="card">
+          <h3>Komponen Utama</h3>
+          <p>PC, IMem, RegFile, ImmGen, ALU, DMem, dan Control Unit.</p>
+        </div>
+        <div class="card">
+          <h3>9 Kelas Jalur</h3>
+          <p>Control Unit menyetel mux dan write-enable sesuai kelas instruksi.</p>
+        </div>
+        <div class="card">
+          <h3>Deteksi Fault</h3>
+          <p>Sinyal stuck merusak hanya instruksi yang bergantung padanya.</p>
+        </div>
+        <div class="card">
+          <h3>Jalur Kritis lw</h3>
+          <p>750 ps menentukan clock; menuju M15 (Pipeline) agar lebih cepat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="misconceptions" data-misconceptions aria-labelledby="mis-title">
+      <h2 id="mis-title">Kesalahpahaman umum</h2>
+      <div id="m14-mis-cards"></div>
+    </section>
+
+    <nav class="module-nav" data-module-nav aria-label="Navigasi modul"></nav>
+  </main>
+
+  <footer data-shell="footer"></footer>
+  <noscript><p class="noscript">Situs ini interaktif dan membutuhkan JavaScript. Aktifkan JavaScript untuk belajar dengan visual.</p></noscript>
+</body>
+</html>

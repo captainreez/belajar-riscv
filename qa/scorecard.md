@@ -242,3 +242,19 @@ Catatan verifikasi: `npm run check` lulus (122/122 E2E termasuk `m12.spec.mjs`, 
 
 **Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
 Catatan verifikasi: `npm run check` lulus (134/134 E2E termasuk `m13.spec.mjs` & smoke `lab/simulator.html`, 53/53 unit test, `lint:html`, `check:static` 17 halaman) dan 12 screenshot (`360/768/1280` × light/dark) diperiksa.
+
+---
+
+### M14 — Datapath Single-Cycle
+| Kriteria | Skor | Catatan |
+|---|---|---|
+| 1. Pemahaman cepat (≤10 detik) | 5 | Diagram SVG datapath dari `datapath-layout.json` dengan pita tahap & kabel aktif langsung terbaca |
+| 2. Visual-first (≤120 kata/section) | 5 | 6 stage interaktif ringkas dengan narator `aria-live` |
+| 3. Interaktivitas bermakna | 5 | Tur 10 komponen, 10 preset jalur instruksi + tag kontrol, aliran 5 fase dari `cpu.js`, tabel Control Unit, detektif 5 fault, dan jalur kritis 750 ps |
+| 4. Akurasi teknis (golden) | 5 | `controlFor` lulus 37/37 mnemonic `control.json`; `activeWires` & `muxSelect` dari `datapath-layout.json` |
+| 5. Kebersihan visual & tata letak | 5 | Rapi di 360px (scroll horizontal terakses) & 1280px, tema terang & gelap |
+| 6. Bahasa Indonesia ramah & baku | 4.5 | Sapaan "kamu", istilah glosarium (`datapath`, `control-unit`, `critical-path`) tertaut |
+| 7. Aksesibilitas & keyboard | 5 | Kontrol keyboard penuh, axe-core & reduced-motion lulus |
+
+**Rata-rata:** 4.9 / 5 (Lulus — semua ≥ 4, Akurasi = 5, rata-rata ≥ 4,3).
+Catatan verifikasi: `npm run check` lulus (140/140 E2E termasuk `m14.spec.mjs`, 57/57 unit test termasuk `datapath.test.mjs`, `lint:html`, `check:static` 18 halaman) dan 6 screenshot (`360/768/1280` × light/dark) diperiksa.
